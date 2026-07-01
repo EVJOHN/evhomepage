@@ -1,0 +1,28 @@
+---
+import FoodMapIndex from '@/components/product/FoodMapIndex.astro'
+import FoodMapRecommendations from '@/components/product/FoodMapRecommendations.astro'
+import ProductLayout from '@/layouts/ProductLayout.astro'
+import { foodMaps } from '@/data/food-maps'
+---
+
+<ProductLayout
+  title="EV的美食地图"
+  description="广府口味，不喜勿喷，去之前看好营业时间。"
+  active="food-maps"
+>
+  <section class="product-page-head">
+    <div>
+      <span class="product-kicker" data-i18n="food.kicker">吃喝地图</span>
+      <h1 data-i18n="food.title">EV的美食地图</h1>
+      <p data-i18n="food.description">广府口味，不喜勿喷，去之前看好营业时间。</p>
+    </div>
+    <div class="product-stat-row">
+      <span class="product-chip primary">{foodMaps.length} <span data-i18n="food.collection">吃喝集</span></span>
+      <span class="product-chip">{foodMaps.length} cities</span>
+      <span class="product-chip">{foodMaps.length} maps</span>
+    </div>
+  </section>
+
+  <FoodMapIndex maps={foodMaps} />
+  <FoodMapRecommendations />
+</ProductLayout>

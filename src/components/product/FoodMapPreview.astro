@@ -1,0 +1,114 @@
+---
+import { chinaMapBounds, chinaProvincePaths } from '@/data/china-map'
+import type { FoodMap } from '@/data/food-maps'
+import { foodMapRegions } from '@/data/food-maps'
+import { foodMapPlaceCounts } from '@/data/food-map-recommendations'
+
+interface Props {
+  maps: FoodMap[]
+}
+
+const { maps } = Astro.props
+
+const totalPlaces = Object.values(foodMapPlaceCounts).reduce((total, count) => total + count, 0)
+const shownRegions = foodMapRegions.map(region => ({
+  ...region,
+  places: region.maps.reduce((total, map) => total + (foodMapPlaceCounts[map.id] ?? 0), 0),
+}))
+
+const pointLngs = maps.map(map => map.coordinates.lng)
+const pointLats = maps.map(map => map.coordinates.lat)
+const focusPadding = 3
+const rawFocus = {
+  minLng: Math.max(chinaMapBounds.minLng, Math.min(...pointLngs) - focusPadding),
+  maxLng: Math.min(chinaMapBounds.maxLng, Math.max(...pointLngs) + focusPadding),
+  minLat: Math.max(chinaMapBounds.minLat, Math.min(...pointLats) - focusPadding),
+  maxLat: Math.min(chinaMapBounds.maxLat, Math.max(...pointLats) + focusPadding),
+}
+const lngSpan = rawFocus.maxLng - rawFocus.minLng
+const latSpan = rawFocus.maxLat - rawFocus.minLat
+const focusSpan = Math.max(lngSpan, latSpan)
+const focusCenter = {
+  lng: (rawFocus.minLng + rawFocus.maxLng) / 2,
+  lat: (rawFocus.minLat + rawFocus.maxLat) / 2,
+}
+const mapFocus = {
+  minLng: Math.max(chinaMapBounds.minLng, focusCenter.lng - focusSpan / 2),
+  maxLng: Math.min(chinaMapBounds.maxLng, focusCenter.lng + focusSpan / 2),
+  minLat: Math.max(chinaMapBounds.minLat, focusCenter.lat - focusSpan / 2),
+  maxLat: Math.min(chinaMapBounds.maxLat, focusCenter.lat + focusSpan / 2),
+}
+const globalLngSpan = chinaMapBounds.maxLng - chinaMapBounds.minLng
+const globalLatSpan = chinaMapBounds.maxLat - chinaMapBounds.minLat
+const focusLngSpan = mapFocus.maxLng - mapFocus.minLng
+const focusLatSpan = mapFocus.maxLat - mapFocus.minLat
+const focusMinGlobalX = ((mapFocus.minLng - chinaMapBounds.minLng) / globalLngSpan) * 100
+const focusMaxGlobalY = ((chinaMapBounds.maxLat - mapFocus.maxLat) / globalLatSpan) * 100
+const focusScaleX = globalLngSpan / focusLngSpan
+const focusScaleY = globalLatSpan / focusLatSpan
+const focusTransform = `matrix(${focusScaleX.toFixed(6)} 0 0 ${focusScaleY.toFixed(6)} ${(-focusMinGlobalX * focusScaleX).toFixed(3)} ${(-focusMaxGlobalY * focusScaleY).toFixed(3)})`
+const activeProvinceNames = new Set(['广东', '香港', '浙江', '江苏', '安徽', '福建', '江西', '海南'])
+const activeProvincePaths = chinaProvincePaths.filter(province =>
+  Array.from(activeProvinceNames).some(name => province.name.includes(name)),
+)
+const projectPoint = (lng: number, lat: number) => ({
+  x: ((lng - mapFocus.minLng) / (mapFocus.maxLng - mapFocus.minLng)) * 100,
+  y: ((mapFocus.maxLat - lat) / (mapFocus.maxLat - mapFocus.minLat)) * 100,
+})
+const previewPoints = maps.map(map => ({
+  ...map,
+  position: projectPoint(map.coordinates.lng, map.coordinates.lat),
+}))
+const previewViewBox = '-8 -8 116 116'
+---
+
+<section class="product-panel product-food-preview">
+  <div class="product-section-head">
+    <h2 data-i18n="food.preview.title">EV的美食地图</h2>
+    <a href="/maps/" data-i18n="food.preview.open">Open -></a>
+  </div>
+  <a class="product-mini-map product-mini-map-link" href="/maps/" aria-label="打开吃喝地图">
+    <svg class="product-preview-map-svg" viewBox={previewViewBox} role="img" aria-label="EV 的美食地图预览">
+      <defs>
+        <pattern id="preview-map-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M 8 0 L 0 0 0 8" fill="none" class="product-preview-grid-line" />
+        </pattern>
+      </defs>
+      <rect x="-8" y="-8" width="116" height="116" class="product-preview-map-bg" />
+      <rect x="-8" y="-8" width="116" height="116" fill="url(#preview-map-grid)" opacity="0.42" />
+      <g transform={focusTransform}>
+        {activeProvincePaths.map(province => (
+          <path class="product-china-province active" d={province.path} />
+        ))}
+      </g>
+      {previewPoints.map(map => (
+        <circle
+          class="product-preview-map-pin"
+          cx={map.position.x.toFixed(2)}
+          cy={map.position.y.toFixed(2)}
+          r="1.45"
+        >
+          <title>{map.name}</title>
+        </circle>
+      ))}
+    </svg>
+  </a>
+  <div class="product-food-preview-stats">
+    <span>{maps.length} <span data-i18n="food.preview.collections">个吃喝集</span></span>
+    <span>{totalPlaces} <span data-i18n="food.preview.places">个店铺</span></span>
+  </div>
+  <div class="product-region-summary-list">
+    {shownRegions.map(region => (
+      <a class="product-place-preview" href="/maps/">
+        <span data-i18n={`region.${region.key}`}>{region.name}</span>
+        <span>
+          {region.maps.length} <span data-i18n="food.unit.cities">城</span> / {region.places} <span data-i18n="food.unit.places.short">店</span>
+        </span>
+      </a>
+    ))}
+    <a class="product-place-preview muted" href="/maps/">
+      <span data-i18n="food.preview.openFull">打开完整美食地图</span>
+      <span>-></span>
+    </a>
+  </div>
+</section>

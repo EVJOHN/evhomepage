@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string
+  titleKey?: string
+  caption?: string
+  captionKey?: string
+}
+
+const { title, titleKey, caption, captionKey } = Astro.props
+---
+
+<section class="product-section">
+  <div class="product-section-head">
+    <h2 data-i18n={titleKey}>{title}</h2>
+    {caption && <span data-i18n={captionKey}>{caption}</span>}
+  </div>
+  <slot />
+</section>

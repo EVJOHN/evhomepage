@@ -1,0 +1,91 @@
+---
+import type { MusicLinkStatus, MusicPlatform, MusicShareItem } from '@/data/music-shares'
+
+interface Props {
+  items: MusicShareItem[]
+}
+
+const { items } = Astro.props
+
+const platformLabels: Record<MusicPlatform, string> = {
+  apple: 'Apple Music',
+  spotify: 'Spotify',
+  netease: '网易云',
+}
+
+const platformOrder: MusicPlatform[] = ['apple', 'spotify', 'netease']
+
+const formatDateParts = (value: string) => {
+  const date = new Date(value)
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return {
+    datetime: value,
+    compact: `${month}.${day}`,
+    year: String(date.getFullYear()),
+    mobile: `${date.getFullYear()}.${month}.${day}`,
+  }
+}
+
+const isClickableLink = (url: string | null, status: MusicLinkStatus) =>
+  Boolean(url) && (status === 'active' || status === 'needs_review')
+
+const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
+  !url || status === 'missing' || status === 'unavailable'
+
+---
+
+<section class="music-share-timeline" aria-label="音乐分享时间线">
+  {items.map(item => {
+    const date = formatDateParts(item.discoveredAt)
+    const missingPlatformCount = platformOrder.filter(platform =>
+      isMissingLink(item.links[platform], item.linkStatus[platform])
+    ).length
+    const visiblePlatforms = missingPlatformCount >= 2
+      ? []
+      : platformOrder.filter(platform =>
+        isClickableLink(item.links[platform], item.linkStatus[platform])
+      )
+    const coverHref = visiblePlatforms.length ? item.links[visiblePlatforms[0]] : undefined
+
+    return (
+      <article class="music-share-row">
+        <time class="music-share-date" datetime={date.datetime}>
+          {date.compact}
+          <span>{date.year}</span>
+        </time>
+        <div class="music-share-pin" aria-hidden="true"></div>
+        <a class="music-share-cover" href={coverHref}>
+          {item.coverImageUrl ? (
+            <img src={item.coverImageUrl} alt={`${item.title} album cover`} loading="lazy" />
+          ) : (
+            <span>{item.title.slice(0, 1)}</span>
+          )}
+        </a>
+        <div class="music-share-track">
+          <time class="music-share-mobile-date" datetime={date.datetime}>{date.mobile}</time>
+          <h2>{item.title}</h2>
+          {item.artist && <p class="music-share-artist">{item.artist}</p>}
+          {item.album && <p class="music-share-album">{item.album}</p>}
+          {item.note && <p class="music-share-note">{item.note}</p>}
+        </div>
+        {visiblePlatforms.length > 0 && (
+          <div class="music-share-side">
+            <div class="music-share-actions">
+              {visiblePlatforms.map(platform => {
+                const href = item.links[platform]
+                const status = item.linkStatus[platform]
+
+                return (
+                  <a class:list={['music-share-btn', platform, { review: status === 'needs_review' }]} href={href} data-i18n={`music.platform.${platform}`}>
+                    {platformLabels[platform]}
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        )}
+      </article>
+    )
+  })}
+</section>

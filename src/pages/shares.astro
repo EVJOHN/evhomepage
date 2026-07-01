@@ -1,0 +1,37 @@
+---
+import ProductLayout from '@/layouts/ProductLayout.astro'
+import { shareItems } from '@/data/shares'
+---
+
+<ProductLayout
+  title="想分享的东西"
+  description="EV 想分享的音乐、链接和一些不必写成长文的东西。"
+  active="shares"
+>
+  <section class="product-page-head">
+    <div>
+      <span class="product-kicker" data-i18n="shares.kicker">想分享的东西</span>
+      <h1 data-i18n="shares.title">不装成艺术推荐，就放我真的想递给你的东西。</h1>
+      <p data-i18n="shares.description">音乐、视频、文章、工具、小物都可以在这里。它不需要像博客文章一样完整，只要是真的想分享。</p>
+    </div>
+    <div class="product-stat-row">
+      <span class="product-chip primary">{shareItems.length} items</span>
+      <span class="product-chip" data-i18n="shares.musicFirst">music first</span>
+      <span class="product-chip" data-i18n="shares.linksLater">links later</span>
+    </div>
+  </section>
+
+  <section class="product-share-grid">
+    {shareItems.map((item, index) => (
+      <article class:list={['product-share-card', `kind-${item.kind}`]}>
+        <span data-i18n={`share.${index}.subtitle`}>{item.subtitle}</span>
+        <h2 data-i18n={`share.${index}.title`}>{item.title}</h2>
+        <p data-i18n={`share.${index}.note`}>{item.note}</p>
+        <div class="product-meta">
+          {item.tags.map(tag => <span>{tag}</span>)}
+        </div>
+        {item.href && <a class="product-share-open" href={item.href}>打开 →</a>}
+      </article>
+    ))}
+  </section>
+</ProductLayout>

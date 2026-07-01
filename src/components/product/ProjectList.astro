@@ -1,0 +1,53 @@
+---
+import type { Project } from '@/data/projects'
+
+interface Props {
+  projects: Project[]
+}
+
+const { projects } = Astro.props
+
+const statusLabel = {
+  active: 'Active',
+  maintained: 'Maintained',
+  stable: 'Stable',
+}
+---
+
+<div class="product-object-list">
+  {projects.map((project, index) => {
+    const content = (
+      <>
+        <div>
+          <h3 data-i18n={`project.${project.slug}.name`}>{project.name}</h3>
+          <p data-i18n={`project.${project.slug}.summary`}>{project.summary}</p>
+          <div class="product-meta">
+            {project.tags.map((tag, tagIndex) => <span data-i18n={`project.${project.slug}.tag.${tagIndex}`}>{tag}</span>)}
+            <span class:list={['product-chip', { primary: project.status === 'active' }]}>
+              <span data-i18n={`project.status.${project.status}`}>{statusLabel[project.status]}</span>
+            </span>
+          </div>
+        </div>
+        <div class="product-object-side">
+          <span data-i18n={`project.${project.slug}.type`}>{project.type}</span><br />
+          {project.href ? <span data-i18n="common.open">Open -></span> : (project.source ?? statusLabel[project.status])}
+        </div>
+      </>
+    )
+
+    return project.href ? (
+      <a
+        href={project.href}
+        class:list={['product-object-row', { featured: index === 0 }]}
+        target={project.href.startsWith('http') ? '_blank' : undefined}
+        rel={project.href.startsWith('http') ? 'noreferrer' : undefined}
+      >
+        {content}
+      </a>
+    ) : (
+      <article class:list={['product-object-row', { featured: index === 0 }]}>
+        {content}
+      </article>
+    )
+  })}
+</div>

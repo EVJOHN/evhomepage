@@ -1,0 +1,55 @@
+---
+import ProductLayout from '@/layouts/ProductLayout.astro'
+import { formatDateToYYYYMMDD } from '@/utils/date-utils'
+import { getPostUrlBySlug } from '@/utils/url-utils'
+import { getSortedPosts } from '@/utils/content-utils'
+
+const posts = await getSortedPosts()
+---
+
+<ProductLayout
+  title="文章"
+  description="EV 的 Markdown 文章列表页。"
+  active="home"
+>
+  <section class="product-page-head">
+    <div>
+      <span class="product-kicker" data-i18n="writing.kicker">Writing</span>
+      <h1 data-i18n="writing.title">先把想认真写的东西放在这里。</h1>
+      <p data-i18n="writing.description">这里收纳已经写完的 Markdown 文章。现在不做复杂分类，先让文章能好好被读到。</p>
+    </div>
+    <div class="product-stat-row">
+      <span class="product-chip primary">{posts.length} <span data-i18n="writing.countLabel">篇文章</span></span>
+      <span class="product-chip" data-i18n="writing.markdown">Markdown</span>
+      <span class="product-chip" data-i18n="writing.recent">recent first</span>
+    </div>
+  </section>
+
+  {posts.length > 0 ? (
+    <section class="product-writing-list">
+      {posts.map((post) => (
+        <a href={getPostUrlBySlug(post.slug)} class="product-writing-card">
+          <div class="product-writing-main">
+            <div class="product-writing-meta">
+              <time datetime={formatDateToYYYYMMDD(post.data.published)}>
+                {formatDateToYYYYMMDD(post.data.published)}
+              </time>
+              {post.data.category && <span>{post.data.category}</span>}
+            </div>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description || 'No description yet.'}</p>
+            <div class="product-meta">
+              {post.data.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          </div>
+          <span class="product-writing-cta" data-i18n="writing.read">读这篇 -></span>
+        </a>
+      ))}
+    </section>
+  ) : (
+    <section class="product-panel product-writing-empty">
+      <h2 data-i18n="writing.empty">文章区已经准备好了，等我开始往里面认真写。</h2>
+      <p data-i18n="writing.emptyNote">直接把 Markdown 放进 src/content/posts/，这里就会自动出现。</p>
+    </section>
+  )}
+</ProductLayout>

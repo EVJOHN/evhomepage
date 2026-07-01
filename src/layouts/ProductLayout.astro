@@ -1,0 +1,99 @@
+---
+import Layout from './Layout.astro'
+import { url } from '@/utils/url-utils'
+import { siteLanguageOptions } from '@/data/languages'
+import { productTranslations } from '@/data/product-i18n'
+import '../base.css'
+
+interface Props {
+  title?: string
+  description?: string
+  active?: 'home' | 'projects' | 'food-maps' | 'music' | 'shares'
+}
+
+const { title, description, active = 'home' } = Astro.props
+
+const links = [
+  { key: 'home', labelKey: 'nav.home', label: 'Home', href: '/' },
+  { key: 'projects', labelKey: 'nav.projects', label: 'Projects', href: '/projects/' },
+  { key: 'food-maps', labelKey: 'nav.foodMaps', label: '吃喝地图', href: '/maps/' },
+  { key: 'music', labelKey: 'nav.music', label: '听好多歌', href: '/shares/music/' },
+]
+---
+
+<Layout title={title} description={description}>
+  <div class="product-site">
+    <header class="product-nav">
+      <a class="product-brand" href={url('/')}>EVJohn.icu</a>
+      <nav class="product-navlinks" aria-label="Primary navigation">
+        {links.map(link => (
+          <a
+            href={url(link.href)}
+            class:list={['product-navlink', { active: active === link.key }]}
+            data-i18n={link.labelKey}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <div class="product-language-switcher" role="group" aria-label="Language">
+        {siteLanguageOptions.map(language => (
+          <button
+            type="button"
+            data-site-language={language.code}
+            data-html-lang={language.htmlLang}
+            title={language.name}
+            aria-pressed={language.code === 'zh' ? 'true' : 'false'}
+            class:list={{ active: language.code === 'zh' }}
+          >
+            {language.label}
+          </button>
+        ))}
+      </div>
+    </header>
+    <main class="product-main">
+      <slot />
+    </main>
+  </div>
+</Layout>
+
+<script>
+  import { productTranslations } from '@/data/product-i18n'
+
+  const languageStorageKey = 'ev-site-language'
+  const languageButtons = Array.from(document.querySelectorAll('button[data-site-language]'))
+  const translations = productTranslations
+
+  function applyTranslations(language) {
+    const dictionary = translations[language] || translations.zh
+
+    for (const element of document.querySelectorAll('[data-i18n]')) {
+      const key = element.getAttribute('data-i18n')
+      if (!key || !dictionary[key]) continue
+      element.textContent = dictionary[key]
+    }
+  }
+
+  function setSiteLanguage(language) {
+    const matchedButton = languageButtons.find(button => button.dataset.siteLanguage === language) ?? languageButtons[0]
+
+    if (!matchedButton) return
+
+    for (const button of languageButtons) {
+      const isActive = button === matchedButton
+      button.classList.toggle('active', isActive)
+      button.setAttribute('aria-pressed', String(isActive))
+    }
+
+    document.documentElement.lang = matchedButton.dataset.htmlLang || 'zh-CN'
+    document.documentElement.dataset.currentLanguage = matchedButton.dataset.siteLanguage || 'zh'
+    window.localStorage.setItem(languageStorageKey, matchedButton.dataset.siteLanguage || 'zh')
+    applyTranslations(matchedButton.dataset.siteLanguage || 'zh')
+  }
+
+  setSiteLanguage(window.localStorage.getItem(languageStorageKey) || 'zh')
+
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => setSiteLanguage(button.dataset.siteLanguage || 'zh'))
+  }
+</script>

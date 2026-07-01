@@ -1,0 +1,62 @@
+---
+import { foodMapRecommendations } from '@/data/food-map-recommendations'
+import { getFoodMapById } from '@/data/food-maps'
+
+const getAppleMapsSearchUrl = (city: string, place: string) =>
+  `https://maps.apple.com/?q=${encodeURIComponent(`${city} ${place}`)}`
+---
+
+<section class="product-food-recommendations" aria-labelledby="food-recommendations-title">
+  <div class="product-section-head">
+    <div>
+      <span class="product-kicker" data-i18n="food.reco.kicker">城市推荐</span>
+      <h2 id="food-recommendations-title" data-i18n="food.reco.title">哪些城市推荐吃什么</h2>
+    </div>
+    <span>{foodMapRecommendations.length} notes</span>
+  </div>
+
+  <div class="product-recommendation-grid">
+    {foodMapRecommendations.map(item => {
+      const map = getFoodMapById(item.mapId)
+
+      return (
+        <article class="product-recommendation-card">
+          <div class="product-recommendation-meta">
+            <span>{item.city}</span>
+            <small>{item.province}</small>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <div class="product-recommendation-tags">
+            {item.tags.map(tag => <span>{tag}</span>)}
+          </div>
+          <div class="product-recommendation-highlights">
+            {item.highlights.map(highlight => (
+              <a
+                class="product-place-search-link"
+                href={highlight.appleMapsUrl ?? getAppleMapsSearchUrl(item.city, highlight.name)}
+                target="_blank"
+                rel="noreferrer"
+                title={
+                  highlight.appleMapsUrl
+                    ? `在 Apple Maps 打开 ${highlight.name}`
+                    : `在 Apple Maps 搜索 ${item.city} ${highlight.name}`
+                }
+              >
+                {highlight.name}
+              </a>
+            ))}
+          </div>
+          {map && (
+            <a class="product-map-open-link" href={map.shortUrl} target="_blank" rel="noreferrer">
+              <span>
+                <span data-i18n="food.reco.openPrefix">打开</span> {item.city} <span data-i18n="food.reco.openSuffix">吃喝集</span>
+              </span>
+              <small>{item.placeCount} <span data-i18n="food.reco.points">个精选点</span></small>
+            </a>
+          )}
+        </article>
+      )
+    })}
+  </div>
+</section>

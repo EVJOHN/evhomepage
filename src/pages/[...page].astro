@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from 'astro'
+import FoodMapPreview from '@/components/product/FoodMapPreview.astro'
+import ProjectList from '@/components/product/ProjectList.astro'
+import ProductSection from '@/components/product/ProductSection.astro'
+import { foodMaps } from '@/data/food-maps'
+import { musicShareItems } from '@/data/music-shares'
+import { projects } from '@/data/projects'
+import avatar from '@/assets/images/ev-portrait.png'
+import PostPage from '../components/PostPage.astro'
+import Pagination from '../components/control/Pagination.astro'
+import { PAGE_SIZE } from '../constants/constants'
+import ProductLayout from '../layouts/ProductLayout.astro'
+import MainGridLayout from '../layouts/MainGridLayout.astro'
+import { getSortedPosts } from '../utils/content-utils'
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const allBlogPosts = await getSortedPosts()
+  return paginate(allBlogPosts, { pageSize: PAGE_SIZE })
+}) satisfies GetStaticPaths
+// https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
+
+const { page } = Astro.props
+
+const len = page.data.length
+const isHomePage = page.currentPage === 1
+const recentMusicItems = musicShareItems.slice(0, 3)
+---
+
+{isHomePage ? (
+  <ProductLayout active="home">
+    <div class="product-home">
+      <div class="product-home-main">
+        <section class="product-panel product-current product-profile-card">
+          <div class="product-identity">
+            <img src={avatar.src} alt="EV Lau" />
+            <div>
+              <strong>EV Lau</strong>
+              <span data-i18n="home.location">Foshan, China</span>
+            </div>
+          </div>
+          <div>
+            <span class="product-kicker" data-i18n="home.kicker">全栈开发 · Vibe Coding Developer</span>
+            <h1 data-i18n="home.title">爱吃爱玩爱听歌，不能白来世上走一遭。</h1>
+            <p data-i18n="home.description">做一点产品、写一点代码，认真维护自己的工具箱，也认真维护吃喝玩乐的生活半径。</p>
+            <div class="product-chip-row">
+              <span class="product-chip primary" data-i18n="home.chip.location">在广东</span>
+              <span class="product-chip" data-i18n="home.chip.tools">做点工具</span>
+              <span class="product-chip" data-i18n="home.chip.food">认真吃饭</span>
+              <span class="product-chip" data-i18n="home.chip.music">听很多歌</span>
+            </div>
+          </div>
+        </section>
+
+        <ProductSection title="Projects" titleKey="nav.projects" caption="GitHub + personal work ->" captionKey="home.projects.caption">
+          <ProjectList projects={projects.slice(0, 2)} />
+        </ProductSection>
+
+        <ProductSection title="听好多歌" titleKey="nav.music" caption="最近在听 ->" captionKey="home.music.caption">
+          <div class="product-music-preview-grid">
+            {recentMusicItems.map(item => (
+              <a class="product-music-preview-card" href="/shares/music/">
+                <span class="product-music-preview-cover">
+                  {item.coverImageUrl ? (
+                    <img src={item.coverImageUrl} alt={`${item.title} album cover`} loading="lazy" />
+                  ) : (
+                    <span>{item.title.slice(0, 1)}</span>
+                  )}
+                </span>
+                <span class="product-music-preview-copy">
+                  <strong>{item.title}</strong>
+                  <span>{item.artist}</span>
+                  <small>{item.album}</small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </ProductSection>
+      </div>
+
+      <aside class="product-home-side">
+        <FoodMapPreview maps={foodMaps} />
+      </aside>
+    </div>
+  </ProductLayout>
+) : (
+  <MainGridLayout>
+    <PostPage page={page}></PostPage>
+    <Pagination class="mx-auto onload-animation" page={page} style=`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`></Pagination>
+  </MainGridLayout>
+)}

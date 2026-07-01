@@ -1,0 +1,143 @@
+---
+import { chinaMapBounds, chinaProvincePaths } from '@/data/china-map'
+import { foodMapRegions, type FoodMap } from '@/data/food-maps'
+import { getFoodMapPlaceCount } from '@/data/food-map-recommendations'
+
+interface Props {
+  maps: FoodMap[]
+}
+
+const { maps } = Astro.props
+
+const pointLngs = maps.map(map => map.coordinates.lng)
+const pointLats = maps.map(map => map.coordinates.lat)
+const focusPadding = 3
+const rawFocus = {
+  minLng: Math.max(chinaMapBounds.minLng, Math.min(...pointLngs) - focusPadding),
+  maxLng: Math.min(chinaMapBounds.maxLng, Math.max(...pointLngs) + focusPadding),
+  minLat: Math.max(chinaMapBounds.minLat, Math.min(...pointLats) - focusPadding),
+  maxLat: Math.min(chinaMapBounds.maxLat, Math.max(...pointLats) + focusPadding),
+}
+const lngSpan = rawFocus.maxLng - rawFocus.minLng
+const latSpan = rawFocus.maxLat - rawFocus.minLat
+const focusSpan = Math.max(lngSpan, latSpan)
+const focusCenter = {
+  lng: (rawFocus.minLng + rawFocus.maxLng) / 2,
+  lat: (rawFocus.minLat + rawFocus.maxLat) / 2,
+}
+const mapFocus = {
+  minLng: Math.max(chinaMapBounds.minLng, focusCenter.lng - focusSpan / 2),
+  maxLng: Math.min(chinaMapBounds.maxLng, focusCenter.lng + focusSpan / 2),
+  minLat: Math.max(chinaMapBounds.minLat, focusCenter.lat - focusSpan / 2),
+  maxLat: Math.min(chinaMapBounds.maxLat, focusCenter.lat + focusSpan / 2),
+}
+const globalLngSpan = chinaMapBounds.maxLng - chinaMapBounds.minLng
+const globalLatSpan = chinaMapBounds.maxLat - chinaMapBounds.minLat
+const focusLngSpan = mapFocus.maxLng - mapFocus.minLng
+const focusLatSpan = mapFocus.maxLat - mapFocus.minLat
+const focusMinGlobalX = ((mapFocus.minLng - chinaMapBounds.minLng) / globalLngSpan) * 100
+const focusMaxGlobalY = ((chinaMapBounds.maxLat - mapFocus.maxLat) / globalLatSpan) * 100
+const focusScaleX = globalLngSpan / focusLngSpan
+const focusScaleY = globalLatSpan / focusLatSpan
+const focusTransform = `matrix(${focusScaleX.toFixed(6)} 0 0 ${focusScaleY.toFixed(6)} ${(-focusMinGlobalX * focusScaleX).toFixed(3)} ${(-focusMaxGlobalY * focusScaleY).toFixed(3)})`
+const activeProvinceNames = new Set(['广东', '香港', '浙江', '江苏', '安徽', '福建', '江西', '海南'])
+const activeProvincePaths = chinaProvincePaths.filter(province =>
+  Array.from(activeProvinceNames).some(name => province.name.includes(name)),
+)
+
+const projectPoint = (lng: number, lat: number) => ({
+  x: ((lng - mapFocus.minLng) / (mapFocus.maxLng - mapFocus.minLng)) * 100,
+  y: ((mapFocus.maxLat - lat) / (mapFocus.maxLat - mapFocus.minLat)) * 100,
+})
+
+const mapPoints = maps.map(map => ({
+  ...map,
+  position: projectPoint(map.coordinates.lng, map.coordinates.lat),
+}))
+---
+
+<div class="product-food-layout">
+  <section class="product-big-map" aria-label="吃喝地图空间索引">
+    <div class="product-map-tools" aria-label="吃喝集统计">
+      <span>{maps.length} maps</span>
+      <span>{foodMapRegions.length} regions</span>
+    </div>
+    <div class="product-map-zoom" aria-label="地图来源">
+      <span>Apple Maps guides</span>
+    </div>
+    <svg class="product-china-map" viewBox="0 0 100 100" role="img" aria-label="中国地图参照">
+      <g transform={focusTransform}>
+        {activeProvincePaths.map(province => (
+          <path
+            class:list={[
+              'product-china-province',
+              'active',
+            ]}
+            d={province.path}
+          >
+            <title>{province.name}</title>
+          </path>
+        ))}
+      </g>
+    </svg>
+    <div class="product-map-pin-layer" aria-label="吃喝集城市点位">
+      {mapPoints.map(map => (
+        <a
+          class="product-map-pin"
+          style={`left:${map.position.x.toFixed(2)}%;top:${map.position.y.toFixed(2)}%;`}
+          href={map.shortUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={map.name}
+          title={map.name}
+        >
+          <span>{map.city}</span>
+        </a>
+      ))}
+    </div>
+    <span class="product-map-tooltip" style="left:2rem;top:5rem;">
+      <span data-i18n="food.map.tooltipPrefix">中国地图参照 ·</span> {maps.length} <span data-i18n="food.map.tooltipSuffix">个吃喝集</span>
+    </span>
+    <span class="product-map-caption" data-i18n="food.map.caption">按城市经纬度落点 · 点击点位打开 Apple Maps 吃喝集</span>
+  </section>
+
+  <aside class="product-index-panel">
+    <section class="product-section">
+      <div class="product-section-head">
+        <h2 data-i18n="food.index.byProvince">按省份打开</h2>
+        <span>{maps.length} links</span>
+      </div>
+      <div class="product-region-list">
+        {foodMapRegions.map((region, index) => (
+          <details class="product-region-group" open={index === 0}>
+            <summary class="product-region-head">
+              <h3 data-i18n={`region.${region.key}`}>{region.name}</h3>
+              <span>{region.maps.length}</span>
+            </summary>
+            <div class="product-city-grid">
+              {region.maps.map(map => (
+                <a
+                  class="product-city-pill"
+                  href={map.shortUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>{map.city}</span>
+                  {
+                    getFoodMapPlaceCount(map.id) && (
+                      <b aria-label={`${getFoodMapPlaceCount(map.id)} 个店铺`}>
+                        {getFoodMapPlaceCount(map.id)}
+                      </b>
+                    )
+                  }
+                  <small>{map.code}</small>
+                </a>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+
+  </aside>
+</div>
