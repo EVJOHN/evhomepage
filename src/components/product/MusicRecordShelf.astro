@@ -158,57 +158,51 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
             ))}
 
             {crate.tracks.length > 4 && (
-              <details class="record-crate-more">
-                <summary class="record-crate-more-btn">
-                  <span class="record-crate-more-closed">展开其余 {crate.tracks.length - 4} 首 ▾</span>
-                  <span class="record-crate-more-open">收起列表 ▴</span>
-                </summary>
-                {crate.tracks.slice(4).map(track => (
-                  <div class="record-crate-track">
-                    <img
-                      src={track.coverImageUrl}
-                      alt={`${track.title} cover`}
-                      width="38"
-                      height="38"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div class="record-crate-track-copy">
-                      <strong>{track.title}</strong>
-                      <span>{track.artist}</span>
-                    </div>
-                    <div class="record-crate-track-actions">
-                      {track.previewUrl && (
-                        <button
-                          type="button"
-                          class="record-mini-play"
-                          data-preview-btn
-                          data-preview-url={track.previewUrl}
-                          title={`试听 ${track.title}`}
-                          aria-label={`试听 ${track.title}`}
-                        >
-                          <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
-                          <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
-                        </button>
-                      )}
-                      <a
-                        href={track.spotifyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="record-mini-link"
-                        title={`在 Spotify 打开 ${track.title}`}
-                      >
-                        ↗
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </details>
+              <button
+                type="button"
+                class="record-crate-more-btn"
+                data-open-crate={crate.id}
+                aria-haspopup="dialog"
+              >
+                <span>查看完整歌单 · 共 {crate.tracks.length} 首</span>
+                <span class="record-crate-more-arrow" aria-hidden="true">→</span>
+              </button>
             )}
           </div>
         </article>
       ))}
     </div>
+
+    <!-- Crate Detail Modal / Bottom Sheet -->
+    <dialog class="record-crate-modal" data-crate-modal aria-labelledby="crate-modal-title">
+      <div class="record-crate-modal-inner">
+        <header class="record-crate-modal-head">
+          <div class="record-crate-modal-meta">
+            <span class="record-crate-num" data-modal-num></span>
+            <span class="record-crate-modal-count" data-modal-count></span>
+          </div>
+          <button
+            type="button"
+            class="record-crate-modal-close"
+            data-modal-close
+            aria-label="关闭歌单"
+          >
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="record-crate-modal-intro">
+          <h3 id="crate-modal-title" data-modal-title></h3>
+          <p class="record-crate-sub" data-modal-sub></p>
+          <p class="record-crate-desc" data-modal-desc></p>
+          <div class="record-crate-tags" data-modal-tags></div>
+        </div>
+
+        <div class="record-crate-modal-tracks" data-modal-tracks></div>
+      </div>
+    </dialog>
   </section>
 
   <!-- Section Divider into Layer 3 Timeline -->
@@ -223,7 +217,7 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
   </div>
 </div>
 
-<script define:vars={{ adhdWeeklyPicks }}>
+<script define:vars={{ adhdWeeklyPicks, musicCrates }}>
   function initRecordShelf() {
     const root = document.querySelector('[data-record-shelf]')
     if (!root || root.getAttribute('data-shelf-bound') === 'true') return
@@ -235,11 +229,23 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
     const audio = window.__evSharedAudio
     let weeklyIndex = 0
 
+    const syncPlayingState = () => {
+      const currentSrc = !audio.paused ? audio.getAttribute('data-active-url') || '' : ''
+      for (const btn of document.querySelectorAll('[data-preview-btn], [data-weekly-preview]')) {
+        const url = btn.getAttribute('data-preview-url') || ''
+        const active = Boolean(currentSrc && url && currentSrc === url)
+        btn.classList.toggle('is-playing', active)
+        if (btn.hasAttribute('data-weekly-preview')) {
+          btn.textContent = active ? '暂停试听' : '▶ 试听 30s'
+        }
+      }
+    }
+
     const resetBtn = btn => {
       if (!btn) return
       btn.classList.remove('is-playing')
       if (btn.hasAttribute('data-weekly-preview')) {
-        btn.textContent = '试听 30s'
+        btn.textContent = '▶ 试听 30s'
       } else if (btn.hasAttribute('data-timeline-preview')) {
         btn.textContent = '试听'
       }
@@ -249,10 +255,12 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       const url = btn.getAttribute('data-preview-url')
       if (!url) return
 
-      if (window.__evActivePreviewBtn === btn && !audio.paused) {
+      const currentUrl = audio.getAttribute('data-active-url') || ''
+      if (currentUrl === url && !audio.paused) {
         audio.pause()
-        resetBtn(btn)
+        audio.removeAttribute('data-active-url')
         window.__evActivePreviewBtn = null
+        syncPlayingState()
         return
       }
 
@@ -261,18 +269,23 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       }
 
       audio.src = url
+      audio.setAttribute('data-active-url', url)
       audio.play().catch(() => {})
       window.__evActivePreviewBtn = btn
-      btn.classList.add('is-playing')
-      if (btn.hasAttribute('data-weekly-preview')) {
-        btn.textContent = '暂停试听'
-      }
+      syncPlayingState()
     }
 
-    audio.addEventListener('ended', () => {
-      resetBtn(window.__evActivePreviewBtn)
-      window.__evActivePreviewBtn = null
-    })
+    if (!window.__evShelfAudioEndedBound) {
+      window.__evShelfAudioEndedBound = true
+      audio.addEventListener('ended', () => {
+        audio.removeAttribute('data-active-url')
+        resetBtn(window.__evActivePreviewBtn)
+        window.__evActivePreviewBtn = null
+        for (const btn of document.querySelectorAll('.is-playing')) {
+          btn.classList.remove('is-playing')
+        }
+      })
+    }
 
     const issueEl = root.querySelector('[data-weekly-issue]')
     const coverEl = root.querySelector('[data-weekly-cover]')
@@ -291,6 +304,7 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       if (!item) return
       if (window.__evActivePreviewBtn === previewEl) {
         audio.pause()
+        audio.removeAttribute('data-active-url')
         resetBtn(previewEl)
         window.__evActivePreviewBtn = null
       }
@@ -322,6 +336,7 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
           neteaseEl.style.display = 'none'
         }
       }
+      syncPlayingState()
     }
 
     root.querySelector('[data-weekly-prev]')?.addEventListener('click', () => {
@@ -338,6 +353,153 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
     for (const btn of root.querySelectorAll('[data-preview-btn]')) {
       btn.addEventListener('click', () => togglePreview(btn))
     }
+
+    // Crate Detail Modal
+    const modal = root.querySelector('[data-crate-modal]')
+    const modalNum = modal?.querySelector('[data-modal-num]')
+    const modalCount = modal?.querySelector('[data-modal-count]')
+    const modalTitle = modal?.querySelector('[data-modal-title]')
+    const modalSub = modal?.querySelector('[data-modal-sub]')
+    const modalDesc = modal?.querySelector('[data-modal-desc]')
+    const modalTags = modal?.querySelector('[data-modal-tags]')
+    const modalTracks = modal?.querySelector('[data-modal-tracks]')
+    const modalClose = modal?.querySelector('[data-modal-close]')
+
+    const createSvgIcon = kind => {
+      const svgNS = 'http://www.w3.org/2000/svg'
+      const svg = document.createElementNS(svgNS, 'svg')
+      svg.setAttribute('class', kind === 'play' ? 'icon-play' : 'icon-pause')
+      svg.setAttribute('viewBox', '0 0 16 16')
+      svg.setAttribute('width', '13')
+      svg.setAttribute('height', '13')
+      svg.setAttribute('fill', 'currentColor')
+      svg.setAttribute('aria-hidden', 'true')
+      if (kind === 'play') {
+        const path = document.createElementNS(svgNS, 'path')
+        path.setAttribute('d', 'M4 2.8v10.4L13 8 4 2.8z')
+        svg.appendChild(path)
+      } else {
+        const r1 = document.createElementNS(svgNS, 'rect')
+        r1.setAttribute('x', '3.5')
+        r1.setAttribute('y', '2.5')
+        r1.setAttribute('width', '3')
+        r1.setAttribute('height', '11')
+        r1.setAttribute('rx', '0.8')
+        const r2 = document.createElementNS(svgNS, 'rect')
+        r2.setAttribute('x', '9.5')
+        r2.setAttribute('y', '2.5')
+        r2.setAttribute('width', '3')
+        r2.setAttribute('height', '11')
+        r2.setAttribute('rx', '0.8')
+        svg.appendChild(r1)
+        svg.appendChild(r2)
+      }
+      return svg
+    }
+
+    const openCrateModal = crateId => {
+      if (!modal) return
+      const crate = musicCrates.find(c => c.id === crateId)
+      if (!crate) return
+
+      if (modalNum) modalNum.textContent = crate.number
+      if (modalCount) modalCount.textContent = `${crate.tracks.length} 首曲目`
+      if (modalTitle) modalTitle.textContent = crate.title
+      if (modalSub) modalSub.textContent = crate.subtitle
+      if (modalDesc) modalDesc.textContent = crate.description
+
+      if (modalTags) {
+        modalTags.replaceChildren()
+        for (const tag of crate.tags) {
+          const span = document.createElement('span')
+          span.textContent = tag
+          modalTags.appendChild(span)
+        }
+      }
+
+      if (modalTracks) {
+        modalTracks.replaceChildren()
+        crate.tracks.forEach((track, idx) => {
+          const row = document.createElement('div')
+          row.className = 'record-crate-track record-crate-modal-track'
+
+          const num = document.createElement('span')
+          num.className = 'record-crate-track-index'
+          num.textContent = String(idx + 1).padStart(2, '0')
+          row.appendChild(num)
+
+          const img = document.createElement('img')
+          img.src = track.coverImageUrl
+          img.alt = `${track.title} cover`
+          img.width = 40
+          img.height = 40
+          img.loading = 'lazy'
+          img.decoding = 'async'
+          row.appendChild(img)
+
+          const copy = document.createElement('div')
+          copy.className = 'record-crate-track-copy'
+          const strong = document.createElement('strong')
+          strong.textContent = track.title
+          const artist = document.createElement('span')
+          artist.textContent = track.artist
+          copy.appendChild(strong)
+          copy.appendChild(artist)
+          row.appendChild(copy)
+
+          const actions = document.createElement('div')
+          actions.className = 'record-crate-track-actions'
+
+          if (track.previewUrl) {
+            const playBtn = document.createElement('button')
+            playBtn.type = 'button'
+            playBtn.className = 'record-mini-play'
+            playBtn.setAttribute('data-preview-btn', '')
+            playBtn.setAttribute('data-preview-url', track.previewUrl)
+            playBtn.title = `试听 ${track.title}`
+            playBtn.setAttribute('aria-label', `试听 ${track.title}`)
+            playBtn.appendChild(createSvgIcon('play'))
+            playBtn.appendChild(createSvgIcon('pause'))
+            playBtn.addEventListener('click', () => togglePreview(playBtn))
+            actions.appendChild(playBtn)
+          }
+
+          const link = document.createElement('a')
+          link.href = track.spotifyUrl
+          link.target = '_blank'
+          link.rel = 'noopener noreferrer'
+          link.className = 'record-mini-link'
+          link.title = `在 Spotify 打开 ${track.title}`
+          link.textContent = '↗'
+          actions.appendChild(link)
+
+          row.appendChild(actions)
+          modalTracks.appendChild(row)
+        })
+      }
+
+      syncPlayingState()
+      if (typeof modal.showModal === 'function') {
+        modal.showModal()
+      } else {
+        modal.setAttribute('open', '')
+      }
+      if (modalTracks) modalTracks.scrollTop = 0
+    }
+
+    for (const trigger of root.querySelectorAll('[data-open-crate]')) {
+      trigger.addEventListener('click', () => {
+        const id = trigger.getAttribute('data-open-crate')
+        if (id) openCrateModal(id)
+      })
+    }
+
+    modalClose?.addEventListener('click', () => modal?.close())
+    modal?.addEventListener('click', event => {
+      if (event.target === modal) {
+        modal.close()
+      }
+    })
   }
 
   initRecordShelf()

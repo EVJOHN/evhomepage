@@ -3236,7 +3236,7 @@
 .record-crates-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
+    align-items: stretch;
     gap: 1rem;
 }
 
@@ -3305,6 +3305,7 @@
 
 .record-crate-tracks {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: 0.45rem;
     padding-top: 0.75rem;
@@ -3389,21 +3390,17 @@
     color: var(--product-primary);
 }
 
-.record-crate-more {
-    display: block;
-    margin-top: 0.25rem;
-}
-
 .record-crate-more-btn {
+    margin-top: auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
+    justify-content: space-between;
+    gap: 0.5rem;
     width: 100%;
-    min-height: 2.35rem;
-    padding: 0.45rem 0.75rem;
+    min-height: 2.4rem;
+    padding: 0.45rem 0.85rem;
     border: 1px solid var(--product-line);
-    border-radius: 9px;
+    border-radius: 10px;
     background: var(--product-bg);
     color: var(--product-primary);
     font-size: 0.78rem;
@@ -3411,17 +3408,12 @@
     line-height: 1.2;
     cursor: pointer;
     user-select: none;
-    list-style: none;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.record-crate-more-btn::-webkit-details-marker {
-    display: none;
-}
-
-.record-crate-more-btn::marker {
-    display: none;
-    content: "";
+.record-crate-more-arrow {
+    font-size: 0.85rem;
+    transition: transform 150ms ease;
 }
 
 .record-crate-more-btn:hover {
@@ -3430,30 +3422,138 @@
     color: var(--product-primary);
 }
 
+.record-crate-more-btn:hover .record-crate-more-arrow {
+    transform: translateX(2px);
+}
+
 .record-crate-more-btn:focus-visible {
     outline: 2px solid var(--product-primary);
     outline-offset: 2px;
 }
 
-.record-crate-more[open] > .record-crate-more-btn {
-    border-color: rgba(31, 100, 84, 0.32);
-    background: var(--product-primary-soft);
-    color: var(--product-primary);
-    margin-bottom: 0.45rem;
+/* Crate Detail Modal / Bottom Sheet */
+.record-crate-modal {
+    width: min(36rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: min(84vh, 46rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--product-line);
+    border-radius: 18px;
+    background: var(--product-surface);
+    color: var(--product-ink);
+    box-shadow: 0 24px 60px -20px rgba(28, 26, 23, 0.34), 0 4px 14px rgba(28, 26, 23, 0.08);
+    overflow: hidden;
 }
 
-.record-crate-more > .record-crate-track + .record-crate-track {
-    margin-top: 0.45rem;
+.record-crate-modal::backdrop {
+    background: rgba(24, 22, 19, 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
 
-.record-crate-more > .record-crate-tracks,
-.record-crate-more > .record-crate-more-tracks {
+.record-crate-modal-inner {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
+    max-height: min(84vh, 46rem);
+}
+
+.record-crate-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem 0.65rem;
+}
+
+.record-crate-modal-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.record-crate-modal-count {
+    font-size: 0.74rem;
+    font-weight: 680;
+    color: var(--product-faint);
+}
+
+.record-crate-modal-close {
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid var(--product-line);
+    border-radius: 999px;
+    background: var(--product-bg);
+    color: var(--product-muted);
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.record-crate-modal-close:hover {
+    border-color: rgba(31, 100, 84, 0.35);
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+}
+
+.record-crate-modal-intro {
+    padding: 0 1.25rem 1rem;
+    border-bottom: 1px solid var(--product-line);
+}
+
+.record-crate-modal-intro h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--product-ink);
+}
+
+.record-crate-modal-intro .record-crate-desc {
+    margin: 0.45rem 0 0.75rem;
+}
+
+.record-crate-modal-tracks {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0.75rem 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    overscroll-behavior: contain;
+}
+
+.record-crate-modal-track {
+    padding: 0.4rem 0.45rem;
+}
+
+.record-crate-track-index {
+    width: 1.4rem;
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--product-faint);
+    text-align: right;
+}
+
+@media (max-width: 640px) {
+    .record-crate-modal {
+        width: 100vw;
+        max-height: 86dvh;
+        margin: auto 0 0;
+        border-radius: 18px 18px 0 0;
+        border-bottom: 0;
+    }
+
+    .record-crate-modal-inner {
+        max-height: 86dvh;
+    }
+
+    .record-crate-modal-tracks {
+        padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+    }
 }
 
 .record-timeline-heading {
@@ -4143,7 +4243,7 @@
     }
 }
 
-/* Crisp vector play/pause toggle (no OS blue pause emoji) + expand/collapse label */
+/* Crisp vector play/pause toggle (no OS blue pause emoji) */
 .record-mini-play .icon-pause {
     display: none;
 }
@@ -4154,18 +4254,6 @@
 
 .record-mini-play.is-playing .icon-pause {
     display: block;
-}
-
-.record-crate-more .record-crate-more-open {
-    display: none;
-}
-
-.record-crate-more[open] .record-crate-more-closed {
-    display: none;
-}
-
-.record-crate-more[open] .record-crate-more-open {
-    display: inline;
 }
 
 .record-crate-more-btn:focus:not(:focus-visible) {
