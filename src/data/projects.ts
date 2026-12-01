@@ -35,7 +35,8 @@ export const projects: Project[] = [
     status: 'active',
     type: 'Agent 记忆工具',
     tags: ['Go', 'MCP', 'SQLite', 'XDNA2 / X1E / CUDA'],
-    href: 'https://github.com/evjohn-icu/recording-mcp',
+    href: '/projects/recording-mcp/',
+    repoUrl: 'https://github.com/evjohn-icu/recording-mcp',
     source: 'README',
   },
   {
@@ -46,7 +47,8 @@ export const projects: Project[] = [
     status: 'active',
     type: '视频智能检索',
     tags: ['Go', '视频理解', 'Multi-Model', 'MCP'],
-    href: 'https://github.com/evjohn-icu/nexusgate',
+    href: '/projects/nexusgate/',
+    repoUrl: 'https://github.com/evjohn-icu/nexusgate',
     source: 'README',
   },
   {
@@ -57,46 +59,8 @@ export const projects: Project[] = [
     status: 'maintained',
     type: 'Agent 基础设施插件',
     tags: ['DSH Market', 'Token 压缩', 'Plugin'],
-    href: 'https://github.com/evjohn-icu/dsh-rtk-bridge',
-    source: 'README',
-  },
-  {
-    slug: 'neuraxis',
-    name: 'Neuraxis',
-    summary: '给 ADHD 大脑造的执行脚手架：乱麻原样丢进去，AI 摊开成草案，点头才算数，提醒交给 Apple。目前唯一的真实用户是我自己。',
-    status: 'active',
-    type: '执行系统',
-    tags: ['ADHD', 'AI 拆解', 'Go/SwiftUI'],
-    href: '/neuraxis/',
-  },
-  {
-    slug: 'money-anchor-hermes-pack',
-    name: '钱锚',
-    summary: '帮我管住钱和消费冲动的小工具：账单、想买的东西、复盘和 ADHD Tax 都放到一个地方。',
-    status: 'active',
-    type: 'Hermes 包',
-    tags: ['记账', '消费复盘', 'Hermes'],
-    href: 'https://github.com/evjohn-icu/money-anchor-hermes-pack',
-    source: 'README',
-  },
-  {
-    slug: 'medpolicy-pathway-demo',
-    name: '政策迷宫',
-    summary: '把一堆政策条件拆成能走的路线图：输入规则和案例，看看哪条路径可能走得通。',
-    status: 'maintained',
-    type: '规则演示',
-    tags: ['政策规则', '路径判断', 'Go'],
-    href: 'https://github.com/evjohn-icu/medpolicy-pathway-demo',
-    source: 'README',
-  },
-  {
-    slug: 'jibuxia',
-    name: '记不下',
-    summary: '脑子装不下的时候先丢到这里：链接、资料、碎碎念，之后再整理成能搜索、能问答的外脑。',
-    status: 'stable',
-    type: '外脑工具',
-    tags: ['链接收纳', '资料整理', 'LLM'],
-    href: 'https://github.com/evjohn-icu/jibuxia',
+    href: '/projects/dsh-rtk-bridge/',
+    repoUrl: 'https://github.com/evjohn-icu/dsh-rtk-bridge',
     source: 'README',
   },
 ]
@@ -114,9 +78,9 @@ export const projectStats: ProjectStats = {
   tools: projects.filter(
     project =>
       project.type.includes('工具') ||
-      project.type.includes('包') ||
       project.type.includes('插件') ||
-      project.type.includes('检索'),
+      project.type.includes('检索') ||
+      project.type.includes('原生'),
   ).length,
   needsReadme: projects.filter(project => project.source !== 'README').length,
 }

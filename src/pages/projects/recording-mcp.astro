@@ -1,0 +1,762 @@
+---
+import ProductLayout from '@/layouts/ProductLayout.astro'
+import { url } from '@/utils/url-utils'
+
+const repoUrl = 'https://github.com/evjohn-icu/recording-mcp'
+
+const capabilities = [
+  {
+    index: '01',
+    accent: 'editorial',
+    title: '可修订记忆',
+    subtitle: 'Revisable Memory',
+    body: '把录音转写当成活的记忆条目管理：人工复核或补充订正后，旧版本自动退出活跃检索，不再污染后续回答，同时完整保留音频片段、时间偏移与修订记录。',
+  },
+  {
+    index: '02',
+    accent: 'primary',
+    title: 'MCP 混合检索',
+    subtitle: 'Hybrid Retrieval',
+    body: '结合字面全文检索、语义向量召回与上下文关联图谱，通过标准 MCP 工具暴露给 Agent，让模型按需读取高相关记忆与原始证据，而非整段塞入长转写稿。',
+  },
+  {
+    index: '03',
+    accent: 'primary',
+    title: '多端硬件本地推理适配',
+    subtitle: 'XDNA2 · X1E · CUDA',
+    body: '坚持 Local-First，录音与记忆库始终留在单文件 SQLite 中；正在持续推进 AMD XDNA2（NPU）、高通 X1E 与 NVIDIA GPU 的本地 ASR 及向量推理适配。',
+  },
+  {
+    index: '04',
+    accent: 'editorial',
+    title: '离线证据评估',
+    subtitle: 'Offline Evidence Eval',
+    body: '支持在完全离线环境下对检索召回与证据指向做回归评估：验证关键事实能否定位到正确录音片段，以及修订后过时陈述是否确实不再被误召回。',
+  },
+]
+
+const steps = [
+  {
+    num: '1',
+    title: '拉取仓库并启动本地服务',
+    detail: '单机运行 Go 服务与 SQLite 记忆库，同时拉起本地 Web UI 用于浏览、检视与人工复核。',
+  },
+  {
+    num: '2',
+    title: '接入录音与本地 ASR 转写',
+    detail: '导入本地音频或接收 Android 分块录音，完成端侧转写后在 Web UI 中修正专有名词与关键结论。',
+  },
+  {
+    num: '3',
+    title: '挂载为 Agent 的 MCP 记忆源',
+    detail: '在支持 MCP 的客户端中注册 recording-mcp，让 Agent 通过混合检索直接引用带出处的可信记忆。',
+  },
+]
+
+const usageSnippet = `# 1. 克隆并启动本地服务（含 Web UI 与 SQLite 记忆库）
+git clone https://github.com/evjohn-icu/recording-mcp.git
+cd recording-mcp
+go run ./cmd/recording-mcp
+
+# 2. MCP 客户端配置思路（如 Claude Desktop / Cursor / 本地 Agent）
+{
+  "mcpServers": {
+    "recording-memory": {
+      "command": "/path/to/recording-mcp",
+      "args": ["mcp", "--db", "./data/memory.db"]
+    }
+  }
+}`
+---
+
+<ProductLayout
+  title="recording-mcp"
+  description="Go + SQLite 本地录音记忆与 Agent 上下文工具"
+  active="projects"
+>
+  <article class="rmcp-page">
+    <nav class="rmcp-topbar" aria-label="项目导航">
+      <a class="rmcp-back-link" href={url('/projects/')}>
+        <span aria-hidden="true">←</span>
+        <span>返回 Projects</span>
+      </a>
+      <a
+        class="rmcp-github-btn"
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>GitHub 仓库</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <header class="rmcp-hero">
+      <div class="rmcp-hero-badges">
+        <span class="rmcp-badge primary">Active · Agent 记忆工具</span>
+        <span class="rmcp-badge">Local-First · Go + SQLite</span>
+      </div>
+      <h1>recording-mcp</h1>
+      <p class="rmcp-lead">
+        Go + SQLite 本地录音记忆与 Agent 上下文工具：把零散录音变成可修订、可追溯的混合检索记忆库，提供标准 MCP 接口与本地 Web UI。
+      </p>
+      <div class="rmcp-tags" aria-label="技术标签">
+        <span>Go</span>
+        <span>SQLite</span>
+        <span>MCP</span>
+        <span>混合检索</span>
+        <span>AMD XDNA2 / 高通 X1E / NVIDIA</span>
+      </div>
+    </header>
+
+    <section class="rmcp-panel rmcp-diagram-section" aria-labelledby="rmcp-arch-title">
+      <div class="rmcp-section-head">
+        <div>
+          <span class="rmcp-kicker">Architecture</span>
+          <h2 id="rmcp-arch-title">端到端数据与记忆流</h2>
+        </div>
+        <span class="rmcp-hint">全程本地运行 · 修订闭环</span>
+      </div>
+
+      <div class="rmcp-diagram-scroll">
+        <svg
+          class="rmcp-arch-svg"
+          viewBox="0 0 760 220"
+          role="img"
+          aria-labelledby="rmcp-svg-title rmcp-svg-desc"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title id="rmcp-svg-title">recording-mcp 系统架构图</title>
+          <desc id="rmcp-svg-desc">
+            Android 分块录音与本地音频经本地 ASR 转写（支持 AMD XDNA2、高通 X1E、NVIDIA），进入 Go + SQLite 可修订记忆库保留来源与人工复核，再由 MCP 混合检索与 Web UI 提供上下文与修订回流。
+          </desc>
+
+          <defs>
+            <marker
+              id="rmcp-arrow-primary"
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1F6454" />
+            </marker>
+            <marker
+              id="rmcp-arrow-editorial"
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="7"
+              markerHeight="7"
+              orient="auto"
+            >
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97724" />
+            </marker>
+          </defs>
+
+          <!-- Background subtle canvas -->
+          <rect x="2" y="2" width="756" height="216" rx="10" fill="#F6F3EC" stroke="rgba(28,26,23,0.09)" />
+
+          <!-- Node 1: Android 分块录音 / 本地音频 -->
+          <g>
+            <rect x="16" y="20" width="164" height="136" rx="8" fill="#FFFEFA" stroke="rgba(28,26,23,0.16)" stroke-width="1.2" />
+            <rect x="16" y="20" width="164" height="28" rx="8" fill="#F2EEE4" />
+            <rect x="16" y="40" width="164" height="8" fill="#F2EEE4" />
+            <text x="98" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#645F57">01 · 音频输入</text>
+            <text x="98" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1A17">录音与本地音频</text>
+            <text x="98" y="96" text-anchor="middle" font-size="12" fill="#645F57">Android 分块录音</text>
+            <text x="98" y="116" text-anchor="middle" font-size="12" fill="#645F57">本地音频文件导入</text>
+            <text x="98" y="136" text-anchor="middle" font-size="12" fill="#645F57">原始时间戳留存</text>
+          </g>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="180" y1="88" x2="201" y2="88" stroke="#1F6454" stroke-width="1.8" marker-end="url(#rmcp-arrow-primary)" />
+
+          <!-- Node 2: 本地 ASR 转写 -->
+          <g>
+            <rect x="204" y="20" width="164" height="136" rx="8" fill="#FFFEFA" stroke="#1F6454" stroke-width="1.4" />
+            <rect x="204" y="20" width="164" height="28" rx="8" fill="rgba(31,100,84,0.11)" />
+            <rect x="204" y="40" width="164" height="8" fill="rgba(31,100,84,0.11)" />
+            <text x="286" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1F6454">02 · 端侧推理</text>
+            <text x="286" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1A17">本地 ASR 转写</text>
+            <text x="286" y="96" text-anchor="middle" font-size="12" fill="#645F57">AMD XDNA2 NPU</text>
+            <text x="286" y="116" text-anchor="middle" font-size="12" fill="#645F57">高通 X1E / NVIDIA</text>
+            <text x="286" y="136" text-anchor="middle" font-size="12" fill="#645F57">离线低延迟转写</text>
+          </g>
+
+          <!-- Arrow 2 -> 3 -->
+          <line x1="368" y1="88" x2="389" y2="88" stroke="#1F6454" stroke-width="1.8" marker-end="url(#rmcp-arrow-primary)" />
+
+          <!-- Node 3: Go + SQLite 可修订记忆库 -->
+          <g>
+            <rect x="392" y="20" width="164" height="136" rx="8" fill="#FFFEFA" stroke="#D97724" stroke-width="1.6" />
+            <rect x="392" y="20" width="164" height="28" rx="8" fill="rgba(217,119,36,0.13)" />
+            <rect x="392" y="40" width="164" height="8" fill="rgba(217,119,36,0.13)" />
+            <text x="474" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#B85D14">03 · 可修订核心</text>
+            <text x="474" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1A17">Go + SQLite 记忆库</text>
+            <text x="474" y="96" text-anchor="middle" font-size="12" fill="#645F57">保留来源与证据链</text>
+            <text x="474" y="116" text-anchor="middle" font-size="12" fill="#645F57">支持人工复核修订</text>
+            <text x="474" y="136" text-anchor="middle" font-size="12" fill="#645F57">旧版本自动退检</text>
+          </g>
+
+          <!-- Arrow 3 -> 4 -->
+          <line x1="556" y1="88" x2="577" y2="88" stroke="#1F6454" stroke-width="1.8" marker-end="url(#rmcp-arrow-primary)" />
+
+          <!-- Node 4: MCP 混合检索 & Web UI -->
+          <g>
+            <rect x="580" y="20" width="164" height="136" rx="8" fill="#FFFEFA" stroke="#1F6454" stroke-width="1.4" />
+            <rect x="580" y="20" width="164" height="28" rx="8" fill="rgba(31,100,84,0.11)" />
+            <rect x="580" y="40" width="164" height="8" fill="rgba(31,100,84,0.11)" />
+            <text x="662" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1F6454">04 · 上下文出口</text>
+            <text x="662" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1C1A17">MCP &amp; 本地 Web UI</text>
+            <text x="662" y="96" text-anchor="middle" font-size="12" fill="#645F57">字面 + 向量 + 关联</text>
+            <text x="662" y="116" text-anchor="middle" font-size="12" fill="#645F57">混合证据检索</text>
+            <text x="662" y="136" text-anchor="middle" font-size="12" fill="#645F57">直连 Agent 上下文</text>
+          </g>
+
+          <!-- Bottom feedback loop: Web UI review -> Memory revision -->
+          <path
+            d="M 662 156 L 662 192 L 474 192 L 474 160"
+            fill="none"
+            stroke="#D97724"
+            stroke-width="1.5"
+            stroke-dasharray="5 4"
+            marker-end="url(#rmcp-arrow-editorial)"
+          />
+          <rect x="498" y="178" width="140" height="24" rx="12" fill="#FFFEFA" stroke="rgba(217,119,36,0.35)" />
+          <text x="568" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="#B85D14">人工复核修订回流</text>
+
+          <!-- Bottom left provenance note -->
+          <rect x="16" y="178" width="352" height="24" rx="6" fill="#FFFEFA" stroke="rgba(28,26,23,0.1)" />
+          <text x="192" y="194" text-anchor="middle" font-size="12" fill="#645F57">单机本地优先：原始音频、转写稿与修订历史均可回溯</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="rmcp-panel rmcp-problem" aria-labelledby="rmcp-why-title">
+      <div class="rmcp-section-head">
+        <div>
+          <span class="rmcp-kicker">Why It Exists</span>
+          <h2 id="rmcp-why-title">它是什么 &amp; 解决什么痛点</h2>
+        </div>
+      </div>
+
+      <p class="rmcp-body">
+        日常会议、访谈或随手语音备忘录往往承载着大量真实上下文，但大多数录音转写工具把结果当成<strong>一次性静态文本</strong>：听写错了一个人名、口误改了方案，或者一周后结论更新，旧的错误片段依然躺在向量库里，Agent 一检索就反复引用过时内容。
+      </p>
+
+      <div class="rmcp-compare-grid">
+        <div class="rmcp-compare-card muted">
+          <h3>传统一次性转写稿</h3>
+          <ul>
+            <li>转写完即固化，订正错字或更新结论后旧文本仍留在索引中</li>
+            <li>整篇文档切块喂给模型，难以区分原话、草稿与最终确认项</li>
+            <li>召回片段缺少来源锚点，Agent 答错时很难反查原始录音</li>
+          </ul>
+        </div>
+        <div class="rmcp-compare-card highlight">
+          <h3>recording-mcp 的可修订记忆</h3>
+          <ul>
+            <li><strong>修订即退检</strong>：条目修订后，过时内容自动退出活跃检索，避免上下文污染</li>
+            <li><strong>证据可回溯</strong>：每条记忆绑定原始音频片段与转写来源，支持随时核对</li>
+            <li><strong>人工复核留痕</strong>：在本地 Web UI 中标记确认与订正，Agent 优先采信复核后的记忆</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="rmcp-section" aria-labelledby="rmcp-cap-title">
+      <div class="rmcp-section-head">
+        <div>
+          <span class="rmcp-kicker">Core Capabilities</span>
+          <h2 id="rmcp-cap-title">核心能力</h2>
+        </div>
+      </div>
+
+      <div class="rmcp-cap-grid">
+        {capabilities.map(item => (
+          <article class:list={['rmcp-cap-card', item.accent]}>
+            <div class="rmcp-cap-top">
+              <span class="rmcp-cap-index">{item.index}</span>
+              <span class="rmcp-cap-sub">{item.subtitle}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="rmcp-panel rmcp-usage" aria-labelledby="rmcp-usage-title">
+      <div class="rmcp-section-head">
+        <div>
+          <span class="rmcp-kicker">Quick Start</span>
+          <h2 id="rmcp-usage-title">怎么用</h2>
+        </div>
+        <a
+          class="rmcp-inline-link"
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          查看完整 README ↗
+        </a>
+      </div>
+
+      <ol class="rmcp-steps">
+        {steps.map(step => (
+          <li>
+            <span class="rmcp-step-num" aria-hidden="true">{step.num}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="rmcp-code-wrap">
+        <div class="rmcp-code-head">
+          <span>本地启动与 MCP 接入示例</span>
+          <span>Go · SQLite · MCP</span>
+        </div>
+        <pre><code>{usageSnippet}</code></pre>
+      </div>
+    </section>
+  </article>
+</ProductLayout>
+
+<style>
+  .rmcp-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 66rem;
+    margin: 0 auto;
+  }
+
+  .rmcp-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .rmcp-back-link,
+  .rmcp-github-btn,
+  .rmcp-inline-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  }
+
+  .rmcp-back-link {
+    border: 1px solid var(--product-line);
+    background: var(--product-surface);
+    color: var(--product-muted);
+  }
+
+  .rmcp-back-link:hover {
+    border-color: var(--product-primary);
+    color: var(--product-primary);
+    background: var(--product-primary-soft);
+  }
+
+  .rmcp-github-btn {
+    border: 1px solid var(--product-primary);
+    background: var(--product-primary);
+    color: #fffefa;
+  }
+
+  .rmcp-github-btn:hover {
+    background: #185143;
+    border-color: #185143;
+  }
+
+  .rmcp-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    background: var(--product-surface);
+  }
+
+  .rmcp-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rmcp-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--product-line);
+    background: var(--product-surface-soft);
+    color: var(--product-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .rmcp-badge.primary {
+    border-color: rgba(31, 100, 84, 0.25);
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+  }
+
+  .rmcp-hero h1 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .rmcp-lead {
+    margin: 0;
+    max-width: 52rem;
+    color: var(--product-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .rmcp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+  }
+
+  .rmcp-tags span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--product-line);
+    background: var(--product-bg);
+    color: var(--product-muted);
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+
+  .rmcp-panel {
+    padding: clamp(1.15rem, 2.4vw, 1.65rem);
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    background: var(--product-surface);
+  }
+
+  .rmcp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .rmcp-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .rmcp-section .rmcp-section-head {
+    margin-bottom: 0;
+  }
+
+  .rmcp-kicker {
+    display: block;
+    color: var(--product-editorial);
+    font-size: 0.75rem;
+    font-weight: 760;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .rmcp-section-head h2 {
+    margin: 0.25rem 0 0;
+    color: var(--product-ink);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 780;
+    line-height: 1.25;
+  }
+
+  .rmcp-hint {
+    color: var(--product-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .rmcp-diagram-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+
+  .rmcp-arch-svg {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  }
+
+  .rmcp-body {
+    margin: 0 0 1.15rem;
+    color: var(--product-muted);
+    font-size: 0.94rem;
+    line-height: 1.72;
+  }
+
+  .rmcp-body strong {
+    color: var(--product-ink);
+    font-weight: 720;
+  }
+
+  .rmcp-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rmcp-compare-card {
+    padding: 1rem 1.15rem;
+    border-radius: 8px;
+    border: 1px solid var(--product-line);
+  }
+
+  .rmcp-compare-card.muted {
+    background: var(--product-bg);
+  }
+
+  .rmcp-compare-card.highlight {
+    background: linear-gradient(180deg, rgba(31, 100, 84, 0.06), rgba(217, 119, 36, 0.04));
+    border-color: rgba(31, 100, 84, 0.26);
+  }
+
+  .rmcp-compare-card h3 {
+    margin: 0 0 0.65rem;
+    color: var(--product-ink);
+    font-size: 0.95rem;
+    font-weight: 760;
+  }
+
+  .rmcp-compare-card.highlight h3 {
+    color: var(--product-primary);
+  }
+
+  .rmcp-compare-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: var(--product-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .rmcp-compare-card li strong {
+    color: var(--product-ink);
+  }
+
+  .rmcp-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rmcp-cap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid var(--product-line);
+    border-top-width: 3px;
+    border-radius: 10px;
+    background: var(--product-surface);
+  }
+
+  .rmcp-cap-card.primary {
+    border-top-color: var(--product-primary);
+  }
+
+  .rmcp-cap-card.editorial {
+    border-top-color: var(--product-editorial);
+  }
+
+  .rmcp-cap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .rmcp-cap-index {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--product-primary);
+  }
+
+  .rmcp-cap-card.editorial .rmcp-cap-index {
+    color: var(--product-editorial);
+  }
+
+  .rmcp-cap-sub {
+    color: var(--product-faint);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .rmcp-cap-card h3 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 1.02rem;
+    font-weight: 760;
+    line-height: 1.3;
+  }
+
+  .rmcp-cap-card p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .rmcp-inline-link {
+    padding: 0 0.85rem;
+    border: 1px solid var(--product-line);
+    background: var(--product-bg);
+    color: var(--product-primary);
+  }
+
+  .rmcp-inline-link:hover {
+    border-color: var(--product-primary);
+    background: var(--product-primary-soft);
+  }
+
+  .rmcp-steps {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .rmcp-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.95rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--product-line);
+    background: var(--product-bg);
+  }
+
+  .rmcp-step-num {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 999px;
+    background: var(--product-primary);
+    color: #fffefa;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .rmcp-steps h3 {
+    margin: 0 0 0.3rem;
+    color: var(--product-ink);
+    font-size: 0.92rem;
+    font-weight: 760;
+    line-height: 1.35;
+  }
+
+  .rmcp-steps p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .rmcp-code-wrap {
+    border: 1px solid var(--product-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #1f1d1a;
+  }
+
+  .rmcp-code-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid rgba(255, 254, 250, 0.1);
+    color: rgba(255, 254, 250, 0.7);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .rmcp-code-wrap pre {
+    margin: 0;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: transparent;
+    color: #f6f3ec;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .rmcp-code-wrap code {
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  @media (max-width: 900px) {
+    .rmcp-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .rmcp-compare-grid,
+    .rmcp-cap-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .rmcp-topbar {
+      gap: 0.6rem;
+    }
+
+    .rmcp-back-link,
+    .rmcp-github-btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

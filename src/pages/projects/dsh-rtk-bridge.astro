@@ -1,0 +1,1045 @@
+---
+import ProductLayout from '@/layouts/ProductLayout.astro'
+import { url } from '@/utils/url-utils'
+
+const highlights = [
+  {
+    kicker: 'Token 实测',
+    title: '实测省 34–77% Token',
+    body: '把冗长的 git status、diff、测试日志与构建输出交给本地 rtk 提炼，保留关键状态与错误线索，显著压缩 Agent 上下文开销。',
+    accent: 'primary',
+  },
+  {
+    kicker: '可靠性优先',
+    title: '严格 Fail-Open 协议',
+    body: '无论 rtk 缺失、执行超时还是遇到不支持的命令形态，一律静默退回原始 Shell 命令执行，绝不阻断 Agent 工作流。',
+    accent: 'editorial',
+  },
+  {
+    kicker: '跨平台细节',
+    title: 'macOS & Windows 别名安全',
+    body: '针对 macOS 与 Windows PowerShell / CMD 中的内建别名与语法差异做显式规避，避免改写破坏用户既有 Shell 习惯。',
+    accent: 'primary',
+  },
+  {
+    kicker: '开箱分发',
+    title: '已上架 DSH Market 与 npm',
+    body: '无需手动编译或改源码，直接通过 dsh plugin 一行命令安装启用，零 DSH 内部私有依赖，不受版本锁限制。',
+    accent: 'editorial',
+  },
+]
+---
+
+<ProductLayout
+  active="projects"
+  title="dsh-rtk-bridge"
+  description="DeepSeek Harness 插件：经本地 rtk 压缩 Shell 工具输出，减少 34–77% Token"
+>
+  <article class="drb-page">
+    <div class="drb-topbar">
+      <a class="drb-back" href={url('/projects/')}>
+        <span aria-hidden="true">←</span>
+        <span>返回 Projects</span>
+      </a>
+      <div class="drb-top-actions">
+        <span class="drb-badge">
+          <span class="drb-badge-dot" aria-hidden="true"></span>
+          DSH Market · npm
+        </span>
+        <a
+          class="drb-github-btn"
+          href="https://github.com/evjohn-icu/dsh-rtk-bridge"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub 仓库 ↗
+        </a>
+      </div>
+    </div>
+
+    <header class="drb-hero">
+      <div class="drb-hero-copy">
+        <span class="drb-kicker">DeepSeek Harness Plugin · Agent 基础设施</span>
+        <h1>dsh-rtk-bridge</h1>
+        <p class="drb-lead">
+          一条零侵入的 Shell 能力接缝：在 DeepSeek Harness 调用终端工具时，将命令透明交给本地
+          <code>rtk</code> 压缩输出，让 Agent 只读高信噪比摘要，实测减少 <strong>34–77%</strong> 工具输出 Token。
+        </p>
+        <div class="drb-meta-pills">
+          <span>零 DSH 内部依赖</span>
+          <span>严格 Fail-Open</span>
+          <span>macOS &amp; Windows 安全</span>
+          <span>已上架 DSH Market</span>
+        </div>
+      </div>
+
+      <div class="drb-diagram-card">
+        <div class="drb-diagram-head">
+          <span>工作流示意</span>
+          <span class="drb-diagram-hint">正常压缩主路径 &amp; Fail-Open 透传分支</span>
+        </div>
+        <div class="drb-diagram-wrap">
+          <svg
+            viewBox="0 0 760 210"
+            role="img"
+            aria-label="dsh-rtk-bridge 工作流程图：DSH Agent 发起 Shell 命令，经 dsh-rtk-bridge 零侵入能力接缝，正常走 rtk rewrite 压缩输出省 34-77% Token；若超时、不支持或命中 Windows 别名则走虚线 fail-open 分支原命令无损透传"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <marker
+                id="drb-arrow-primary"
+                viewBox="0 0 10 10"
+                refX="8.5"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1F6454" />
+              </marker>
+              <marker
+                id="drb-arrow-editorial"
+                viewBox="0 0 10 10"
+                refX="8.5"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97724" />
+              </marker>
+            </defs>
+
+            <!-- Node 1: DSH Agent -->
+            <rect
+              x="16"
+              y="22"
+              width="212"
+              height="82"
+              rx="10"
+              fill="#FFFEFA"
+              stroke="rgba(28,26,23,0.18)"
+              stroke-width="1.4"
+            />
+            <text
+              x="122"
+              y="46"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#645F57"
+            >
+              DSH Agent
+            </text>
+            <text
+              x="122"
+              y="68"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="700"
+              fill="#1C1A17"
+            >
+              发起 Shell 命令
+            </text>
+            <text
+              x="122"
+              y="89"
+              text-anchor="middle"
+              font-size="12"
+              fill="#645F57"
+              font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            >
+              如 git status
+            </text>
+
+            <!-- Arrow 1 -> 2 -->
+            <line
+              x1="228"
+              y1="63"
+              x2="269"
+              y2="63"
+              stroke="#1F6454"
+              stroke-width="1.8"
+              marker-end="url(#drb-arrow-primary)"
+            />
+
+            <!-- Node 2: dsh-rtk-bridge -->
+            <rect
+              x="274"
+              y="18"
+              width="212"
+              height="90"
+              rx="10"
+              fill="#EDF5F2"
+              stroke="#1F6454"
+              stroke-width="1.8"
+            />
+            <text
+              x="380"
+              y="43"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#1F6454"
+            >
+              零侵入能力接缝
+            </text>
+            <text
+              x="380"
+              y="67"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="800"
+              fill="#1C1A17"
+              font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            >
+              dsh-rtk-bridge
+            </text>
+            <text
+              x="380"
+              y="90"
+              text-anchor="middle"
+              font-size="12"
+              fill="#645F57"
+            >
+              规则匹配 · 别名与超时守卫
+            </text>
+
+            <!-- Arrow 2 -> 3 -->
+            <line
+              x1="486"
+              y1="63"
+              x2="527"
+              y2="63"
+              stroke="#1F6454"
+              stroke-width="1.8"
+              marker-end="url(#drb-arrow-primary)"
+            />
+
+            <!-- Node 3: rtk rewrite output -->
+            <rect
+              x="532"
+              y="22"
+              width="212"
+              height="82"
+              rx="10"
+              fill="#FFFEFA"
+              stroke="#1F6454"
+              stroke-width="1.5"
+            />
+            <text
+              x="638"
+              y="46"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#1F6454"
+            >
+              rtk rewrite 压缩输出
+            </text>
+            <text
+              x="638"
+              y="69"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="800"
+              fill="#1F6454"
+            >
+              省 34–77% Token
+            </text>
+            <text
+              x="638"
+              y="90"
+              text-anchor="middle"
+              font-size="12"
+              fill="#645F57"
+            >
+              高信噪比摘要回传 Agent
+            </text>
+
+            <!-- Dashed Fail-Open vertical arrow -->
+            <line
+              x1="380"
+              y1="108"
+              x2="380"
+              y2="136"
+              stroke="#D97724"
+              stroke-width="1.7"
+              stroke-dasharray="5 4"
+              marker-end="url(#drb-arrow-editorial)"
+            />
+
+            <!-- Fail-Open Condition Box -->
+            <rect
+              x="220"
+              y="141"
+              width="266"
+              height="50"
+              rx="9"
+              fill="#FDF5EC"
+              stroke="#D97724"
+              stroke-width="1.4"
+              stroke-dasharray="5 3"
+            />
+            <text
+              x="353"
+              y="162"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#D97724"
+            >
+              Fail-Open 安全降级条件
+            </text>
+            <text
+              x="353"
+              y="181"
+              text-anchor="middle"
+              font-size="12"
+              fill="#645F57"
+            >
+              超时 / 不支持 / Windows 别名
+            </text>
+
+            <!-- Dashed Fail-Open horizontal arrow -->
+            <line
+              x1="486"
+              y1="166"
+              x2="527"
+              y2="166"
+              stroke="#D97724"
+              stroke-width="1.7"
+              stroke-dasharray="5 4"
+              marker-end="url(#drb-arrow-editorial)"
+            />
+
+            <!-- Fail-Open Output Box -->
+            <rect
+              x="532"
+              y="141"
+              width="212"
+              height="50"
+              rx="9"
+              fill="#FFFEFA"
+              stroke="#D97724"
+              stroke-width="1.4"
+              stroke-dasharray="5 3"
+            />
+            <text
+              x="638"
+              y="163"
+              text-anchor="middle"
+              font-size="13"
+              font-weight="700"
+              fill="#1C1A17"
+            >
+              原命令无损透传
+            </text>
+            <text
+              x="638"
+              y="182"
+              text-anchor="middle"
+              font-size="12"
+              fill="#645F57"
+            >
+              不报错 · 不中断执行
+            </text>
+
+            <!-- Legend (bottom-left) -->
+            <line
+              x1="22"
+              y1="156"
+              x2="48"
+              y2="156"
+              stroke="#1F6454"
+              stroke-width="2"
+            />
+            <text x="56" y="160" font-size="12" fill="#645F57">正常压缩路径</text>
+
+            <line
+              x1="22"
+              y1="180"
+              x2="48"
+              y2="180"
+              stroke="#D97724"
+              stroke-width="2"
+              stroke-dasharray="5 3"
+            />
+            <text x="56" y="184" font-size="12" fill="#645F57">Fail-Open 透传</text>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: What it is & Pain points -->
+    <section class="drb-section">
+      <div class="drb-section-head">
+        <span class="drb-step">01</span>
+        <div>
+          <h2>它是什么 &amp; 解决什么痛点</h2>
+          <p>让 Agent 读浓缩后的命令结果，而不是几百行原始终端噪音。</p>
+        </div>
+      </div>
+
+      <div class="drb-two-col">
+        <div class="drb-card">
+          <h3>为什么需要这层桥接</h3>
+          <p>
+            写代码时，Agent 每轮都会高频执行 <code>git status</code>、<code>git diff</code>、测试套件或构建命令。
+            原始 stdout 往往夹杂大量重复路径、进度条、提示语和样板信息，把宝贵的上下文窗口迅速塞满，既拖慢推理也推高 Token 账单。
+          </p>
+          <p>
+            <code>dsh-rtk-bridge</code> 在 DeepSeek Harness 的标准插件接缝处，把可压缩的 Shell 命令转交给本地
+            <code>rtk</code> 处理，只把高密度的结构化结果送回模型。
+          </p>
+        </div>
+
+        <div class="drb-card drb-card-soft">
+          <h3>工程边界与设计克制</h3>
+          <ul class="drb-list">
+            <li>
+              <strong>零 DSH 内部依赖</strong>：只走公开插件接口，不侵入核心代码，不依赖内部私有模块。
+            </li>
+            <li>
+              <strong>不受版本锁限制</strong>：DeepSeek Harness 正常升级时无需等待插件同步发版，维护成本极低。
+            </li>
+            <li>
+              <strong>严格 Fail-Open</strong>：任何异常、超时或未知命令都会自动放行原命令，绝不把一次优化变成单点故障。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Core Highlights -->
+    <section class="drb-section">
+      <div class="drb-section-head">
+        <span class="drb-step">02</span>
+        <div>
+          <h2>核心亮点</h2>
+          <p>把「省 Token」做成默认开启、平时感觉不到存在的基础设施。</p>
+        </div>
+      </div>
+
+      <div class="drb-highlight-grid">
+        {highlights.map(item => (
+          <div class:list={['drb-highlight-card', item.accent === 'editorial' && 'is-editorial']}>
+            <span class="drb-card-kicker">{item.kicker}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 3: Install & Usage + Before/After -->
+    <section class="drb-section">
+      <div class="drb-section-head">
+        <span class="drb-step">03</span>
+        <div>
+          <h2>怎么装 &amp; 怎么用</h2>
+          <p>两步装好即可生效，无需修改已有 Prompt 或工作流习惯。</p>
+        </div>
+      </div>
+
+      <div class="drb-install-grid">
+        <div class="drb-code-card">
+          <div class="drb-code-head">
+            <span class="drb-code-label">Step 1 · 安装本地 rtk</span>
+            <span class="drb-code-tag">Homebrew</span>
+          </div>
+          <pre><code>brew install rtk</code></pre>
+          <p class="drb-code-note">
+            用于本地执行命令输出改写与摘要提取；若本机暂未安装，插件会自动 Fail-Open 透传原命令。
+          </p>
+        </div>
+
+        <div class="drb-code-card">
+          <div class="drb-code-head">
+            <span class="drb-code-label">Step 2 · 添加到 DeepSeek Harness</span>
+            <span class="drb-code-tag is-primary">DSH Market</span>
+          </div>
+          <pre><code>dsh plugin --profile desktop add dsh-rtk-bridge</code></pre>
+          <p class="drb-code-note">
+            启用后自动接管支持的 Shell 工具调用，无需改写提示词或手动加前缀。
+          </p>
+        </div>
+      </div>
+
+      <div class="drb-compare">
+        <div class="drb-compare-head">
+          <h3>效果前后对比</h3>
+          <span class="drb-compare-pill">以典型 <code>git status</code> 场景为例</span>
+        </div>
+
+        <div class="drb-compare-grid">
+          <div class="drb-terminal">
+            <div class="drb-terminal-bar">
+              <span>压缩前 · 原始 Shell 输出</span>
+              <span class="drb-metric is-muted">冗余提示多 · 上下文开销高</span>
+            </div>
+            <pre><code>On branch feat/plugin-bridge
+Your branch is up to date with 'origin/feat/plugin-bridge'.
+
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+        modified:   src/bridge.ts
+        modified:   src/guards/windows-alias.ts
+        modified:   test/bridge.test.ts
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+        docs/benchmark.md
+
+no changes added to commit (use "git add" and/or "git commit -a")</code></pre>
+          </div>
+
+          <div class="drb-terminal is-after">
+            <div class="drb-terminal-bar">
+              <span>压缩后 · 经 rtk rewrite 输出</span>
+              <span class="drb-metric is-primary">实测省 34–77% Token</span>
+            </div>
+            <pre><code>branch: feat/plugin-bridge (up to date)
+M src/bridge.ts
+M src/guards/windows-alias.ts
+M test/bridge.test.ts
+? docs/benchmark.md</code></pre>
+            <p class="drb-terminal-foot">
+              去掉重复帮助文案与装饰空行，保留分支状态、变更类型与精确路径；大仓库 diff / 测试日志场景压缩收益更显著。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</ProductLayout>
+
+<style>
+  .drb-page {
+    max-width: 68rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  /* Top bar */
+  .drb-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--product-line);
+  }
+
+  .drb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--product-muted);
+    font-size: 0.92rem;
+    font-weight: 650;
+    padding: 0.4rem 0.65rem 0.4rem 0.45rem;
+    border-radius: 8px;
+    transition: color 160ms ease, background-color 160ms ease;
+  }
+
+  .drb-back:hover {
+    color: var(--product-primary);
+    background: var(--product-primary-soft);
+  }
+
+  .drb-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .drb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 119, 36, 0.28);
+    background: var(--product-editorial-soft);
+    color: var(--product-editorial);
+    font-size: 0.8rem;
+    font-weight: 720;
+    letter-spacing: 0.01em;
+  }
+
+  .drb-badge-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--product-editorial);
+  }
+
+  .drb-github-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    background: var(--product-primary);
+    color: #fffefa;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  .drb-github-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  /* Hero */
+  .drb-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .drb-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .drb-kicker {
+    display: inline-flex;
+    align-self: flex-start;
+    color: var(--product-primary);
+    font-size: 0.8rem;
+    font-weight: 740;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .drb-hero h1 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 820;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .drb-lead {
+    margin: 0;
+    max-width: 48rem;
+    color: var(--product-muted);
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    line-height: 1.7;
+  }
+
+  .drb-lead strong {
+    color: var(--product-primary);
+    font-weight: 760;
+  }
+
+  .drb-lead code,
+  .drb-card code,
+  .drb-compare-pill code {
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+    background: var(--product-surface-soft);
+    border: 1px solid var(--product-line);
+    color: var(--product-ink);
+    font-size: 0.88em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .drb-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .drb-meta-pills span {
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--product-line);
+    background: var(--product-surface);
+    color: var(--product-muted);
+    font-size: 0.8rem;
+    font-weight: 620;
+  }
+
+  /* Diagram card */
+  .drb-diagram-card {
+    border: 1px solid var(--product-line);
+    border-radius: 12px;
+    background: var(--product-surface);
+    padding: clamp(1rem, 2.2vw, 1.4rem);
+  }
+
+  .drb-diagram-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--product-ink);
+  }
+
+  .drb-diagram-hint {
+    color: var(--product-faint);
+    font-weight: 560;
+  }
+
+  .drb-diagram-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .drb-diagram-wrap svg {
+    width: 100%;
+    min-width: 540px;
+    height: auto;
+    display: block;
+  }
+
+  /* Sections */
+  .drb-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .drb-section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .drb-step {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+    font-size: 0.82rem;
+    font-weight: 800;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    margin-top: 0.1rem;
+  }
+
+  .drb-section-head h2 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 780;
+    line-height: 1.25;
+  }
+
+  .drb-section-head p {
+    margin: 0.3rem 0 0;
+    color: var(--product-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  /* Two column */
+  .drb-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .drb-card {
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    background: var(--product-surface);
+    padding: clamp(1.1rem, 2.2vw, 1.45rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .drb-card-soft {
+    background: var(--product-surface-soft);
+  }
+
+  .drb-card h3 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 1.02rem;
+    font-weight: 740;
+  }
+
+  .drb-card p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+
+  .drb-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: var(--product-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .drb-list strong {
+    color: var(--product-ink);
+    font-weight: 720;
+  }
+
+  /* Highlights grid */
+  .drb-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .drb-highlight-card {
+    border: 1px solid var(--product-line);
+    border-top: 3px solid var(--product-primary);
+    border-radius: 10px;
+    background: var(--product-surface);
+    padding: clamp(1rem, 2vw, 1.35rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .drb-highlight-card.is-editorial {
+    border-top-color: var(--product-editorial);
+  }
+
+  .drb-card-kicker {
+    font-size: 0.76rem;
+    font-weight: 740;
+    color: var(--product-primary);
+    letter-spacing: 0.03em;
+  }
+
+  .drb-highlight-card.is-editorial .drb-card-kicker {
+    color: var(--product-editorial);
+  }
+
+  .drb-highlight-card h3 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 1.04rem;
+    font-weight: 760;
+    line-height: 1.3;
+  }
+
+  .drb-highlight-card p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* Install cards */
+  .drb-install-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .drb-code-card {
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    background: var(--product-surface);
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .drb-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .drb-code-label {
+    font-size: 0.88rem;
+    font-weight: 740;
+    color: var(--product-ink);
+  }
+
+  .drb-code-tag {
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--product-surface-soft);
+    color: var(--product-muted);
+  }
+
+  .drb-code-tag.is-primary {
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+  }
+
+  .drb-code-card pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: #1c1a17;
+    color: #f6f3ec;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .drb-code-note {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  /* Before / After Compare */
+  .drb-compare {
+    border: 1px solid var(--product-line);
+    border-radius: 12px;
+    background: var(--product-surface);
+    padding: clamp(1rem, 2.2vw, 1.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .drb-compare-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .drb-compare-head h3 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 1.02rem;
+    font-weight: 760;
+  }
+
+  .drb-compare-pill {
+    font-size: 0.82rem;
+    color: var(--product-muted);
+  }
+
+  .drb-compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .drb-terminal {
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    background: var(--product-surface-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drb-terminal.is-after {
+    border-color: rgba(31, 100, 84, 0.35);
+    background: #f3f8f6;
+  }
+
+  .drb-terminal-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--product-line);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--product-ink);
+  }
+
+  .drb-metric {
+    font-size: 0.74rem;
+    font-weight: 720;
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .drb-metric.is-muted {
+    background: rgba(28, 26, 23, 0.07);
+    color: var(--product-muted);
+  }
+
+  .drb-metric.is-primary {
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+  }
+
+  .drb-terminal pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--product-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .drb-terminal-foot {
+    margin: auto 0 0;
+    padding: 0.7rem 0.95rem 0.85rem;
+    border-top: 1px dashed rgba(31, 100, 84, 0.22);
+    color: var(--product-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  /* Responsive: iPad & Mobile */
+  @media (max-width: 820px) {
+    .drb-two-col,
+    .drb-highlight-grid,
+    .drb-install-grid,
+    .drb-compare-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .drb-topbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .drb-top-actions {
+      justify-content: space-between;
+    }
+
+    .drb-section-head {
+      gap: 0.7rem;
+    }
+  }
+</style>

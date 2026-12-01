@@ -1,0 +1,840 @@
+---
+import ProductLayout from '@/layouts/ProductLayout.astro'
+import { url } from '@/utils/url-utils'
+
+const capabilities = [
+  {
+    index: '01',
+    accent: 'primary',
+    title: '镜头级检索与证据门禁',
+    summary:
+      '按镜头切分并结合画面理解与语音转写建立索引，用自然语言直接召回精确片段与时间码；内置 Evidence Gate，证据不足时明确返回未知而非幻觉编造。',
+    tags: ['时间码定位', 'Evidence Gate', '抗幻觉'],
+  },
+  {
+    index: '02',
+    accent: 'editorial',
+    title: '多模型 Provider 路由',
+    summary:
+      '统一抽象视觉与语音模型接口，可在本地推理与 Qwen、Gemini、StepFun、OpenAI 兼容视觉模型及火山 ASR 之间按成本、延迟或隐私策略自由路由。',
+    tags: ['本地推理', 'Qwen / Gemini / StepFun', '火山 ASR'],
+  },
+  {
+    index: '03',
+    accent: 'primary',
+    title: 'Hub / Worker 分布式转码',
+    summary:
+      'NAS 或轻量主机运行 Hub 负责目录扫描与索引管理，按需接入带 GPU 的 Worker 节点并发完成镜头切分、Proxy 转码与缩略图抽取，大库建索引不卡主节点。',
+    tags: ['Hub / Worker', 'GPU 加速', 'Proxy / 缩略图'],
+  },
+  {
+    index: '04',
+    accent: 'editorial',
+    title: '权限隔离与 6 个只读 MCP 工具',
+    summary:
+      '区分 admin-token 与只读 agent-token，管理写操作与检索查询彻底解耦；原生暴露 6 个只读 MCP 工具，让 AI Agent 安全检索素材库且无法触碰或修改原片。',
+    tags: ['admin / agent-token', '6 个只读 MCP', 'Agent Ready'],
+  },
+]
+
+const highlights = [
+  {
+    label: '痛点直击',
+    value: '告别手拖进度条',
+    detail: '面对 TB 级 DJI_0284.MP4 原始素材库，直接用自然语言定位镜头与起止时间码。',
+  },
+  {
+    label: '极简依赖',
+    value: 'Go · 仅 9 个直接依赖',
+    detail: '围绕 Go 标准库构建，无重型框架负担，编译与部署干净可控。',
+  },
+  {
+    label: '原片安全',
+    value: '只读挂载不改原文件',
+    detail: '对本地硬盘或 NAS 原始素材仅做只读扫描，Proxy 与索引数据完全独立存放。',
+  },
+  {
+    label: '可信边界',
+    value: 'Evidence Gate 宁缺毋滥',
+    detail: '所有回答与时间码必须有画面或转写证据支撑，宁可回答未知也绝不瞎猜。',
+  },
+]
+---
+
+<ProductLayout
+  title="nexusgate"
+  description="Go 本地优先视频镜头级检索与多模型智能索引"
+  active="projects"
+>
+  <article class="ng-page">
+    <nav class="ng-topbar" aria-label="项目导航">
+      <a class="ng-back-link" href={url('/projects/')}>
+        <span aria-hidden="true">←</span>
+        <span>返回 Projects</span>
+      </a>
+      <a
+        class="ng-github-btn"
+        href="https://github.com/evjohn-icu/nexusgate"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>GitHub 仓库</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <header class="ng-hero">
+      <div class="ng-hero-copy">
+        <div class="ng-kicker-row">
+          <span class="ng-kicker">Project · 视频智能检索</span>
+          <span class="ng-status-pill">Active · Local-First</span>
+        </div>
+        <h1>nexusgate</h1>
+        <p class="ng-lead">
+          基于 Go 的本地优先视频镜头级检索与多模型智能索引系统。对本地与 NAS 原始素材库只读扫描，结合镜头切分、多模型理解与
+          Evidence Gate，用自然语言秒级找到目标片段与精确时间码。
+        </p>
+        <div class="ng-chip-row">
+          <span class="ng-chip primary">Go · 9 个直接依赖</span>
+          <span class="ng-chip">只读挂载</span>
+          <span class="ng-chip">Multi-Model</span>
+          <span class="ng-chip">Hub / Worker</span>
+          <span class="ng-chip editorial">Evidence Gate</span>
+          <span class="ng-chip">6 个只读 MCP</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="ng-section" aria-labelledby="ng-arch-heading">
+      <div class="ng-section-head">
+        <h2 id="ng-arch-heading">处理流水线与架构</h2>
+        <span>从只读原片到时间码级检索</span>
+      </div>
+      <div class="ng-diagram-card">
+        <div class="ng-diagram-scroll">
+          <svg
+            class="ng-diagram-svg"
+            viewBox="0 0 760 230"
+            role="img"
+            aria-label="nexusgate 架构流程图：本地/NAS 原始素材只读挂载，经由镜头切分与 Proxy/缩略图处理，再进入多模型理解与 Evidence Gate，最终通过 Web UI、CLI、HTTP API 与 MCP 输出片段与时间码。"
+          >
+            <defs>
+              <marker
+                id="ng-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="7"
+                markerHeight="7"
+                orient="auto-start-reverse"
+              >
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1F6454" />
+              </marker>
+            </defs>
+
+            <rect x="0" y="0" width="760" height="230" rx="10" fill="#FFFEFA" />
+
+            <!-- Step 1 -->
+            <g>
+              <rect
+                x="10"
+                y="22"
+                width="156"
+                height="152"
+                rx="8"
+                fill="#F6F3EC"
+                stroke="#1F6454"
+                stroke-opacity="0.28"
+                stroke-width="1.25"
+              />
+              <rect x="22" y="34" width="74" height="22" rx="4" fill="#1F6454" fill-opacity="0.12" />
+              <text x="59" y="49" text-anchor="middle" fill="#1F6454" font-size="12" font-weight="700">
+                01 · 源素材
+              </text>
+              <text x="22" y="78" fill="#1C1A17" font-size="13" font-weight="700">
+                本地 / NAS 素材
+              </text>
+              <text x="22" y="102" fill="#645F57" font-size="12">
+                只读挂载 · 零侵入
+              </text>
+              <text x="22" y="124" fill="#645F57" font-size="12">
+                DJI / 相机 / 录屏原片
+              </text>
+              <text x="22" y="146" fill="#1F6454" font-size="12" font-weight="600">
+                不改写、不搬移原文件
+              </text>
+            </g>
+
+            <!-- Arrow 1 -->
+            <line
+              x1="166"
+              y1="98"
+              x2="188"
+              y2="98"
+              stroke="#1F6454"
+              stroke-width="1.75"
+              marker-end="url(#ng-arrow)"
+            />
+
+            <!-- Step 2 -->
+            <g>
+              <rect
+                x="190"
+                y="22"
+                width="166"
+                height="152"
+                rx="8"
+                fill="#F6F3EC"
+                stroke="#1F6454"
+                stroke-opacity="0.28"
+                stroke-width="1.25"
+              />
+              <rect x="202" y="34" width="74" height="22" rx="4" fill="#1F6454" fill-opacity="0.12" />
+              <text x="239" y="49" text-anchor="middle" fill="#1F6454" font-size="12" font-weight="700">
+                02 · 预处理
+              </text>
+              <text x="202" y="78" fill="#1C1A17" font-size="13" font-weight="700">
+                镜头切分 &amp; Proxy
+              </text>
+              <text x="202" y="102" fill="#645F57" font-size="12">
+                自动切镜与缩略图抽取
+              </text>
+              <text x="202" y="124" fill="#645F57" font-size="12">
+                Hub 调度 / Worker GPU
+              </text>
+              <text x="202" y="146" fill="#645F57" font-size="12">
+                分布式转码轻量代理片
+              </text>
+            </g>
+
+            <!-- Arrow 2 -->
+            <line
+              x1="356"
+              y1="98"
+              x2="378"
+              y2="98"
+              stroke="#1F6454"
+              stroke-width="1.75"
+              marker-end="url(#ng-arrow)"
+            />
+
+            <!-- Step 3 -->
+            <g>
+              <rect
+                x="380"
+                y="22"
+                width="186"
+                height="152"
+                rx="8"
+                fill="#FFF8F1"
+                stroke="#D97724"
+                stroke-opacity="0.5"
+                stroke-width="1.4"
+              />
+              <rect x="392" y="34" width="90" height="22" rx="4" fill="#D97724" fill-opacity="0.14" />
+              <text x="437" y="49" text-anchor="middle" fill="#B85F14" font-size="12" font-weight="700">
+                03 · 模型理解
+              </text>
+              <text x="392" y="78" fill="#1C1A17" font-size="13" font-weight="700">
+                多模型 + Evidence Gate
+              </text>
+              <text x="392" y="102" fill="#645F57" font-size="12">
+                本地推理 / Qwen / Gemini
+              </text>
+              <text x="392" y="124" fill="#645F57" font-size="12">
+                StepFun / 火山 ASR
+              </text>
+              <rect x="392" y="137" width="162" height="24" rx="4" fill="#D97724" fill-opacity="0.14" />
+              <text x="473" y="153" text-anchor="middle" fill="#B85F14" font-size="12" font-weight="700">
+                Evidence Gate 证据门禁
+              </text>
+            </g>
+
+            <!-- Arrow 3 -->
+            <line
+              x1="566"
+              y1="98"
+              x2="588"
+              y2="98"
+              stroke="#1F6454"
+              stroke-width="1.75"
+              marker-end="url(#ng-arrow)"
+            />
+
+            <!-- Step 4 -->
+            <g>
+              <rect
+                x="590"
+                y="22"
+                width="160"
+                height="152"
+                rx="8"
+                fill="#F0F7F4"
+                stroke="#1F6454"
+                stroke-opacity="0.45"
+                stroke-width="1.4"
+              />
+              <rect x="602" y="34" width="84" height="22" rx="4" fill="#1F6454" fill-opacity="0.15" />
+              <text x="644" y="49" text-anchor="middle" fill="#1F6454" font-size="12" font-weight="700">
+                04 · 检索输出
+              </text>
+              <text x="602" y="78" fill="#1C1A17" font-size="13" font-weight="700">
+                查片段与时间码
+              </text>
+              <text x="602" y="102" fill="#645F57" font-size="12">
+                自然语言直达精确镜头
+              </text>
+              <text x="602" y="124" fill="#645F57" font-size="12">
+                Web UI / CLI / HTTP API
+              </text>
+              <text x="602" y="146" fill="#1F6454" font-size="12" font-weight="600">
+                6 个只读 MCP 工具
+              </text>
+            </g>
+
+            <!-- Bottom Guardrail Strip -->
+            <rect
+              x="10"
+              y="188"
+              width="740"
+              height="30"
+              rx="6"
+              fill="#F2EEE4"
+              stroke="#1C1A17"
+              stroke-opacity="0.09"
+              stroke-width="1"
+            />
+            <text x="380" y="207" text-anchor="middle" fill="#645F57" font-size="12" font-weight="600">
+              只读原片保护（Read-Only）  ·  admin / agent-token 权限分离  ·  Evidence Gate：无实证宁可回答未知
+            </text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="ng-section" aria-labelledby="ng-what-heading">
+      <div class="ng-section-head">
+        <h2 id="ng-what-heading">它是什么 &amp; 解决什么痛点</h2>
+        <span>为什么需要本地优先的镜头级索引</span>
+      </div>
+      <div class="ng-panel">
+        <p class="ng-prose">
+          拍完一场旅行、访谈或项目记录，硬盘和 NAS 里往往堆着数 TB 命名为 <code>DJI_0284.MP4</code>、<code>C0192.MP4</code>
+          的原始视频。传统做法只能靠记忆翻文件夹、逐个打开手动拖进度条找那 5 秒镜头。<strong>nexusgate</strong>
+          把这套流程做成轻量、可自托管的本地索引服务：只读挂载素材目录、切分镜头并生成代理片段，再经多模型理解沉淀为可检索的时间码索引。
+        </p>
+        <div class="ng-highlight-grid">
+          {highlights.map(item => (
+            <div class="ng-highlight-item">
+              <span class="ng-highlight-label">{item.label}</span>
+              <strong>{item.value}</strong>
+              <p>{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ng-section" aria-labelledby="ng-cap-heading">
+      <div class="ng-section-head">
+        <h2 id="ng-cap-heading">核心能力</h2>
+        <span>4 项关键设计</span>
+      </div>
+      <div class="ng-cap-grid">
+        {capabilities.map(cap => (
+          <article class:list={['ng-cap-card', cap.accent]}>
+            <div class="ng-cap-top">
+              <span class="ng-cap-num">{cap.index}</span>
+              <h3>{cap.title}</h3>
+            </div>
+            <p>{cap.summary}</p>
+            <div class="ng-cap-tags">
+              {cap.tags.map(tag => <span>{tag}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="ng-section" aria-labelledby="ng-usage-heading">
+      <div class="ng-section-head">
+        <h2 id="ng-usage-heading">怎么用</h2>
+        <span>Docker 一键启动或 Go 源码运行</span>
+      </div>
+      <div class="ng-usage-grid">
+        <div class="ng-code-card">
+          <div class="ng-code-head">
+            <h3>Docker 一键启动</h3>
+            <span class="ng-code-badge primary">推荐 · 原片只读挂载</span>
+          </div>
+          <pre><code>{`git clone https://github.com/evjohn-icu/nexusgate.git
+cd nexusgate
+cp .env.example .env
+
+# 在 docker-compose.yml 中将素材目录以 :ro 只读挂载
+docker compose up -d`}</code></pre>
+          <p class="ng-code-note">
+            启动后即可通过 Web UI、HTTP API 或只读 <code>agent-token</code> 接入 MCP 客户端。
+          </p>
+        </div>
+
+        <div class="ng-code-card">
+          <div class="ng-code-head">
+            <h3>源码构建 &amp; CLI 工作流</h3>
+            <span class="ng-code-badge editorial">Go · 4 步上手</span>
+          </div>
+          <pre><code>{`# 1. 检查 FFmpeg / 模型配置与运行环境
+nexusgate doctor
+
+# 2. 注册只读素材根目录并执行镜头扫描
+nexusgate root add /Volumes/NAS/footage
+nexusgate root scan
+
+# 3. 启动本地 Web UI / API / MCP 服务
+nexusgate serve`}</code></pre>
+          <p class="ng-code-note">
+            大库转码可在独立 GPU 主机启动 Worker 接入 Hub，按需分担镜头切分与 Proxy 编码负载。
+          </p>
+        </div>
+      </div>
+    </section>
+  </article>
+</ProductLayout>
+
+<style>
+  .ng-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 68rem;
+    margin: 0 auto;
+  }
+
+  .ng-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .ng-back-link,
+  .ng-github-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.35rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--product-line);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 680;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .ng-back-link {
+    color: var(--product-muted);
+    background: var(--product-surface);
+  }
+
+  .ng-back-link:hover {
+    color: var(--product-primary);
+    border-color: rgba(31, 100, 84, 0.35);
+    background: var(--product-primary-soft);
+  }
+
+  .ng-github-btn {
+    color: #fff;
+    border-color: var(--product-primary);
+    background: var(--product-primary);
+  }
+
+  .ng-github-btn:hover {
+    background: #185144;
+    border-color: #185144;
+  }
+
+  .ng-hero {
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    padding: clamp(1.25rem, 2.8vw, 2rem);
+    background:
+      radial-gradient(circle at 92% 14%, rgba(217, 119, 36, 0.08), transparent 36%),
+      radial-gradient(circle at 8% 88%, rgba(31, 100, 84, 0.08), transparent 40%),
+      var(--product-surface);
+  }
+
+  .ng-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ng-kicker {
+    color: var(--product-faint);
+    font-size: 0.76rem;
+    font-weight: 760;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .ng-status-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    color: var(--product-primary);
+    background: var(--product-primary-soft);
+    font-size: 0.72rem;
+    font-weight: 720;
+  }
+
+  .ng-hero h1 {
+    margin: 0.55rem 0 0;
+    color: var(--product-ink);
+    font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+
+  .ng-lead {
+    margin: 0.75rem 0 0;
+    max-width: 52rem;
+    color: var(--product-muted);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .ng-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
+  }
+
+  .ng-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 1.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--product-line);
+    border-radius: 6px;
+    color: var(--product-muted);
+    background: var(--product-surface-soft);
+    font-size: 0.76rem;
+    font-weight: 660;
+  }
+
+  .ng-chip.primary {
+    color: var(--product-primary);
+    border-color: rgba(31, 100, 84, 0.28);
+    background: var(--product-primary-soft);
+  }
+
+  .ng-chip.editorial {
+    color: #b85f14;
+    border-color: rgba(217, 119, 36, 0.32);
+    background: var(--product-editorial-soft);
+  }
+
+  .ng-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .ng-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .ng-section-head h2 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 1.18rem;
+    font-weight: 760;
+    line-height: 1.35;
+  }
+
+  .ng-section-head span {
+    color: var(--product-faint);
+    font-size: 0.78rem;
+    font-weight: 640;
+  }
+
+  .ng-diagram-card,
+  .ng-panel,
+  .ng-cap-card,
+  .ng-code-card {
+    border: 1px solid var(--product-line);
+    border-radius: 10px;
+    background: var(--product-surface);
+  }
+
+  .ng-diagram-card {
+    padding: clamp(0.75rem, 1.8vw, 1.15rem);
+  }
+
+  .ng-diagram-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ng-diagram-svg {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+  }
+
+  .ng-panel {
+    padding: clamp(1.1rem, 2.2vw, 1.5rem);
+  }
+
+  .ng-prose {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .ng-prose strong {
+    color: var(--product-ink);
+  }
+
+  .ng-prose code,
+  .ng-code-note code {
+    padding: 0.12rem 0.36rem;
+    border: 1px solid var(--product-line);
+    border-radius: 5px;
+    background: var(--product-surface-soft);
+    color: var(--product-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84em;
+  }
+
+  .ng-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 1.15rem;
+  }
+
+  .ng-highlight-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem;
+    border: 1px solid var(--product-line);
+    border-radius: 8px;
+    background: var(--product-bg);
+  }
+
+  .ng-highlight-label {
+    color: var(--product-primary);
+    font-size: 0.72rem;
+    font-weight: 760;
+    letter-spacing: 0.02em;
+  }
+
+  .ng-highlight-item strong {
+    color: var(--product-ink);
+    font-size: 0.92rem;
+    font-weight: 740;
+    line-height: 1.35;
+  }
+
+  .ng-highlight-item p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .ng-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ng-cap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .ng-cap-top {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .ng-cap-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.95rem;
+    height: 1.95rem;
+    flex-shrink: 0;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .ng-cap-card.primary .ng-cap-num {
+    color: var(--product-primary);
+    background: var(--product-primary-soft);
+  }
+
+  .ng-cap-card.editorial .ng-cap-num {
+    color: #b85f14;
+    background: var(--product-editorial-soft);
+  }
+
+  .ng-cap-card h3 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 1rem;
+    font-weight: 760;
+    line-height: 1.35;
+  }
+
+  .ng-cap-card p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.87rem;
+    line-height: 1.65;
+  }
+
+  .ng-cap-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+
+  .ng-cap-tags span {
+    display: inline-flex;
+    align-items: center;
+    height: 1.55rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--product-line);
+    border-radius: 5px;
+    background: var(--product-surface-soft);
+    color: var(--product-muted);
+    font-size: 0.74rem;
+    font-weight: 620;
+  }
+
+  .ng-usage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .ng-code-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1.15rem 1.25rem;
+    min-width: 0;
+  }
+
+  .ng-code-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ng-code-head h3 {
+    margin: 0;
+    color: var(--product-ink);
+    font-size: 0.98rem;
+    font-weight: 760;
+  }
+
+  .ng-code-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 1.5rem;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .ng-code-badge.primary {
+    color: var(--product-primary);
+    background: var(--product-primary-soft);
+  }
+
+  .ng-code-badge.editorial {
+    color: #b85f14;
+    background: var(--product-editorial-soft);
+  }
+
+  .ng-code-card pre {
+    margin: 0;
+    padding: 0.95rem 1rem;
+    border: 1px solid rgba(28, 26, 23, 0.08);
+    border-radius: 8px;
+    background: #1f2321;
+    color: #f3efe6;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .ng-code-card pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    white-space: pre;
+  }
+
+  .ng-code-note {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 960px) {
+    .ng-highlight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ng-usage-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ng-page {
+      gap: 1.5rem;
+    }
+
+    .ng-highlight-grid,
+    .ng-cap-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ng-topbar {
+      gap: 0.5rem;
+    }
+
+    .ng-back-link,
+    .ng-github-btn {
+      font-size: 0.82rem;
+      padding: 0 0.75rem;
+    }
+  }
+</style>

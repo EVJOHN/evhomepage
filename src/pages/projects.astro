@@ -9,19 +9,19 @@ const otherProjects = projects.filter(p => !p.featured)
 
 <ProductLayout
   title="Projects"
-  description="EV 做过的本地优先 AI 工具、端侧多模态实验与开源项目。"
+  description="EV 的本地优先 AI 工具、端侧多模态实验与开源项目。"
   active="projects"
 >
   <section class="product-page-head">
     <div>
       <span class="product-kicker" data-i18n="projects.kicker">Projects</span>
-      <h1 data-i18n="projects.title">最近折腾过的一些小工具。</h1>
-      <p data-i18n="projects.description">围绕端侧开源模型、本地 ASR、小规模视频理解与 Agent 基础设施，先把还能拿出来看的放在这里。</p>
+      <h1 data-i18n="projects.title">最近在做、也一直在用的四个项目。</h1>
+      <p data-i18n="projects.description">围绕端侧开源模型、本地 ASR、小规模视频理解与 Agent 基础设施，点进每个项目可查看架构说明与上手方式。</p>
     </div>
     <div class="product-stat-row">
       <span class="product-chip primary"><strong>{projectStats.projects}</strong>&nbsp;<span data-i18n="projects.stat.projects">个项目</span></span>
-      <span class="product-chip"><strong>{projectStats.tools}</strong>&nbsp;<span data-i18n="projects.stat.tools">个工具</span></span>
-      <span class="product-chip"><strong>{projectStats.demos}</strong>&nbsp;<span data-i18n="projects.stat.demos">个演示</span></span>
+      <span class="product-chip"><strong>1</strong>&nbsp;<span>主推应用</span></span>
+      <span class="product-chip"><strong>3</strong>&nbsp;<span>开源项目</span></span>
     </div>
   </section>
 
@@ -56,12 +56,11 @@ const otherProjects = projects.filter(p => !p.featured)
   <div class="product-project-page-grid">
     <ProjectList projects={otherProjects} />
     <aside class="product-panel product-topic-panel">
-      <h2 data-i18n="projects.objects">项目小结</h2>
-      <div class="product-topic-row"><span data-i18n="projects.github">全部项目</span><strong>{projectStats.projects}</strong></div>
-      <div class="product-topic-row"><span data-i18n="projects.tools">工具 / 插件 / 检索</span><strong>{projectStats.tools}</strong></div>
-      <div class="product-topic-row"><span data-i18n="projects.demos">规则演示</span><strong>{projectStats.demos}</strong></div>
-      <div class="product-topic-row"><span data-i18n="projects.readme">有 README</span><strong>{projectStats.projects - projectStats.needsReadme}</strong></div>
-      <p data-i18n="projects.note">这里只放一句话能讲明白的版本：它叫什么、解决什么问题、能不能点进去看。</p>
+      <h2 data-i18n="projects.objects">项目说明</h2>
+      <div class="product-topic-row"><span>主推原生应用</span><strong>旁注 · Aside</strong></div>
+      <div class="product-topic-row"><span>开源工具与插件</span><strong>{otherProjects.length}</strong></div>
+      <div class="product-topic-row"><span>含架构图与上手指南</span><strong>全部</strong></div>
+      <p data-i18n="projects.note">点击任意项目卡片即可打开独立介绍页，查看架构图、核心设计与快速上手命令。</p>
     </aside>
   </div>
 </ProductLayout>
