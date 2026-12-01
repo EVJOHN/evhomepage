@@ -140,7 +140,8 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
                       title={`试听 ${track.title}`}
                       aria-label={`试听 ${track.title}`}
                     >
-                      ▶
+                      <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+                      <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
                     </button>
                   )}
                   <a
@@ -159,7 +160,8 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
             {crate.tracks.length > 4 && (
               <details class="record-crate-more">
                 <summary class="record-crate-more-btn">
-                  展开其余 {crate.tracks.length - 4} 首 ▾
+                  <span class="record-crate-more-closed">展开其余 {crate.tracks.length - 4} 首 ▾</span>
+                  <span class="record-crate-more-open">收起列表 ▴</span>
                 </summary>
                 {crate.tracks.slice(4).map(track => (
                   <div class="record-crate-track">
@@ -185,7 +187,8 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
                           title={`试听 ${track.title}`}
                           aria-label={`试听 ${track.title}`}
                         >
-                          ▶
+                          <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+                          <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
                         </button>
                       )}
                       <a
@@ -236,11 +239,9 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       if (!btn) return
       btn.classList.remove('is-playing')
       if (btn.hasAttribute('data-weekly-preview')) {
-        btn.textContent = '▶ 试听 30s'
+        btn.textContent = '试听 30s'
       } else if (btn.hasAttribute('data-timeline-preview')) {
-        btn.textContent = '▶ 试听'
-      } else {
-        btn.textContent = '▶'
+        btn.textContent = '试听'
       }
     }
 
@@ -263,7 +264,9 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       audio.play().catch(() => {})
       window.__evActivePreviewBtn = btn
       btn.classList.add('is-playing')
-      btn.textContent = btn.hasAttribute('data-weekly-preview') ? '⏸ 暂停试听' : '⏸'
+      if (btn.hasAttribute('data-weekly-preview')) {
+        btn.textContent = '暂停试听'
+      }
     }
 
     audio.addEventListener('ended', () => {

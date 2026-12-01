@@ -3236,6 +3236,7 @@
 .record-crates-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
     gap: 1rem;
 }
 
@@ -3303,7 +3304,6 @@
 }
 
 .record-crate-tracks {
-    margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: 0.45rem;
@@ -4141,4 +4141,34 @@
     .record-crate-card {
         padding: 1.05rem;
     }
+}
+
+/* Crisp vector play/pause toggle (no OS blue pause emoji) + expand/collapse label */
+.record-mini-play .icon-pause {
+    display: none;
+}
+
+.record-mini-play.is-playing .icon-play {
+    display: none;
+}
+
+.record-mini-play.is-playing .icon-pause {
+    display: block;
+}
+
+.record-crate-more .record-crate-more-open {
+    display: none;
+}
+
+.record-crate-more[open] .record-crate-more-closed {
+    display: none;
+}
+
+.record-crate-more[open] .record-crate-more-open {
+    display: inline;
+}
+
+.record-crate-more-btn:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
 }

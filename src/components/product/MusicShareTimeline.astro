@@ -144,11 +144,9 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
       if (!btn) return
       btn.classList.remove('is-playing')
       if (btn.hasAttribute('data-timeline-preview')) {
-        btn.textContent = '▶ 试听'
+        btn.textContent = '试听'
       } else if (btn.hasAttribute('data-weekly-preview')) {
-        btn.textContent = '▶ 试听 30s'
-      } else {
-        btn.textContent = '▶'
+        btn.textContent = '试听 30s'
       }
     }
 
@@ -177,7 +175,7 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
         audio.play().catch(() => {})
         w.__evActivePreviewBtn = btn
         btn.classList.add('is-playing')
-        btn.textContent = '⏸ 暂停'
+        btn.textContent = '暂停'
       })
     }
 
