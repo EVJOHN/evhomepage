@@ -41,7 +41,7 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
     const missingPlatformCount = platformOrder.filter(platform =>
       isMissingLink(item.links[platform], item.linkStatus[platform])
     ).length
-    const visiblePlatforms = missingPlatformCount >= 2
+    const visiblePlatforms = missingPlatformCount >= 3
       ? []
       : platformOrder.filter(platform =>
         isClickableLink(item.links[platform], item.linkStatus[platform])
@@ -55,9 +55,14 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
           <span>{date.year}</span>
         </time>
         <div class="music-share-pin" aria-hidden="true"></div>
-        <a class="music-share-cover" href={coverHref}>
+        <a
+          class="music-share-cover"
+          href={coverHref}
+          target={coverHref ? '_blank' : undefined}
+          rel={coverHref ? 'noopener noreferrer' : undefined}
+        >
           {item.coverImageUrl ? (
-            <img src={item.coverImageUrl} alt={`${item.title} album cover`} loading="lazy" />
+            <img src={item.coverImageUrl} alt={`${item.title} album cover`} width="64" height="64" loading="lazy" decoding="async" />
           ) : (
             <span>{item.title.slice(0, 1)}</span>
           )}
@@ -69,19 +74,49 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
           {item.album && <p class="music-share-album">{item.album}</p>}
           {item.note && <p class="music-share-note">{item.note}</p>}
         </div>
-        {visiblePlatforms.length > 0 && (
+        {(visiblePlatforms.length > 0 || item.previewUrl) && (
           <div class="music-share-side">
             <div class="music-share-actions">
-              {visiblePlatforms.map(platform => {
-                const href = item.links[platform]
-                const status = item.linkStatus[platform]
+              {item.previewUrl && (
+                <button
+                  type="button"
+                  class="music-share-btn preview"
+                  data-timeline-preview
+                  data-preview-url={item.previewUrl}
+                  aria-label={`试听 ${item.title}`}
+                >
+                  ▶ 试听
+                </button>
+              )}
+              {visiblePlatforms.length > 0 && (
+                <details class="music-platform-menu" data-platform-menu>
+                  <summary class="music-share-btn listen-menu-trigger">
+                    <span>收听</span>
+                    <small>{visiblePlatforms.length}</small>
+                    <span class="music-menu-caret" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="music-platform-popover" role="menu">
+                    {visiblePlatforms.map(platform => {
+                      const href = item.links[platform]
+                      const status = item.linkStatus[platform]
 
-                return (
-                  <a class:list={['music-share-btn', platform, { review: status === 'needs_review' }]} href={href} data-i18n={`music.platform.${platform}`}>
-                    {platformLabels[platform]}
-                  </a>
-                )
-              })}
+                      return (
+                        <a
+                          class:list={['music-platform-item', platform, { review: status === 'needs_review' }]}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                        >
+                          <span class:list={['music-platform-dot', platform]} aria-hidden="true"></span>
+                          <span data-i18n={`music.platform.${platform}`}>{platformLabels[platform]}</span>
+                          <span class="music-platform-arrow" aria-hidden="true">↗</span>
+                        </a>
+                      )
+                    })}
+                  </div>
+                </details>
+              )}
             </div>
           </div>
         )}
@@ -89,3 +124,90 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
     )
   })}
 </section>
+
+<script>
+  function initTimelinePreviews() {
+    const timeline = document.querySelector('.music-share-timeline')
+    if (!timeline || timeline.getAttribute('data-preview-bound') === 'true') return
+    timeline.setAttribute('data-preview-bound', 'true')
+
+    const w = window as unknown as {
+      __evSharedAudio?: HTMLAudioElement
+      __evActivePreviewBtn?: HTMLButtonElement | null
+    }
+    if (!w.__evSharedAudio) {
+      w.__evSharedAudio = new Audio()
+    }
+    const audio = w.__evSharedAudio
+
+    const resetBtn = (btn: HTMLButtonElement | null | undefined) => {
+      if (!btn) return
+      btn.classList.remove('is-playing')
+      if (btn.hasAttribute('data-timeline-preview')) {
+        btn.textContent = '▶ 试听'
+      } else if (btn.hasAttribute('data-weekly-preview')) {
+        btn.textContent = '▶ 试听 30s'
+      } else {
+        btn.textContent = '▶'
+      }
+    }
+
+    audio.addEventListener('ended', () => {
+      resetBtn(w.__evActivePreviewBtn)
+      w.__evActivePreviewBtn = null
+    })
+
+    for (const btn of timeline.querySelectorAll<HTMLButtonElement>('[data-timeline-preview]')) {
+      btn.addEventListener('click', () => {
+        const url = btn.dataset.previewUrl
+        if (!url) return
+
+        if (w.__evActivePreviewBtn === btn && !audio.paused) {
+          audio.pause()
+          resetBtn(btn)
+          w.__evActivePreviewBtn = null
+          return
+        }
+
+        if (w.__evActivePreviewBtn && w.__evActivePreviewBtn !== btn) {
+          resetBtn(w.__evActivePreviewBtn)
+        }
+
+        audio.src = url
+        audio.play().catch(() => {})
+        w.__evActivePreviewBtn = btn
+        btn.classList.add('is-playing')
+        btn.textContent = '⏸ 暂停'
+      })
+    }
+
+    // Keep at most one platform dropdown open & close on outside click
+    const menus = Array.from(timeline.querySelectorAll<HTMLDetailsElement>('[data-platform-menu]'))
+    for (const menu of menus) {
+      menu.addEventListener('toggle', () => {
+        if (!menu.open) return
+        for (const other of menus) {
+          if (other !== menu && other.open) other.open = false
+        }
+      })
+    }
+    document.addEventListener('click', event => {
+      const target = event.target
+      if (!(target instanceof Node)) return
+      for (const menu of menus) {
+        if (menu.open && !menu.contains(target)) {
+          menu.open = false
+        }
+      }
+    })
+  }
+
+  initTimelinePreviews()
+  if (window?.swup?.hooks) {
+    window.swup.hooks.on('page:view', initTimelinePreviews)
+  } else {
+    document.addEventListener('swup:enable', () => {
+      window.swup.hooks.on('page:view', initTimelinePreviews)
+    })
+  }
+</script>

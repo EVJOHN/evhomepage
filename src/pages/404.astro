@@ -1,0 +1,33 @@
+---
+import ProductLayout from '@/layouts/ProductLayout.astro'
+
+/**
+ * Emitting 404.html lets Cloudflare Pages answer unmatched paths with a real 404
+ * instead of falling back to index.html with 200.
+ */
+const links = [
+  { href: '/', label: '回首页' },
+  { href: '/writing/', label: '文章' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/maps/', label: '吃喝地图' },
+  { href: '/shares/music/', label: '唱片架' },
+  { href: '/resume/', label: '简历' },
+]
+---
+
+<ProductLayout title="404" description="页面不存在">
+  <section class="product-panel" style="max-width: 42rem; margin: 3rem auto; text-align: center; padding: 3rem 1.5rem;">
+    <div style="font-size: 4.5rem; line-height: 1; font-weight: 800; color: var(--product-primary); margin-bottom: 0.75rem;">404</div>
+    <h1 style="font-size: 1.5rem; font-weight: 760; margin: 0 0 0.75rem; color: var(--product-ink);">这个页面不存在</h1>
+    <p style="margin: 0 auto 1.75rem; max-width: 30rem; color: var(--product-muted);">
+      地址可能拼错了，或者这篇内容已经被移走。下面几个入口应该能带你去想去的地方。
+    </p>
+    <div class="product-chip-row" style="justify-content: center;">
+      {links.map(link => (
+        <a href={link.href} class="product-chip primary" style="height: 2.25rem; padding: 0 0.9rem; font-size: 0.85rem;">
+          {link.label}
+        </a>
+      ))}
+    </div>
+  </section>
+</ProductLayout>

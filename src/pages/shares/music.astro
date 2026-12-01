@@ -1,26 +1,29 @@
 ---
+import MusicRecordShelf from '@/components/product/MusicRecordShelf.astro'
 import MusicShareTimeline from '@/components/product/MusicShareTimeline.astro'
 import { musicShareItems } from '@/data/music-shares'
+import { adhdWeeklyPicks, musicCrates } from '@/data/music-shelf'
 import ProductLayout from '@/layouts/ProductLayout.astro'
 ---
 
 <ProductLayout
-  title="想分享的音乐"
-  description="不是榜单，只是最近想递给你的歌。"
+  title="唱片架 · 想分享的音乐"
+  description="Something I like & something I want to share — 每周推荐、主题唱片盒与全部红心收藏。"
   active="music"
 >
   <section class="music-share-page-head">
     <div>
-      <div class="music-share-crumb" data-i18n="music.crumb">/ shares / 音乐</div>
-      <h1 data-i18n="music.title">想分享的音乐</h1>
-      <p data-i18n="music.description">不是榜单，只是最近想递给你的歌。</p>
+      <div class="music-share-crumb" data-i18n="music.crumb">/ shares / 唱片架</div>
+      <h1 data-i18n="music.title">唱片架 · 想分享的音乐</h1>
+      <p data-i18n="music.description">Something I like &amp; something I want to share —— 不是榜单，只是最近想递给你的歌。</p>
     </div>
     <div class="music-share-chips" aria-label="数据概览">
-      <span><strong>{musicShareItems.length}</strong> <span data-i18n="music.chip.tracks">tracks</span></span>
-      <span data-i18n="music.chip.albums">album links</span>
-      <span data-i18n="music.chip.order">按发现时间</span>
+      <span><strong>{adhdWeeklyPicks.length}</strong> 期周推</span>
+      <span><strong>{musicCrates.length}</strong> 主题盒</span>
+      <span><strong>{musicShareItems.length}</strong>&nbsp;<span data-i18n="music.chip.tracks">tracks</span></span>
     </div>
   </section>
 
+  <MusicRecordShelf />
   <MusicShareTimeline items={musicShareItems} />
 </ProductLayout>

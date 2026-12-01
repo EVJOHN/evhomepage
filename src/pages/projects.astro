@@ -2,45 +2,63 @@
 import ProjectList from '@/components/product/ProjectList.astro'
 import ProductLayout from '@/layouts/ProductLayout.astro'
 import { projectStats, projects } from '@/data/projects'
+
+const flagship = projects.find(p => p.featured)
+const otherProjects = projects.filter(p => !p.featured)
 ---
 
 <ProductLayout
   title="Projects"
-  description="EV 做过的小工具和站点实验。"
+  description="EV 做过的本地优先 AI 工具、端侧多模态实验与开源项目。"
   active="projects"
 >
   <section class="product-page-head">
     <div>
       <span class="product-kicker" data-i18n="projects.kicker">Projects</span>
       <h1 data-i18n="projects.title">最近折腾过的一些小工具。</h1>
-      <p data-i18n="projects.description">有些是给自己减负的，有些是拿来验证想法的；先把还能拿出来看的放在这里。</p>
+      <p data-i18n="projects.description">围绕端侧开源模型、本地 ASR、小规模视频理解与 Agent 基础设施，先把还能拿出来看的放在这里。</p>
     </div>
     <div class="product-stat-row">
-      <span class="product-chip primary"><strong>{projectStats.projects}</strong> <span data-i18n="projects.stat.projects">个项目</span></span>
-      <span class="product-chip"><strong>{projectStats.tools}</strong> <span data-i18n="projects.stat.tools">个工具</span></span>
-      <span class="product-chip"><strong>{projectStats.demos}</strong> <span data-i18n="projects.stat.demos">个演示</span></span>
+      <span class="product-chip primary"><strong>{projectStats.projects}</strong>&nbsp;<span data-i18n="projects.stat.projects">个项目</span></span>
+      <span class="product-chip"><strong>{projectStats.tools}</strong>&nbsp;<span data-i18n="projects.stat.tools">个工具</span></span>
+      <span class="product-chip"><strong>{projectStats.demos}</strong>&nbsp;<span data-i18n="projects.stat.demos">个演示</span></span>
     </div>
   </section>
 
-  <div class="product-filter-row">
-    <div class="product-segment product-summary-segment">
-      <span data-i18n="projects.segment.money">管钱</span>
-      <span data-i18n="projects.segment.policy">看政策</span>
-      <span data-i18n="projects.segment.memory">记东西</span>
-    </div>
-    <div class="product-segment product-summary-segment">
-      <span data-i18n="project.status.active">在用</span>
-      <span data-i18n="project.status.maintained">维护中</span>
-      <span data-i18n="project.status.stable">稳定</span>
-    </div>
-  </div>
+  {flagship && (
+    <article class="product-flagship-card">
+      <div class="product-flagship-main">
+        <div class="product-flagship-badges">
+          <span class="product-flagship-pill">主推项目 · Flagship</span>
+          <span class="product-flagship-sub">macOS 原生 · Local-First · Quietly Alive</span>
+        </div>
+        <h2>{flagship.name}</h2>
+        <p>{flagship.summary}</p>
+        <div class="product-meta">
+          {flagship.tags.map(tag => <span>{tag}</span>)}
+        </div>
+      </div>
+      <div class="product-flagship-actions">
+        {flagship.href && (
+          <a href={flagship.href} target="_blank" rel="noopener noreferrer" class="product-flagship-btn primary">
+            访问 aside.evjohn.icu ↗
+          </a>
+        )}
+        {flagship.repoUrl && (
+          <a href={flagship.repoUrl} target="_blank" rel="noopener noreferrer" class="product-flagship-btn">
+            GitHub 仓库 ↗
+          </a>
+        )}
+      </div>
+    </article>
+  )}
 
   <div class="product-project-page-grid">
-    <ProjectList projects={projects} />
+    <ProjectList projects={otherProjects} />
     <aside class="product-panel product-topic-panel">
       <h2 data-i18n="projects.objects">项目小结</h2>
-      <div class="product-topic-row"><span data-i18n="projects.github">放在 GitHub 上</span><strong>{projectStats.projects}</strong></div>
-      <div class="product-topic-row"><span data-i18n="projects.tools">工具 / 小包</span><strong>{projectStats.tools}</strong></div>
+      <div class="product-topic-row"><span data-i18n="projects.github">全部项目</span><strong>{projectStats.projects}</strong></div>
+      <div class="product-topic-row"><span data-i18n="projects.tools">工具 / 插件 / 检索</span><strong>{projectStats.tools}</strong></div>
       <div class="product-topic-row"><span data-i18n="projects.demos">规则演示</span><strong>{projectStats.demos}</strong></div>
       <div class="product-topic-row"><span data-i18n="projects.readme">有 README</span><strong>{projectStats.projects - projectStats.needsReadme}</strong></div>
       <p data-i18n="projects.note">这里只放一句话能讲明白的版本：它叫什么、解决什么问题、能不能点进去看。</p>

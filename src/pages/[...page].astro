@@ -1,10 +1,11 @@
 ---
 import type { GetStaticPaths } from 'astro'
+import { Image } from 'astro:assets'
 import FoodMapPreview from '@/components/product/FoodMapPreview.astro'
 import ProjectList from '@/components/product/ProjectList.astro'
 import ProductSection from '@/components/product/ProductSection.astro'
 import { foodMaps } from '@/data/food-maps'
-import { musicShareItems } from '@/data/music-shares'
+import { adhdWeeklyPicks, musicCrates } from '@/data/music-shelf'
 import { projects } from '@/data/projects'
 import avatar from '@/assets/images/ev-portrait.png'
 import PostPage from '../components/PostPage.astro'
@@ -18,13 +19,12 @@ export const getStaticPaths = (async ({ paginate }) => {
   const allBlogPosts = await getSortedPosts()
   return paginate(allBlogPosts, { pageSize: PAGE_SIZE })
 }) satisfies GetStaticPaths
-// https://github.com/withastro/astro/issues/6507#issuecomment-1489916992
 
 const { page } = Astro.props
 
 const len = page.data.length
 const isHomePage = page.currentPage === 1
-const recentMusicItems = musicShareItems.slice(0, 3)
+const weeklyPick = adhdWeeklyPicks[0]
 ---
 
 {isHomePage ? (
@@ -33,45 +33,64 @@ const recentMusicItems = musicShareItems.slice(0, 3)
       <div class="product-home-main">
         <section class="product-panel product-current product-profile-card">
           <div class="product-identity">
-            <img src={avatar.src} alt="EV Lau" />
+            <Image
+              src={avatar}
+              width={160}
+              height={160}
+              format="webp"
+              quality={90}
+              alt="EV"
+              loading="eager"
+            />
             <div>
-              <strong>EV Lau</strong>
+              <strong>EV</strong>
               <span data-i18n="home.location">Foshan, China</span>
             </div>
           </div>
           <div>
-            <span class="product-kicker" data-i18n="home.kicker">全栈开发 · Vibe Coding Developer</span>
+            <span class="product-kicker" data-i18n="home.kicker">AI 应用 / Go 全栈 · Local-First 端侧多模态</span>
             <h1 data-i18n="home.title">爱吃爱玩爱听歌，不能白来世上走一遭。</h1>
-            <p data-i18n="home.description">做一点产品、写一点代码，认真维护自己的工具箱，也认真维护吃喝玩乐的生活半径。</p>
+            <p data-i18n="home.description">
+              正在深入钻研端侧开源模型、本地 ASR 与小规模视频理解（及 AMD XDNA2 / 高通 X1E / NVIDIA 本地推理适配），做一点给自己减负的小工具，也认真维护广府半径里的吃喝与歌单。
+            </p>
             <div class="product-chip-row">
-              <span class="product-chip primary" data-i18n="home.chip.location">在广东</span>
-              <span class="product-chip" data-i18n="home.chip.tools">做点工具</span>
-              <span class="product-chip" data-i18n="home.chip.food">认真吃饭</span>
-              <span class="product-chip" data-i18n="home.chip.music">听很多歌</span>
+              <a href="https://aside.evjohn.icu" target="_blank" rel="noopener noreferrer" class="product-chip primary">主推：旁注 · Aside ↗</a>
+              <a href="/resume/" class="product-chip">简历 / Resume →</a>
+              <a href="/maps/" class="product-chip">吃喝地图</a>
+              <a href="/shares/music/" class="product-chip">唱片架</a>
             </div>
           </div>
         </section>
 
-        <ProductSection title="Projects" titleKey="nav.projects" caption="GitHub + personal work ->" captionKey="home.projects.caption">
-          <ProjectList projects={projects.slice(0, 2)} />
+        <ProductSection title="Projects" titleKey="nav.projects" caption="全部项目 →" captionKey="home.projects.caption" href="/projects/">
+          <ProjectList projects={projects.slice(0, 3)} />
         </ProductSection>
 
-        <ProductSection title="听好多歌" titleKey="nav.music" caption="最近在听 ->" captionKey="home.music.caption">
-          <div class="product-music-preview-grid">
-            {recentMusicItems.map(item => (
-              <a class="product-music-preview-card" href="/shares/music/">
-                <span class="product-music-preview-cover">
-                  {item.coverImageUrl ? (
-                    <img src={item.coverImageUrl} alt={`${item.title} album cover`} loading="lazy" />
-                  ) : (
-                    <span>{item.title.slice(0, 1)}</span>
-                  )}
-                </span>
-                <span class="product-music-preview-copy">
-                  <strong>{item.title}</strong>
-                  <span>{item.artist}</span>
-                  <small>{item.album}</small>
-                </span>
+        <ProductSection title="唱片架 · Playlist 推荐" caption="打开全部唱片架 →" href="/shares/music/">
+          <div class="home-playlist-grid">
+            {musicCrates.map(crate => (
+              <a class="home-playlist-card" href={`/shares/music/#crate-${crate.id}`}>
+                <div class="home-playlist-covers">
+                  {crate.tracks.slice(0, 3).map(track => (
+                    <img
+                      src={track.coverImageUrl}
+                      alt={`${track.title} album cover`}
+                      width="48"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))}
+                </div>
+                <div class="home-playlist-meta">
+                  <span class="home-playlist-num">{crate.number}</span>
+                  <span class="home-playlist-count">{crate.tracks.length} tracks</span>
+                </div>
+                <h3>{crate.title}</h3>
+                <p>{crate.subtitle}</p>
+                <div class="home-playlist-tags">
+                  {crate.tags.map(tag => <span>{tag}</span>)}
+                </div>
               </a>
             ))}
           </div>
@@ -80,12 +99,136 @@ const recentMusicItems = musicShareItems.slice(0, 3)
 
       <aside class="product-home-side">
         <FoodMapPreview maps={foodMaps} />
+
+        {weeklyPick && (
+          <section class="home-adhd-weekly-card" data-home-weekly aria-label="Music for ADHD Weekly Recommend">
+            <div class="home-adhd-weekly-head">
+              <div>
+                <span class="home-adhd-kicker">Music for ADHD</span>
+                <h2>Weekly Recommend</h2>
+              </div>
+              <div class="home-adhd-controls">
+                <span class="home-adhd-issue" data-home-issue>{weeklyPick.issue}</span>
+                <div class="home-adhd-nav">
+                  <button type="button" data-home-prev aria-label="上一期">←</button>
+                  <button type="button" data-home-next aria-label="下一期">→</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-adhd-track">
+              <img
+                data-home-cover
+                src={weeklyPick.coverImageUrl}
+                alt={`${weeklyPick.title} album cover`}
+                width="64"
+                height="64"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="home-adhd-track-copy">
+                <span class="home-adhd-mood" data-home-mood>{weeklyPick.mood}</span>
+                <strong data-home-title>{weeklyPick.title}</strong>
+                <span data-home-artist>{weeklyPick.artist}</span>
+              </div>
+            </div>
+
+            <p class="home-adhd-note" data-home-note>「{weeklyPick.note}」</p>
+
+            <div class="home-adhd-actions">
+              <button
+                type="button"
+                class="home-adhd-play-btn"
+                data-home-adhd-play
+                data-preview-url={weeklyPick.previewUrl || ''}
+              >
+                ▶ 试听 30s
+              </button>
+              <a class="home-adhd-link" href="/shares/music/">
+                打开唱片架 →
+              </a>
+            </div>
+          </section>
+        )}
       </aside>
     </div>
+
+    <script define:vars={{ adhdWeeklyPicks }}>
+      function initHomeWeeklyCard() {
+        const root = document.querySelector('[data-home-weekly]')
+        if (!root || root.getAttribute('data-bound') === 'true') return
+        root.setAttribute('data-bound', 'true')
+
+        const issueEl = root.querySelector('[data-home-issue]')
+        const coverEl = root.querySelector('[data-home-cover]')
+        const moodEl = root.querySelector('[data-home-mood]')
+        const titleEl = root.querySelector('[data-home-title]')
+        const artistEl = root.querySelector('[data-home-artist]')
+        const noteEl = root.querySelector('[data-home-note]')
+        const playBtn = root.querySelector('[data-home-adhd-play]')
+
+        const audio = new Audio()
+        let index = 0
+
+        const stopAudio = () => {
+          audio.pause()
+          if (playBtn) playBtn.textContent = '▶ 试听 30s'
+        }
+
+        audio.addEventListener('ended', stopAudio)
+
+        const render = () => {
+          const item = adhdWeeklyPicks[index]
+          if (!item) return
+          stopAudio()
+          if (issueEl) issueEl.textContent = item.issue
+          if (coverEl) {
+            coverEl.setAttribute('src', item.coverImageUrl)
+            coverEl.setAttribute('alt', `${item.title} album cover`)
+          }
+          if (moodEl) moodEl.textContent = item.mood
+          if (titleEl) titleEl.textContent = item.title
+          if (artistEl) artistEl.textContent = item.artist
+          if (noteEl) noteEl.textContent = `「${item.note}」`
+          if (playBtn) playBtn.setAttribute('data-preview-url', item.previewUrl || '')
+        }
+
+        root.querySelector('[data-home-prev]')?.addEventListener('click', () => {
+          index = (index + 1) % adhdWeeklyPicks.length
+          render()
+        })
+
+        root.querySelector('[data-home-next]')?.addEventListener('click', () => {
+          index = (index - 1 + adhdWeeklyPicks.length) % adhdWeeklyPicks.length
+          render()
+        })
+
+        playBtn?.addEventListener('click', () => {
+          const src = playBtn.getAttribute('data-preview-url')
+          if (!src) return
+          if (!audio.paused) {
+            stopAudio()
+            return
+          }
+          if (audio.src !== src) audio.src = src
+          audio.play().catch(() => {})
+          playBtn.textContent = '⏸ 暂停试听'
+        })
+      }
+
+      initHomeWeeklyCard()
+      if (window?.swup?.hooks) {
+        window.swup.hooks.on('page:view', initHomeWeeklyCard)
+      } else {
+        document.addEventListener('swup:enable', () => {
+          window.swup.hooks.on('page:view', initHomeWeeklyCard)
+        })
+      }
+    </script>
   </ProductLayout>
 ) : (
   <MainGridLayout>
     <PostPage page={page}></PostPage>
-    <Pagination class="mx-auto onload-animation" page={page} style=`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`></Pagination>
+    <Pagination class="mx-auto onload-animation" page={page} style={`animation-delay: calc(var(--content-delay) + ${(len)*50}ms)`}></Pagination>
   </MainGridLayout>
 )}

@@ -9,96 +9,169 @@ interface Props {
 
 const { maps } = Astro.props
 
-const pointLngs = maps.map(map => map.coordinates.lng)
-const pointLats = maps.map(map => map.coordinates.lat)
-const focusPadding = 3
-const rawFocus = {
-  minLng: Math.max(chinaMapBounds.minLng, Math.min(...pointLngs) - focusPadding),
-  maxLng: Math.min(chinaMapBounds.maxLng, Math.max(...pointLngs) + focusPadding),
-  minLat: Math.max(chinaMapBounds.minLat, Math.min(...pointLats) - focusPadding),
-  maxLat: Math.min(chinaMapBounds.maxLat, Math.max(...pointLats) + focusPadding),
-}
-const lngSpan = rawFocus.maxLng - rawFocus.minLng
-const latSpan = rawFocus.maxLat - rawFocus.minLat
-const focusSpan = Math.max(lngSpan, latSpan)
-const focusCenter = {
-  lng: (rawFocus.minLng + rawFocus.maxLng) / 2,
-  lat: (rawFocus.minLat + rawFocus.maxLat) / 2,
-}
-const mapFocus = {
-  minLng: Math.max(chinaMapBounds.minLng, focusCenter.lng - focusSpan / 2),
-  maxLng: Math.min(chinaMapBounds.maxLng, focusCenter.lng + focusSpan / 2),
-  minLat: Math.max(chinaMapBounds.minLat, focusCenter.lat - focusSpan / 2),
-  maxLat: Math.min(chinaMapBounds.maxLat, focusCenter.lat + focusSpan / 2),
-}
 const globalLngSpan = chinaMapBounds.maxLng - chinaMapBounds.minLng
 const globalLatSpan = chinaMapBounds.maxLat - chinaMapBounds.minLat
-const focusLngSpan = mapFocus.maxLng - mapFocus.minLng
-const focusLatSpan = mapFocus.maxLat - mapFocus.minLat
-const focusMinGlobalX = ((mapFocus.minLng - chinaMapBounds.minLng) / globalLngSpan) * 100
-const focusMaxGlobalY = ((chinaMapBounds.maxLat - mapFocus.maxLat) / globalLatSpan) * 100
-const focusScaleX = globalLngSpan / focusLngSpan
-const focusScaleY = globalLatSpan / focusLatSpan
-const focusTransform = `matrix(${focusScaleX.toFixed(6)} 0 0 ${focusScaleY.toFixed(6)} ${(-focusMinGlobalX * focusScaleX).toFixed(3)} ${(-focusMaxGlobalY * focusScaleY).toFixed(3)})`
+
+const buildProjection = (subset: FoodMap[], padding: number) => {
+  const lngs = subset.map(m => m.coordinates.lng)
+  const lats = subset.map(m => m.coordinates.lat)
+  const rawFocus = {
+    minLng: Math.max(chinaMapBounds.minLng, Math.min(...lngs) - padding),
+    maxLng: Math.min(chinaMapBounds.maxLng, Math.max(...lngs) + padding),
+    minLat: Math.max(chinaMapBounds.minLat, Math.min(...lats) - padding),
+    maxLat: Math.min(chinaMapBounds.maxLat, Math.max(...lats) + padding),
+  }
+  const focusSpan = Math.max(rawFocus.maxLng - rawFocus.minLng, rawFocus.maxLat - rawFocus.minLat)
+  const center = {
+    lng: (rawFocus.minLng + rawFocus.maxLng) / 2,
+    lat: (rawFocus.minLat + rawFocus.maxLat) / 2,
+  }
+  const focus = {
+    minLng: Math.max(chinaMapBounds.minLng, center.lng - focusSpan / 2),
+    maxLng: Math.min(chinaMapBounds.maxLng, center.lng + focusSpan / 2),
+    minLat: Math.max(chinaMapBounds.minLat, center.lat - focusSpan / 2),
+    maxLat: Math.min(chinaMapBounds.maxLat, center.lat + focusSpan / 2),
+  }
+  const focusLngSpan = focus.maxLng - focus.minLng
+  const focusLatSpan = focus.maxLat - focus.minLat
+  const minGlobalX = ((focus.minLng - chinaMapBounds.minLng) / globalLngSpan) * 100
+  const maxGlobalY = ((chinaMapBounds.maxLat - focus.maxLat) / globalLatSpan) * 100
+  const scaleX = globalLngSpan / focusLngSpan
+  const scaleY = globalLatSpan / focusLatSpan
+  const transform = `matrix(${scaleX.toFixed(6)} 0 0 ${scaleY.toFixed(6)} ${(-minGlobalX * scaleX).toFixed(3)} ${(-maxGlobalY * scaleY).toFixed(3)})`
+
+  const project = (lng: number, lat: number) => ({
+    x: ((lng - focus.minLng) / (focus.maxLng - focus.minLng)) * 100,
+    y: ((focus.maxLat - lat) / (focus.maxLat - focus.minLat)) * 100,
+  })
+
+  return { transform, project }
+}
+
+const allProjection = buildProjection(maps, 2.8)
+const prdIds = new Set(['guangzhou', 'foshan', 'shenzhen', 'dongguan', 'zhongshan', 'jiangmen', 'huizhou-huicheng', 'hong-kong', 'zhuhai', 'heyuan'])
+const prdMaps = maps.filter(m => prdIds.has(m.id) || m.region === '广东' || m.region === '香港')
+const prdProjection = buildProjection(prdMaps.length > 0 ? prdMaps : maps, 0.9)
+
 const activeProvinceNames = new Set(['广东', '香港', '浙江', '江苏', '安徽', '福建', '江西', '海南'])
 const activeProvincePaths = chinaProvincePaths.filter(province =>
   Array.from(activeProvinceNames).some(name => province.name.includes(name)),
 )
 
-const projectPoint = (lng: number, lat: number) => ({
-  x: ((lng - mapFocus.minLng) / (mapFocus.maxLng - mapFocus.minLng)) * 100,
-  y: ((mapFocus.maxLat - lat) / (mapFocus.maxLat - mapFocus.minLat)) * 100,
+const mapPoints = maps.map(map => {
+  const allPos = allProjection.project(map.coordinates.lng, map.coordinates.lat)
+  const prdPos = prdProjection.project(map.coordinates.lng, map.coordinates.lat)
+  const inPrd = prdMaps.some(p => p.id === map.id)
+  const placeCount = getFoodMapPlaceCount(map.id)
+  return {
+    ...map,
+    placeCount,
+    inPrd,
+    allPos,
+    prdPos,
+  }
 })
 
-const mapPoints = maps.map(map => ({
-  ...map,
-  position: projectPoint(map.coordinates.lng, map.coordinates.lat),
-}))
+const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
 ---
 
-<div class="product-food-layout">
-  <section class="product-big-map" aria-label="吃喝地图空间索引">
-    <div class="product-map-tools" aria-label="吃喝集统计">
-      <span>{maps.length} maps</span>
-      <span>{foodMapRegions.length} regions</span>
-    </div>
-    <div class="product-map-zoom" aria-label="地图来源">
-      <span>Apple Maps guides</span>
-    </div>
-    <svg class="product-china-map" viewBox="0 0 100 100" role="img" aria-label="中国地图参照">
-      <g transform={focusTransform}>
-        {activeProvincePaths.map(province => (
-          <path
-            class:list={[
-              'product-china-province',
-              'active',
-            ]}
-            d={province.path}
-          >
-            <title>{province.name}</title>
-          </path>
-        ))}
-      </g>
-    </svg>
-    <div class="product-map-pin-layer" aria-label="吃喝集城市点位">
-      {mapPoints.map(map => (
-        <a
-          class="product-map-pin"
-          style={`left:${map.position.x.toFixed(2)}%;top:${map.position.y.toFixed(2)}%;`}
-          href={map.shortUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={map.name}
-          title={map.name}
+<div class="product-food-layout" data-food-map-root>
+  <section class="product-map-stage" aria-label="吃喝地图空间索引">
+    <!-- Top Toolbar inside card header (prevents floating pill overflow) -->
+    <div class="product-map-bar">
+      <div class="product-map-view-switch" role="tablist" aria-label="地图视角切换">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="product-map-view-btn active"
+          data-map-view="all"
         >
-          <span>{map.city}</span>
-        </a>
-      ))}
+          全部视角 ({maps.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="product-map-view-btn"
+          data-map-view="prd"
+        >
+          珠三角聚焦 ({prdMaps.length})
+        </button>
+      </div>
+      <span class="product-map-source">Apple Maps Guides · 点击点位预览</span>
     </div>
-    <span class="product-map-tooltip" style="left:2rem;top:5rem;">
-      <span data-i18n="food.map.tooltipPrefix">中国地图参照 ·</span> {maps.length} <span data-i18n="food.map.tooltipSuffix">个吃喝集</span>
-    </span>
-    <span class="product-map-caption" data-i18n="food.map.caption">按城市经纬度落点 · 点击点位打开 Apple Maps 吃喝集</span>
+
+    <!-- Interactive Map Canvas -->
+    <div class="product-big-map" data-active-view="all">
+      <svg class="product-china-map" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="中国地图参照">
+        <g
+          class="product-china-map-group"
+          data-map-group
+          data-transform-all={allProjection.transform}
+          data-transform-prd={prdProjection.transform}
+          transform={allProjection.transform}
+        >
+          {activeProvincePaths.map(province => (
+            <path class="product-china-province active" d={province.path}>
+              <title>{province.name}</title>
+            </path>
+          ))}
+        </g>
+      </svg>
+
+      <div class="product-map-pin-layer" aria-label="吃喝集城市点位">
+        {mapPoints.map(map => (
+          <button
+            type="button"
+            class:list={['product-map-pin', { active: map.id === defaultSelected?.id, 'is-prd': map.inPrd }]}
+            style={`left:${map.allPos.x.toFixed(2)}%;top:${map.allPos.y.toFixed(2)}%;`}
+            data-map-pin
+            data-city-id={map.id}
+            data-city-name={map.city}
+            data-city-region={map.region}
+            data-city-code={map.code}
+            data-city-summary={map.summary}
+            data-city-count={map.placeCount ?? ''}
+            data-city-url={map.shortUrl}
+            data-in-prd={map.inPrd ? 'true' : 'false'}
+            data-x-all={map.allPos.x.toFixed(2)}
+            data-y-all={map.allPos.y.toFixed(2)}
+            data-x-prd={map.prdPos.x.toFixed(2)}
+            data-y-prd={map.prdPos.y.toFixed(2)}
+            aria-label={map.name}
+            title={map.name}
+          >
+            <span>{map.city}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Selected City Preview Footer -->
+    {defaultSelected && (
+      <div class="product-map-focus-bar" data-map-focus-bar>
+        <div class="product-map-focus-info">
+          <div class="product-map-focus-title-row">
+            <strong data-focus-city>{defaultSelected.city}</strong>
+            <span class="product-map-focus-meta" data-focus-meta>
+              {defaultSelected.region} · @{defaultSelected.code}
+              {defaultSelected.placeCount ? ` · ${defaultSelected.placeCount} 家店` : ''}
+            </span>
+          </div>
+          <p data-focus-summary>{defaultSelected.summary}</p>
+        </div>
+        <a
+          class="product-map-focus-cta"
+          data-focus-link
+          href={defaultSelected.shortUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          在 Apple Maps 打开 ↗
+        </a>
+      </div>
+    )}
   </section>
 
   <aside class="product-index-panel">
@@ -109,35 +182,122 @@ const mapPoints = maps.map(map => ({
       </div>
       <div class="product-region-list">
         {foodMapRegions.map((region, index) => (
-          <details class="product-region-group" open={index === 0}>
+          <details class="product-region-group" id={`region-${region.key}`} open={index === 0}>
             <summary class="product-region-head">
-              <h3 data-i18n={`region.${region.key}`}>{region.name}</h3>
-              <span>{region.maps.length}</span>
+              <div class="product-region-title">
+                <h3 data-i18n={`region.${region.key}`}>{region.name}</h3>
+                <span class="product-region-count">{region.maps.length}</span>
+              </div>
             </summary>
             <div class="product-city-grid">
-              {region.maps.map(map => (
-                <a
-                  class="product-city-pill"
-                  href={map.shortUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span>{map.city}</span>
-                  {
-                    getFoodMapPlaceCount(map.id) && (
-                      <b aria-label={`${getFoodMapPlaceCount(map.id)} 个店铺`}>
-                        {getFoodMapPlaceCount(map.id)}
-                      </b>
-                    )
-                  }
-                  <small>{map.code}</small>
-                </a>
-              ))}
+              {region.maps.map(map => {
+                const count = getFoodMapPlaceCount(map.id)
+                return (
+                  <a
+                    class:list={['product-city-pill', { active: map.id === defaultSelected?.id }]}
+                    data-city-pill={map.id}
+                    href={map.shortUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{map.city}</span>
+                    {count && (
+                      <b aria-label={`${count} 个店铺`}>{count}</b>
+                    )}
+                    <small>{map.code}</small>
+                  </a>
+                )
+              })}
             </div>
           </details>
         ))}
       </div>
     </section>
-
   </aside>
 </div>
+
+<script>
+  function initFoodMap() {
+    const root = document.querySelector('[data-food-map-root]')
+    if (!root || root.getAttribute('data-map-bound') === 'true') return
+    root.setAttribute('data-map-bound', 'true')
+
+    const mapEl = root.querySelector('.product-big-map')
+    const groupEl = root.querySelector('[data-map-group]')
+    const viewButtons = Array.from(root.querySelectorAll('[data-map-view]'))
+    const pins = Array.from(root.querySelectorAll('[data-map-pin]'))
+    const pills = Array.from(root.querySelectorAll('[data-city-pill]'))
+
+    const focusCity = root.querySelector('[data-focus-city]')
+    const focusMeta = root.querySelector('[data-focus-meta]')
+    const focusSummary = root.querySelector('[data-focus-summary]')
+    const focusLink = root.querySelector('[data-focus-link]')
+
+    function selectPin(pin) {
+      if (!pin) return
+      const cityId = pin.getAttribute('data-city-id')
+      for (const p of pins) {
+        p.classList.toggle('active', p === pin)
+      }
+      for (const pill of pills) {
+        pill.classList.toggle('active', pill.getAttribute('data-city-pill') === cityId)
+      }
+      if (focusCity) focusCity.textContent = pin.getAttribute('data-city-name') || ''
+      if (focusMeta) {
+        const region = pin.getAttribute('data-city-region') || ''
+        const code = pin.getAttribute('data-city-code') || ''
+        const count = pin.getAttribute('data-city-count')
+        focusMeta.textContent = `${region} · @${code}${count ? ` · ${count} 家店` : ''}`
+      }
+      if (focusSummary) focusSummary.textContent = pin.getAttribute('data-city-summary') || ''
+      if (focusLink) focusLink.setAttribute('href', pin.getAttribute('data-city-url') || '#')
+    }
+
+    function setView(view) {
+      if (mapEl) mapEl.setAttribute('data-active-view', view)
+      if (groupEl) {
+        const nextTransform =
+          view === 'prd'
+            ? groupEl.getAttribute('data-transform-prd')
+            : groupEl.getAttribute('data-transform-all')
+        if (nextTransform) groupEl.setAttribute('transform', nextTransform)
+      }
+
+      for (const btn of viewButtons) {
+        const active = btn.getAttribute('data-map-view') === view
+        btn.classList.toggle('active', active)
+        btn.setAttribute('aria-selected', String(active))
+      }
+
+      for (const pin of pins) {
+        const x = pin.getAttribute(view === 'prd' ? 'data-x-prd' : 'data-x-all')
+        const y = pin.getAttribute(view === 'prd' ? 'data-y-prd' : 'data-y-all')
+        const inPrd = pin.getAttribute('data-in-prd') === 'true'
+        if (x && y) {
+          pin.style.left = `${x}%`
+          pin.style.top = `${y}%`
+        }
+        pin.classList.toggle('is-hidden-in-view', view === 'prd' && !inPrd)
+      }
+    }
+
+    for (const btn of viewButtons) {
+      btn.addEventListener('click', () => setView(btn.getAttribute('data-map-view') || 'all'))
+    }
+
+    for (const pin of pins) {
+      pin.addEventListener('click', () => selectPin(pin))
+      pin.addEventListener('mouseenter', () => selectPin(pin))
+    }
+  }
+
+  initFoodMap()
+  document.addEventListener('astro:page-load', initFoodMap)
+  if (window?.swup?.hooks) {
+    window.swup.hooks.on('page:view', initFoodMap)
+  } else {
+    document.addEventListener('swup:enable', () => {
+      window.swup.hooks.on('page:view', initFoodMap)
+    })
+  }
+</script>

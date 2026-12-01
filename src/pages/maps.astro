@@ -2,7 +2,10 @@
 import FoodMapIndex from '@/components/product/FoodMapIndex.astro'
 import FoodMapRecommendations from '@/components/product/FoodMapRecommendations.astro'
 import ProductLayout from '@/layouts/ProductLayout.astro'
-import { foodMaps } from '@/data/food-maps'
+import { foodMaps, foodMapRegions } from '@/data/food-maps'
+import { foodMapPlaceCounts } from '@/data/food-map-recommendations'
+
+const totalPlaces = Object.values(foodMapPlaceCounts).reduce((sum, count) => sum + count, 0)
 ---
 
 <ProductLayout
@@ -17,9 +20,15 @@ import { foodMaps } from '@/data/food-maps'
       <p data-i18n="food.description">广府口味，不喜勿喷，去之前看好营业时间。</p>
     </div>
     <div class="product-stat-row">
-      <span class="product-chip primary">{foodMaps.length} <span data-i18n="food.collection">吃喝集</span></span>
-      <span class="product-chip">{foodMaps.length} cities</span>
-      <span class="product-chip">{foodMaps.length} maps</span>
+      <span class="product-chip primary">
+        <strong>{foodMaps.length}</strong>&nbsp;<span data-i18n="food.collection">吃喝集</span>
+      </span>
+      <span class="product-chip">
+        <strong>{totalPlaces}</strong>&nbsp;<span data-i18n="food.preview.places">个店铺</span>
+      </span>
+      <span class="product-chip">
+        <strong>{foodMapRegions.length}</strong>&nbsp;<span>省市</span>
+      </span>
     </div>
   </section>
 

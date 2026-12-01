@@ -4,15 +4,22 @@ interface Props {
   titleKey?: string
   caption?: string
   captionKey?: string
+  href?: string
 }
 
-const { title, titleKey, caption, captionKey } = Astro.props
+const { title, titleKey, caption, captionKey, href } = Astro.props
 ---
 
 <section class="product-section">
   <div class="product-section-head">
     <h2 data-i18n={titleKey}>{title}</h2>
-    {caption && <span data-i18n={captionKey}>{caption}</span>}
+    {caption && (
+      href ? (
+        <a href={href} data-i18n={captionKey}>{caption}</a>
+      ) : (
+        <span data-i18n={captionKey}>{caption}</span>
+      )
+    )}
   </div>
   <slot />
 </section>

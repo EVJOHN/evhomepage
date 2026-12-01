@@ -31,7 +31,7 @@ const oklchToHex = str => {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://blog.evjohn.icu',
+  site: 'https://evjohn.icu',
   base: '/',
   trailingSlash: 'always',
   integrations: [

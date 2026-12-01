@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>从大专、迪卡侬到自己写 App —— EV Lau</title>
+<style>
+  /* ============ tokens(对齐 evjohn.icu product-site:奶白 + 深绿 + 草绿) ============ */
+  :root {
+    --bg: #f7f8f5;
+    --bg-soft: #fbfbf7;
+    --ink: #161a17;
+    --ink-soft: #3f4a43;
+    --ink-muted: #68736c;
+    --ink-faint: #8d978f;
+    --primary: #2f7d68;
+    --primary-soft: #e2f1ee;
+    --grass: #d8f264;
+    --line: #dde3dd;
+    --card: #ffffff;
+    --shadow: 0 2px 24px rgba(22, 26, 23, 0.08);
+    --font-serif: Georgia, "Songti SC", "Noto Serif SC", serif;
+    --radius: 18px;
+    --maxw: 720px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: var(--grass); color: var(--ink); }
+  mark {
+    background: linear-gradient(transparent 55%, var(--grass) 55%);
+    color: inherit;
+    padding: 0 2px;
+  }
+
+  html, body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-serif);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ snap 容器 ============ */
+  .deck {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: scroll;
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+
+  @media (min-width: 1024px) {
+    .deck { scroll-snap-type: y mandatory; }
+  }
+
+  section {
+    scroll-snap-align: start;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 72px 24px;
+    position: relative;
+  }
+  @media (min-width: 768px)  { section { padding: 72px 60px; } }
+  @media (min-width: 1280px) { section { padding: 72px 120px; } }
+
+  .inner {
+    width: 100%;
+    max-width: var(--maxw);
+  }
+
+  /* ============ 排版 ============ */
+  h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    font-weight: 700;
+    margin-bottom: 0.9em;
+  }
+  h2 {
+    font-size: clamp(24px, 3.4vw, 34px);
+    line-height: 1.4;
+    font-weight: 700;
+    margin-bottom: 1.1em;
+  }
+  p {
+    font-size: clamp(16px, 1.35vw, 18px);
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 1.5em;
+  }
+  p strong { color: var(--ink); }
+  p:last-child { margin-bottom: 0; }
+
+  .kicker {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    color: var(--primary);
+    margin-bottom: 1.6em;
+  }
+
+  .pull {
+    font-size: clamp(19px, 2vw, 24px);
+    line-height: 1.7;
+    color: var(--ink);
+    border-left: 3px solid var(--primary);
+    padding-left: 1em;
+    margin: 1.8em 0;
+  }
+
+  /* 进场 fade-in */
+  .fx {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fx.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .fx { opacity: 1; transform: none; transition: none; }
+    .deck { scroll-behavior: auto; }
+  }
+
+  /* ============ 右侧圆点导航(PC) ============ */
+  .dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 10;
+  }
+  @media (min-width: 1024px) { .dots { display: flex; } }
+  .dots a {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink-muted);
+    background: transparent;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .dots a:hover { transform: scale(1.3); }
+  .dots a.on {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* ============ 第 1 屏 ============ */
+  #s1 { text-align: left; }
+  #s1 .sub {
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--ink-muted);
+    margin-bottom: 2.4em;
+  }
+
+  /* ============ 第 4 屏:分栏 + 步骤切换 ============ */
+  #s4 .inner { max-width: 1080px; }
+  .day {
+    display: grid;
+    gap: 36px;
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .day { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; }
+  }
+
+  .steps-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+  .steps-nav button {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .steps-nav button.on {
+    background: var(--grass);
+    border-color: var(--grass);
+    color: var(--ink);
+  }
+
+  .step-text { position: relative; min-height: 200px; }
+  .step-pane {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .step-pane.on { position: relative; opacity: 1; pointer-events: auto; }
+  .step-pane h3 {
+    font-size: clamp(19px, 1.8vw, 23px);
+    margin-bottom: 0.7em;
+  }
+  .step-pane h3 em {
+    font-style: normal;
+    color: var(--primary);
+    margin-right: 0.5em;
+  }
+
+  /* 手机占位框 */
+  .phone {
+    width: min(300px, 78vw);
+    aspect-ratio: 9 / 17;
+    margin: 0 auto;
+    border-radius: 36px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .shot {
+    position: absolute;
+    inset: 0;
+    padding: 26px 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .shot.on { opacity: 1; }
+  .shot .bar    { height: 12px; border-radius: 6px; background: var(--line); }
+  .shot .bar.w60 { width: 60%; }
+  .shot .bar.w80 { width: 80%; }
+  .shot .bar.w45 { width: 45%; }
+  .shot .bar.hl  { background: var(--primary-soft); }
+  .shot .card2 {
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .shot .big {
+    flex: 1;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px dashed var(--line);
+  }
+  .shot-tag {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    white-space: nowrap;
+  }
+
+  /* ============ 第 5 屏:边界列表 ============ */
+  .limits { list-style: none; margin: 0 0 2em; }
+  .limits li {
+    font-size: clamp(16px, 1.35vw, 18px);
+    line-height: 1.7;
+    color: var(--ink-soft);
+    padding: 14px 0 14px 30px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .limits li:first-child { border-top: 1px solid var(--line); }
+  .limits li::before {
+    content: "—";
+    position: absolute;
+    left: 2px;
+    color: var(--primary);
+  }
+  .limits-close {
+    color: var(--ink-muted);
+    font-size: clamp(15px, 1.25vw, 17px);
+  }
+
+  /* ============ 第 7 屏:CTA ============ */
+  #s7 { text-align: center; background: var(--primary-soft); }
+  #s7 .logo { width: min(280px, 70vw); margin: 0 auto 2.2em; display: block; }
+  #s7 p { max-width: 560px; margin-left: auto; margin-right: auto; }
+  .cta {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    color: #fff;
+    background: var(--primary);
+    padding: 15px 38px;
+    border-radius: 999px;
+    text-decoration: none;
+    margin-top: 1.6em;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 20px rgba(47, 125, 104, 0.3);
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta-note { font-size: 13px; color: var(--ink-muted); margin-top: 1.4em; }
+  .bless {
+    margin-top: 3em;
+    font-size: clamp(16px, 1.35vw, 18px);
+    color: var(--ink);
+    line-height: 2;
+  }
+  .sig { margin-top: 1.6em; color: var(--ink-muted); font-size: 15px; font-style: italic; }
+
+  .draft-badge {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 20;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="dots" aria-label="屏间导航">
+  <a href="#s1" aria-label="第 1 屏"></a>
+  <a href="#s2" aria-label="第 2 屏"></a>
+  <a href="#s3" aria-label="第 3 屏"></a>
+  <a href="#s4" aria-label="第 4 屏"></a>
+  <a href="#s5" aria-label="第 5 屏"></a>
+  <a href="#s6" aria-label="第 6 屏"></a>
+  <a href="#s7" aria-label="第 7 屏"></a>
+</nav>
+
+<main class="deck" id="deck">
+
+  <!-- ========== 1 你没有脚手架 ========== -->
+  <section id="s1">
+    <div class="inner fx">
+      <span class="kicker">EV LAU · 2026 夏</span>
+      <h1>从大专、迪卡侬到自己写 App<br>——一个 ADHD 漫长的「学会开始」</h1>
+      <p class="sub">我脑子里一直有事。很多事。</p>
+      <p>不是不想做,是不知道从哪开始。</p>
+      <p>我试过很多工具——Todo、日历、笔记。每一次都卡在同一个地方:它们假设你已经想清楚了。什么叫想清楚?分类、优先级、截止日期、项目归属。这些东西对 ADHD 大脑来说不是功能,是门槛。</p>
+      <p>运动帮了我很多——它让我保留了精力底线。但「分析」这件事本身,没有人教过我。在没有 AI 的年代,我连「先问自己几个问题」都做不到。</p>
+    </div>
+  </section>
+
+  <!-- ========== 2 直到有人教了方法 ========== -->
+  <section id="s2">
+    <div class="inner fx">
+      <h2>迪卡侬和宜家教我的事</h2>
+      <p>后来我去了迪卡侬,又去了宜家。卖场不等人想清楚,它逼你用方法干活。我在那里攒下了第一套拆问题的工具:</p>
+      <p><strong>金字塔原理</strong>——先说结论,再把理由一层层摆开;<strong>麦肯锡式拆解</strong>——大问题切成互不重叠的小块;<strong>SMART</strong>——把「我想做」翻译成做什么、做到什么程度、什么时候算数;<strong>PDCA</strong>——干完一轮回头看,再干下一轮。</p>
+      <p><strong>我以为自己「学会了计划」。实际上我学会的是:<mark>给我一套外部结构,我就能动起来。</mark></strong></p>
+    </div>
+  </section>
+
+  <!-- ========== 3 AI 补上了缺口 ========== -->
+  <section id="s3">
+    <div class="inner fx">
+      <h2>AI 补上了我一直缺的东西</h2>
+      <p>问题是,人不是机器。</p>
+      <p>会了方法还是会卡。拆不动。看不清。不敢下手。你列了 PDCA 循环的表格,但第一个 P 就卡住了——因为连问题长什么样,你都没法在脑子里把它展开。</p>
+      <div class="pull">25 岁确诊 ADHD 之后回头看,很多事终于有了名字。以前不是懒,不是不够努力——是我的大脑在「从想法到行动」这条路上缺了一段。</div>
+      <p>那段路对 NT 来说是自动的,对我来说需要一块外部骨头撑起来。</p>
+      <p>AI 刚好能补上这一段。它不是什么科幻管家,它是一个让你把一团乱麻摊开看的工具。你知道问题在哪了,你就能动起来。</p>
+    </div>
+  </section>
+
+  <!-- ========== 4 我用它的一天 ========== -->
+  <section id="s4">
+    <div class="inner fx">
+      <h2>我用它的一天</h2>
+      <div class="day">
+        <div>
+          <div class="steps-nav" role="tablist" aria-label="使用步骤">
+            <button class="on" data-step="0" role="tab">1 先丢进去</button>
+            <button data-step="1" role="tab">2 让它摊开</button>
+            <button data-step="2" role="tab">3 我点头才算</button>
+            <button data-step="3" role="tab">4 交给苹果</button>
+            <button data-step="4" role="tab">5 放一放</button>
+          </div>
+          <div class="step-text">
+            <div class="step-pane on">
+              <h3><em>Step 1</em>先丢进去</h3>
+              <p>早上脑子一团乱。有几件事同时在转、工作、周末的家庭安排、一个拖了三周的想法——我把它们原样写进 Neuraxis。不用分类,不用写标题,不用想优先级。就是「脑子里什么样,我就写什么」。</p>
+            </div>
+            <div class="step-pane">
+              <h3><em>Step 2</em>让它摊开</h3>
+              <p>AI 拆出了一份计划草案。有的是对的、有的需要补上下文、有的我根本不想做。重点是——草案不是任务。没确认前,什么都不是。我删掉不做的,补了缺少的信息。</p>
+            </div>
+            <div class="step-pane">
+              <h3><em>Step 3</em>我点头才算</h3>
+              <p>确认。几件事出现在「今天」那一屏里。但和一般的 Todo 不一样——我只看到一个需要马上做的事。那一步很小,小到我现在就能做。</p>
+            </div>
+            <div class="step-pane">
+              <h3><em>Step 4</em>交给苹果生态</h3>
+              <p>确认过的行动,我把它们塞进 Apple 提醒事项和日历。该响的时候,响的是你手机自带的那套东西——不是又一个抢你注意力的 App。说实话,我希望你尽量少打开 Neuraxis:分析和拆解交给它,提醒交给你已经在用的生态。</p>
+            </div>
+            <div class="step-pane">
+              <h3><em>Step 5</em>放一放</h3>
+              <p>暂时不想动的放进冰箱——不是放弃,是「以后再说」。你知道它在哪,但它不压你的脸。这是个被系统承认的正当状态。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone" aria-hidden="true">
+          <!-- 占位:Step 1 投喂 -->
+          <div class="shot on">
+            <div class="bar w45 hl"></div>
+            <div class="card2">
+              <div class="bar w80"></div>
+              <div class="bar w60"></div>
+              <div class="bar w45"></div>
+            </div>
+            <div class="big"></div>
+            <span class="shot-tag">截图占位 · 投喂界面</span>
+          </div>
+          <!-- 占位:Step 2 草案 -->
+          <div class="shot">
+            <div class="bar w45 hl"></div>
+            <div class="card2"><div class="bar w80"></div><div class="bar w45"></div></div>
+            <div class="card2"><div class="bar w60"></div><div class="bar w45"></div></div>
+            <div class="card2"><div class="bar w80"></div></div>
+            <span class="shot-tag">截图占位 · 计划草案</span>
+          </div>
+          <!-- 占位:Step 3 今天 -->
+          <div class="shot">
+            <div class="bar w45 hl"></div>
+            <div class="card2" style="flex:1; justify-content:center;">
+              <div class="bar w80 hl"></div>
+              <div class="bar w60"></div>
+            </div>
+            <span class="shot-tag">截图占位 · 今天</span>
+          </div>
+          <!-- 占位:Step 4 Apple 提醒/日历 -->
+          <div class="shot">
+            <div class="bar w60 hl"></div>
+            <div class="card2"><div class="bar w80"></div><div class="bar w45"></div></div>
+            <div class="card2"><div class="bar w60"></div><div class="bar w45"></div></div>
+            <span class="shot-tag">截图占位 · Apple 提醒/日历</span>
+          </div>
+          <!-- 占位:Step 5 冰箱 -->
+          <div class="shot">
+            <div class="bar w45 hl"></div>
+            <div class="card2"><div class="bar w60"></div></div>
+            <div class="card2"><div class="bar w80"></div></div>
+            <div class="big"></div>
+            <span class="shot-tag">截图占位 · 冰箱</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5 它不能做什么 ========== -->
+  <section id="s5">
+    <div class="inner fx">
+      <h2>它不能做什么——和我说好</h2>
+      <ul class="limits">
+        <li>不会自动替你创建任务。确认之前什么都不是你的。</li>
+        <li>不支持语音、OCR、扫描文件。现在只能打字。</li>
+        <li>手机端现在只能做最基础的事:登录、看今天、捕捉、完成。不是完整移动产品。</li>
+        <li>塞进 Apple 日历和提醒是配置后才能用的,不是默认开启。</li>
+        <li>它是内测,不是发布。有些东西还不够好。有些我知道该补但还没补。</li>
+      </ul>
+      <p class="limits-close">我不急着填满功能。我先想知道这条路是不是真的有用。</p>
+    </div>
+  </section>
+
+  <!-- ========== 6 我想保留的那部分 ========== -->
+  <section id="s6">
+    <div class="inner fx">
+      <h2>我想保留的那部分</h2>
+      <p>我用了十年才知道自己不需要被治好。</p>
+      <p>把话说得再明白一点:我不认为 ADHD 是发育缺陷,或者什么负面的东西。它是我们赖以生存的必要特性——这个基于兴趣运转、自动挂接不相干东西的脑子,能用更活跃的思维,推着人生往更好、更大的方向走。</p>
+      <p>追赶 NT 的节奏不是终点——那最多让人不跌下去。我想要的是一个不用丢掉这个脑子、还能走得更稳的东西。</p>
+      <p>在迪卡侬学来的 PDCA 放在生活里,每周日坐下来复习一次,那条曲线在往上走。Neuraxis 想做的就是这样一个东西——一个毫厘级的脚手架。不需要准备好才开始。你今天、现在就可以。</p>
+      <p><strong>它不是治疗工具。它就是你给自己搭的骨头。</strong></p>
+    </div>
+  </section>
+
+  <!-- ========== 7 如果你是同类 ========== -->
+  <section id="s7">
+    <div class="inner fx">
+      <img class="logo" src="neuraxis-horizontal-logo.svg" alt="Neuraxis">
+      <h2>如果你是同类</h2>
+      <p>说句明白话:到今天为止,Neuraxis 唯一的真实用户就是我自己。我每天在用,它对我管用。但它在别人手里是不是也成立,我不知道——这就是我写这篇文章的原因。</p>
+      <p>如果你也是 ADHD,或者就是和我一样——脑子比手快、知道该做但就是卡在门口——带一个真实项目来。我不收你钱,不是名额有限,是我需要第二个真实用户。</p>
+      <p>告诉我哪里帮到你了,哪里让你更累。</p>
+      <a class="cta" href="mailto:endlessvanity.john@gmail.com?subject=%E5%B8%A6%E4%B8%80%E4%B8%AA%E7%9C%9F%E5%AE%9E%E9%A1%B9%E7%9B%AE%E6%9D%A5">带一个真实项目来试试</a>
+      <p class="cta-note">点按钮直接给我写邮件,不用客套,说说你卡在哪就行。</p>
+      <p class="bless">希望我的产品能帮到你。<br>祝你在以后的人生里找到自己的自洽位,一路顺风。</p>
+      <p class="sig">— EV Lau,2026 年夏</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const deck = document.getElementById('deck');
+  const sections = [...document.querySelectorAll('section')];
+  const dots = [...document.querySelectorAll('.dots a')];
+
+  // 圆点高亮 + fade-in
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = sections.indexOf(e.target);
+      dots.forEach((d, j) => d.classList.toggle('on', i === j));
+      e.target.querySelector('.fx')?.classList.add('in');
+    });
+  }, { root: deck, threshold: 0.5 });
+  sections.forEach(s => io.observe(s));
+
+  // 圆点点击(scroll-behavior: smooth 已由 CSS 处理)
+  dots.forEach((d, i) => d.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    sections[i].scrollIntoView();
+  }));
+
+  // 第 4 屏步骤切换
+  const stepBtns = [...document.querySelectorAll('.steps-nav button')];
+  const panes = [...document.querySelectorAll('.step-pane')];
+  const shots = [...document.querySelectorAll('.shot')];
+  stepBtns.forEach(btn => btn.addEventListener('click', () => {
+    const i = +btn.dataset.step;
+    stepBtns.forEach((b, j) => b.classList.toggle('on', i === j));
+    panes.forEach((p, j) => p.classList.toggle('on', i === j));
+    shots.forEach((s, j) => s.classList.toggle('on', i === j));
+  }));
+</script>
+
+</body>
+</html>

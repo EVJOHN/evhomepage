@@ -2,29 +2,50 @@
 import Layout from './Layout.astro'
 import { url } from '@/utils/url-utils'
 import { siteLanguageOptions } from '@/data/languages'
-import { productTranslations } from '@/data/product-i18n'
+import { profileConfig } from '@/config'
 import '../base.css'
 
 interface Props {
   title?: string
   description?: string
-  active?: 'home' | 'projects' | 'food-maps' | 'music' | 'shares'
+  active?: 'home' | 'writing' | 'projects' | 'food-maps' | 'music' | 'resume' | 'shares'
+  setOGTypeArticle?: boolean
+  loadMathCSS?: boolean
 }
 
-const { title, description, active = 'home' } = Astro.props
+const {
+  title,
+  description,
+  active = 'home',
+  setOGTypeArticle = false,
+  loadMathCSS = false,
+} = Astro.props
 
 const links = [
-  { key: 'home', labelKey: 'nav.home', label: 'Home', href: '/' },
+  { key: 'home', labelKey: 'nav.home', label: '首页', href: '/' },
+  { key: 'writing', labelKey: 'nav.writing', label: '文章', href: '/writing/' },
   { key: 'projects', labelKey: 'nav.projects', label: 'Projects', href: '/projects/' },
   { key: 'food-maps', labelKey: 'nav.foodMaps', label: '吃喝地图', href: '/maps/' },
-  { key: 'music', labelKey: 'nav.music', label: '听好多歌', href: '/shares/music/' },
+  { key: 'music', labelKey: 'nav.music', label: '唱片架', href: '/shares/music/' },
+  { key: 'resume', labelKey: 'nav.resume', label: '简历', href: '/resume/' },
 ]
+
+const xiaohongshuUrl = profileConfig.links[0]?.url
 ---
 
-<Layout title={title} description={description}>
+<Layout
+  title={title}
+  description={description}
+  setOGTypeArticle={setOGTypeArticle}
+  loadMathCSS={loadMathCSS}
+>
+  <slot name="head" slot="head" />
   <div class="product-site">
     <header class="product-nav">
-      <a class="product-brand" href={url('/')}>EVJohn.icu</a>
+      <a class="product-brand" href={url('/')}>
+        <span class="product-brand-dot" aria-hidden="true"></span>
+        <span>EVJohn.icu</span>
+      </a>
       <nav class="product-navlinks" aria-label="Primary navigation">
         {links.map(link => (
           <a
@@ -54,6 +75,19 @@ const links = [
     <main class="product-main">
       <slot />
     </main>
+    <footer class="product-footer">
+      <div class="product-footer-inner">
+        <span>© {new Date().getFullYear()} EV · Foshan, China</span>
+        <div class="product-footer-links">
+          {xiaohongshuUrl && (
+            <a href={xiaohongshuUrl} target="_blank" rel="noopener noreferrer">小红书</a>
+          )}
+          <a href="https://github.com/evjohn-icu" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={url('/rss.xml')}>RSS</a>
+          <a href={url('/llms.txt')}>llms.txt</a>
+        </div>
+      </div>
+    </footer>
   </div>
 </Layout>
 
@@ -61,11 +95,10 @@ const links = [
   import { productTranslations } from '@/data/product-i18n'
 
   const languageStorageKey = 'ev-site-language'
-  const languageButtons = Array.from(document.querySelectorAll('button[data-site-language]'))
   const translations = productTranslations
 
-  function applyTranslations(language) {
-    const dictionary = translations[language] || translations.zh
+  function applyTranslations(language: string) {
+    const dictionary = translations[language as keyof typeof translations] || translations.zh
 
     for (const element of document.querySelectorAll('[data-i18n]')) {
       const key = element.getAttribute('data-i18n')
@@ -74,8 +107,12 @@ const links = [
     }
   }
 
-  function setSiteLanguage(language) {
-    const matchedButton = languageButtons.find(button => button.dataset.siteLanguage === language) ?? languageButtons[0]
+  function setSiteLanguage(language: string) {
+    const languageButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('button[data-site-language]'),
+    )
+    const matchedButton =
+      languageButtons.find(button => button.dataset.siteLanguage === language) ?? languageButtons[0]
 
     if (!matchedButton) return
 
@@ -85,15 +122,30 @@ const links = [
       button.setAttribute('aria-pressed', String(isActive))
     }
 
+    const activeLang = matchedButton.dataset.siteLanguage || 'zh'
     document.documentElement.lang = matchedButton.dataset.htmlLang || 'zh-CN'
-    document.documentElement.dataset.currentLanguage = matchedButton.dataset.siteLanguage || 'zh'
-    window.localStorage.setItem(languageStorageKey, matchedButton.dataset.siteLanguage || 'zh')
-    applyTranslations(matchedButton.dataset.siteLanguage || 'zh')
+    document.documentElement.dataset.currentLanguage = activeLang
+    window.localStorage.setItem(languageStorageKey, activeLang)
+    applyTranslations(activeLang)
   }
 
-  setSiteLanguage(window.localStorage.getItem(languageStorageKey) || 'zh')
+  function initLanguageSwitcher() {
+    const saved = window.localStorage.getItem(languageStorageKey) || 'zh'
+    setSiteLanguage(saved)
 
-  for (const button of languageButtons) {
-    button.addEventListener('click', () => setSiteLanguage(button.dataset.siteLanguage || 'zh'))
+    for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-site-language]')) {
+      if (button.dataset.langBound === 'true') continue
+      button.dataset.langBound = 'true'
+      button.addEventListener('click', () => setSiteLanguage(button.dataset.siteLanguage || 'zh'))
+    }
+  }
+
+  initLanguageSwitcher()
+  if (window?.swup?.hooks) {
+    window.swup.hooks.on('page:view', initLanguageSwitcher)
+  } else {
+    document.addEventListener('swup:enable', () => {
+      window.swup.hooks.on('page:view', initLanguageSwitcher)
+    })
   }
 </script>
