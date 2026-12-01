@@ -87,7 +87,7 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
           class="product-map-view-btn active"
           data-map-view="all"
         >
-          全部视角 ({maps.length})
+          <span data-i18n="food.view.all">全部视角</span> ({maps.length})
         </button>
         <button
           type="button"
@@ -96,10 +96,10 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
           class="product-map-view-btn"
           data-map-view="prd"
         >
-          珠三角聚焦 ({prdMaps.length})
+          <span data-i18n="food.view.prd">珠三角聚焦</span> ({prdMaps.length})
         </button>
       </div>
-      <span class="product-map-source">Apple Maps Guides · 点击点位预览</span>
+      <span class="product-map-source" data-i18n="food.source">Apple Maps Guides · 点击点位预览</span>
     </div>
 
     <!-- Interactive Map Canvas -->
@@ -142,7 +142,7 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
             aria-label={map.name}
             title={map.name}
           >
-            <span>{map.city}</span>
+            <span data-i18n={`food.city.${map.id}.name`}>{map.city}</span>
           </button>
         ))}
       </div>
@@ -153,17 +153,18 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
       <div class="product-map-focus-bar" data-map-focus-bar>
         <div class="product-map-focus-info">
           <div class="product-map-focus-title-row">
-            <strong data-focus-city>{defaultSelected.city}</strong>
+            <strong data-focus-city data-i18n={`food.city.${defaultSelected.id}.name`}>{defaultSelected.city}</strong>
             <span class="product-map-focus-meta" data-focus-meta>
               {defaultSelected.region} · @{defaultSelected.code}
               {defaultSelected.placeCount ? ` · ${defaultSelected.placeCount} 家店` : ''}
             </span>
           </div>
-          <p data-focus-summary>{defaultSelected.summary}</p>
+          <p data-focus-summary data-i18n={`food.city.${defaultSelected.id}.summary`}>{defaultSelected.summary}</p>
         </div>
         <a
           class="product-map-focus-cta"
           data-focus-link
+          data-i18n="food.openAppleMaps"
           href={defaultSelected.shortUrl}
           target="_blank"
           rel="noopener noreferrer"
@@ -200,7 +201,7 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span>{map.city}</span>
+                    <span data-i18n={`food.city.${map.id}.name`}>{map.city}</span>
                     {count && (
                       <b aria-label={`${count} 个店铺`}>{count}</b>
                     )}
@@ -233,8 +234,12 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
     const focusSummary = root.querySelector('[data-focus-summary]')
     const focusLink = root.querySelector('[data-focus-link]')
 
+    let selectedPin = pins.find(p => p.classList.contains('active')) || pins[0]
+    const t = (key, fallback) => window.__evI18n?.dict?.[key] || fallback
+
     function selectPin(pin) {
       if (!pin) return
+      selectedPin = pin
       const cityId = pin.getAttribute('data-city-id')
       for (const p of pins) {
         p.classList.toggle('active', p === pin)
@@ -242,16 +247,24 @@ const defaultSelected = mapPoints.find(m => m.id === 'foshan') ?? mapPoints[0]
       for (const pill of pills) {
         pill.classList.toggle('active', pill.getAttribute('data-city-pill') === cityId)
       }
-      if (focusCity) focusCity.textContent = pin.getAttribute('data-city-name') || ''
+      const cityFallback = pin.getAttribute('data-city-name') || ''
+      const regionFallback = pin.getAttribute('data-city-region') || ''
+      const summaryFallback = pin.getAttribute('data-city-summary') || ''
+      if (focusCity) focusCity.textContent = t(`food.city.${cityId}.name`, cityFallback)
       if (focusMeta) {
-        const region = pin.getAttribute('data-city-region') || ''
+        const region = t(`food.city.${cityId}.region`, regionFallback)
         const code = pin.getAttribute('data-city-code') || ''
         const count = pin.getAttribute('data-city-count')
-        focusMeta.textContent = `${region} · @${code}${count ? ` · ${count} 家店` : ''}`
+        const shopsUnit = t('food.unit.shops', '家店')
+        focusMeta.textContent = `${region} · @${code}${count ? ` · ${count} ${shopsUnit}` : ''}`
       }
-      if (focusSummary) focusSummary.textContent = pin.getAttribute('data-city-summary') || ''
+      if (focusSummary) focusSummary.textContent = t(`food.city.${cityId}.summary`, summaryFallback)
       if (focusLink) focusLink.setAttribute('href', pin.getAttribute('data-city-url') || '#')
     }
+
+    window.addEventListener('ev:language-change', () => {
+      if (selectedPin) selectPin(selectedPin)
+    })
 
     function setView(view) {
       if (mapEl) mapEl.setAttribute('data-active-view', view)

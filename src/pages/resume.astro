@@ -17,13 +17,13 @@ import {
     <header class="product-resume-header">
       <div class="product-resume-identity">
         <div class="product-resume-badges">
-          <span class="product-chip primary">可接远程 / 广佛深</span>
+          <span class="product-chip primary" data-i18n="resume.badge.remote">可接远程 / 广佛深</span>
           <span class="product-resume-updated">UPDATED · {resumeProfile.updatedAt}</span>
         </div>
         <h1>{resumeProfile.name}</h1>
-        <p class="product-resume-role">{resumeProfile.role}</p>
+        <p class="product-resume-role" data-i18n="resume.role">{resumeProfile.role}</p>
         <div class="product-resume-contacts">
-          <span>{resumeProfile.location}</span>
+          <span data-i18n="resume.location">{resumeProfile.location}</span>
           <a href={`mailto:${resumeProfile.email}`}>Email: {resumeProfile.email} ↗</a>
           <a href={resumeProfile.github} target="_blank" rel="noopener noreferrer">
             github.com/evjohn-icu ↗
@@ -33,45 +33,45 @@ import {
     </header>
 
     <section class="product-resume-section">
-      <h2>个人概述 · Summary</h2>
-      <p class="product-resume-summary">{resumeProfile.summary}</p>
+      <h2 data-i18n="resume.section.summary">个人概述 · Summary</h2>
+      <p class="product-resume-summary" data-i18n="resume.summary">{resumeProfile.summary}</p>
     </section>
 
     <section class="product-resume-section">
-      <h2>技术能力 · Skills</h2>
+      <h2 data-i18n="resume.section.skills">技术能力 · Skills</h2>
       <div class="product-resume-skills">
-        {resumeSkills.map(group => (
+        {resumeSkills.map((group, idx) => (
           <div class="product-resume-skill-row">
-            <strong>{group.label}</strong>
-            <span>{group.items}</span>
+            <strong data-i18n={`resume.skill.${idx}.label`}>{group.label}</strong>
+            <span data-i18n={`resume.skill.${idx}.items`}>{group.items}</span>
           </div>
         ))}
       </div>
     </section>
 
     <section class="product-resume-section">
-      <h2>代表项目 · Selected Projects</h2>
+      <h2 data-i18n="resume.section.projects">代表项目 · Selected Projects</h2>
       <div class="product-resume-projects">
-        {resumeProjects.map(project => (
+        {resumeProjects.map((project, pIdx) => (
           <article class:list={['product-resume-card', { flagship: project.badgeTone === 'flagship' }]}>
             <div class="product-resume-card-head">
               <div class="product-resume-card-title">
                 {project.url ? (
                   <a href={project.url} target="_blank" rel="noopener noreferrer">
-                    <h3>{project.name} ↗</h3>
+                    <h3><span data-i18n={`resume.project.${pIdx}.name`}>{project.name}</span> ↗</h3>
                   </a>
                 ) : (
-                  <h3>{project.name}</h3>
+                  <h3 data-i18n={`resume.project.${pIdx}.name`}>{project.name}</h3>
                 )}
-                <span class="product-resume-subtitle">{project.subtitle}</span>
-                <span class:list={['product-resume-badge', project.badgeTone ?? 'neutral']}>
+                <span class="product-resume-subtitle" data-i18n={`resume.project.${pIdx}.subtitle`}>{project.subtitle}</span>
+                <span class:list={['product-resume-badge', project.badgeTone ?? 'neutral']} data-i18n={`resume.project.${pIdx}.badge`}>
                   {project.badge}
                 </span>
               </div>
-              <span class="product-resume-period">{project.period}</span>
+              <span class="product-resume-period" data-i18n={`resume.project.${pIdx}.period`}>{project.period}</span>
             </div>
             <ul>
-              {project.bullets.map(bullet => <li>{bullet}</li>)}
+              {project.bullets.map((bullet, bIdx) => <li data-i18n={`resume.project.${pIdx}.bullet.${bIdx}`}>{bullet}</li>)}
             </ul>
           </article>
         ))}
@@ -79,22 +79,22 @@ import {
     </section>
 
     <section class="product-resume-section">
-      <h2>工作经历 · Experience</h2>
+      <h2 data-i18n="resume.section.experience">工作经历 · Experience</h2>
       <div class="product-resume-timeline">
-        {resumeExperiences.map(exp => (
+        {resumeExperiences.map((exp, eIdx) => (
           <div class="product-resume-exp">
             <div class="product-resume-card-head">
               <div class="product-resume-card-title">
-                <h3>{exp.company}</h3>
-                <span class="product-resume-subtitle">{exp.role}</span>
+                <h3 data-i18n={`resume.exp.${eIdx}.company`}>{exp.company}</h3>
+                <span class="product-resume-subtitle" data-i18n={`resume.exp.${eIdx}.role`}>{exp.role}</span>
                 {exp.warning && (
-                  <span class="product-resume-badge warm">{exp.warning}</span>
+                  <span class="product-resume-badge warm" data-i18n={`resume.exp.${eIdx}.warning`}>{exp.warning}</span>
                 )}
               </div>
-              <span class="product-resume-period">{exp.period}</span>
+              <span class="product-resume-period" data-i18n={`resume.exp.${eIdx}.period`}>{exp.period}</span>
             </div>
             <ul>
-              {exp.bullets.map(bullet => <li>{bullet}</li>)}
+              {exp.bullets.map((bullet, bIdx) => <li data-i18n={`resume.exp.${eIdx}.bullet.${bIdx}`}>{bullet}</li>)}
             </ul>
           </div>
         ))}

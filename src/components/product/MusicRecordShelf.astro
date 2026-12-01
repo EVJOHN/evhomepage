@@ -20,8 +20,8 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
         </span>
       </div>
       <div class="record-weekly-nav">
-        <button type="button" data-weekly-prev aria-label="上一期">← 上一期</button>
-        <button type="button" data-weekly-next aria-label="下一期">下一期 →</button>
+        <button type="button" data-weekly-prev aria-label="上一期" data-i18n="music.weekly.prev">← 上一期</button>
+        <button type="button" data-weekly-next aria-label="下一期" data-i18n="music.weekly.next">下一期 →</button>
       </div>
     </div>
 
@@ -56,6 +56,7 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
           class="record-preview-btn primary"
           data-weekly-preview
           data-preview-url={firstPick.previewUrl || ''}
+          data-i18n="music.weekly.play30s"
         >
           ▶ 试听 30s
         </button>
@@ -65,6 +66,7 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
           href={firstPick.spotifyUrl}
           target="_blank"
           rel="noopener noreferrer"
+          data-i18n="music.weekly.openSpotify"
         >
           在 Spotify 打开 ↗
         </a>
@@ -85,6 +87,7 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
           target="_blank"
           rel="noopener noreferrer"
           style={firstPick.neteaseUrl ? undefined : 'display: none'}
+          data-i18n="music.weekly.openNetease"
         >
           网易云音乐 ↗
         </a>
@@ -96,8 +99,8 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
   <section class="record-crates-section" aria-labelledby="record-crates-heading">
     <div class="product-section-head">
       <div>
-        <span class="product-kicker">Curated Crates · 深度专题</span>
-        <h2 id="record-crates-heading">主题唱片盒</h2>
+        <span class="product-kicker" data-i18n="music.crates.kicker">Curated Crates · 深度专题</span>
+        <h2 id="record-crates-heading" data-i18n="music.crates.title">主题唱片盒</h2>
       </div>
       <span>{musicCrates.length} crates</span>
     </div>
@@ -108,12 +111,12 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
           <div class="record-crate-head">
             <span class="record-crate-num">{crate.number}</span>
             <div class="record-crate-tags">
-              {crate.tags.map(tag => <span>{tag}</span>)}
+              {crate.tags.map((tag, tagIdx) => <span data-i18n={`crate.${crate.id}.tag.${tagIdx}`}>{tag}</span>)}
             </div>
           </div>
-          <h3>{crate.title}</h3>
-          <p class="record-crate-sub">{crate.subtitle}</p>
-          <p class="record-crate-desc">{crate.description}</p>
+          <h3 data-i18n={`crate.${crate.id}.title`}>{crate.title}</h3>
+          <p class="record-crate-sub" data-i18n={`crate.${crate.id}.subtitle`}>{crate.subtitle}</p>
+          <p class="record-crate-desc" data-i18n={`crate.${crate.id}.description`}>{crate.description}</p>
 
           <div class="record-crate-tracks">
             {crate.tracks.slice(0, 4).map(track => (
@@ -164,7 +167,9 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
                 data-open-crate={crate.id}
                 aria-haspopup="dialog"
               >
-                <span>查看完整歌单 · 共 {crate.tracks.length} 首</span>
+                <span>
+                  <span data-i18n="music.crates.viewAllPrefix">查看完整歌单 · 共</span> {crate.tracks.length} <span data-i18n="music.crates.viewAllSuffix">首</span>
+                </span>
                 <span class="record-crate-more-arrow" aria-hidden="true">→</span>
               </button>
             )}
@@ -209,10 +214,10 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
   <div class="record-timeline-heading">
     <div class="product-section-head">
       <div>
-        <span class="product-kicker">Liked Archive · 全部收藏</span>
-        <h2>想分享的音乐时间线</h2>
+        <span class="product-kicker" data-i18n="music.timeline.kicker">Liked Archive · 全部收藏</span>
+        <h2 data-i18n="music.timeline.title">想分享的音乐时间线</h2>
       </div>
-      <span>按发现时间倒序</span>
+      <span data-i18n="music.timeline.order">按发现时间倒序</span>
     </div>
   </div>
 </div>
@@ -229,6 +234,8 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
     const audio = window.__evSharedAudio
     let weeklyIndex = 0
 
+    const t = (key, fallback) => window.__evI18n?.dict?.[key] || fallback
+
     const syncPlayingState = () => {
       const currentSrc = !audio.paused ? audio.getAttribute('data-active-url') || '' : ''
       for (const btn of document.querySelectorAll('[data-preview-btn], [data-weekly-preview]')) {
@@ -236,7 +243,9 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
         const active = Boolean(currentSrc && url && currentSrc === url)
         btn.classList.toggle('is-playing', active)
         if (btn.hasAttribute('data-weekly-preview')) {
-          btn.textContent = active ? '暂停试听' : '▶ 试听 30s'
+          btn.textContent = active
+            ? t('music.weekly.pause', '暂停试听')
+            : t('music.weekly.play30s', '▶ 试听 30s')
         }
       }
     }
@@ -245,9 +254,9 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       if (!btn) return
       btn.classList.remove('is-playing')
       if (btn.hasAttribute('data-weekly-preview')) {
-        btn.textContent = '▶ 试听 30s'
+        btn.textContent = t('music.weekly.play30s', '▶ 试听 30s')
       } else if (btn.hasAttribute('data-timeline-preview')) {
-        btn.textContent = '试听'
+        btn.textContent = t('music.timeline.play', '▶ 试听')
       }
     }
 
@@ -299,10 +308,10 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
     const appleEl = root.querySelector('[data-weekly-apple]')
     const neteaseEl = root.querySelector('[data-weekly-netease]')
 
-    const renderWeekly = () => {
+    const renderWeekly = (keepAudio = false) => {
       const item = adhdWeeklyPicks[weeklyIndex]
       if (!item) return
-      if (window.__evActivePreviewBtn === previewEl) {
+      if (!keepAudio && window.__evActivePreviewBtn === previewEl) {
         audio.pause()
         audio.removeAttribute('data-active-url')
         resetBtn(previewEl)
@@ -313,11 +322,11 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
         coverEl.setAttribute('src', item.coverImageUrl)
         coverEl.setAttribute('alt', `${item.title} album cover`)
       }
-      if (moodEl) moodEl.textContent = item.mood
-      if (genreEl) genreEl.textContent = item.genre
+      if (moodEl) moodEl.textContent = t(`weekly.${weeklyIndex}.mood`, item.mood)
+      if (genreEl) genreEl.textContent = t(`weekly.${weeklyIndex}.genre`, item.genre)
       if (titleEl) titleEl.textContent = item.title
       if (artistEl) artistEl.textContent = `${item.artist} · ${item.album}`
-      if (noteEl) noteEl.textContent = `「${item.note}」`
+      if (noteEl) noteEl.textContent = `「${t(`weekly.${weeklyIndex}.note`, item.note)}」`
       if (previewEl) previewEl.setAttribute('data-preview-url', item.previewUrl || '')
       if (spotifyEl) spotifyEl.setAttribute('href', item.spotifyUrl)
       if (appleEl) {
@@ -403,18 +412,18 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
       if (!crate) return
 
       if (modalNum) modalNum.textContent = crate.number
-      if (modalCount) modalCount.textContent = `${crate.tracks.length} 首曲目`
-      if (modalTitle) modalTitle.textContent = crate.title
-      if (modalSub) modalSub.textContent = crate.subtitle
-      if (modalDesc) modalDesc.textContent = crate.description
+      if (modalCount) modalCount.textContent = `${crate.tracks.length} ${t('music.crates.modalTracksSuffix', '首曲目')}`
+      if (modalTitle) modalTitle.textContent = t(`crate.${crate.id}.title`, crate.title)
+      if (modalSub) modalSub.textContent = t(`crate.${crate.id}.subtitle`, crate.subtitle)
+      if (modalDesc) modalDesc.textContent = t(`crate.${crate.id}.description`, crate.description)
 
       if (modalTags) {
         modalTags.replaceChildren()
-        for (const tag of crate.tags) {
+        crate.tags.forEach((tag, tagIdx) => {
           const span = document.createElement('span')
-          span.textContent = tag
+          span.textContent = t(`crate.${crate.id}.tag.${tagIdx}`, tag)
           modalTags.appendChild(span)
-        }
+        })
       }
 
       if (modalTracks) {
@@ -500,6 +509,9 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
         modal.close()
       }
     })
+
+    window.addEventListener('ev:language-change', () => renderWeekly(true))
+    renderWeekly(true)
   }
 
   initRecordShelf()

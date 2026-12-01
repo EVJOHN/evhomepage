@@ -20,8 +20,8 @@ const otherProjects = projects.filter(p => !p.featured)
     </div>
     <div class="product-stat-row">
       <span class="product-chip primary"><strong>{projectStats.projects}</strong>&nbsp;<span data-i18n="projects.stat.projects">个项目</span></span>
-      <span class="product-chip"><strong>1</strong>&nbsp;<span>主推应用</span></span>
-      <span class="product-chip"><strong>3</strong>&nbsp;<span>开源项目</span></span>
+      <span class="product-chip"><strong>1</strong>&nbsp;<span data-i18n="projects.stat.flagship">主推应用</span></span>
+      <span class="product-chip"><strong>3</strong>&nbsp;<span data-i18n="projects.stat.oss">开源项目</span></span>
     </div>
   </section>
 
@@ -29,23 +29,23 @@ const otherProjects = projects.filter(p => !p.featured)
     <article class="product-flagship-card">
       <div class="product-flagship-main">
         <div class="product-flagship-badges">
-          <span class="product-flagship-pill">主推项目 · Flagship</span>
-          <span class="product-flagship-sub">macOS 原生 · Local-First · Quietly Alive</span>
+          <span class="product-flagship-pill" data-i18n="projects.flagship.pill">主推项目 · Flagship</span>
+          <span class="product-flagship-sub" data-i18n="projects.flagship.sub">macOS 原生 · Local-First · Quietly Alive</span>
         </div>
-        <h2>{flagship.name}</h2>
-        <p>{flagship.summary}</p>
+        <h2 data-i18n={`project.${flagship.slug}.name`}>{flagship.name}</h2>
+        <p data-i18n={`project.${flagship.slug}.summary`}>{flagship.summary}</p>
         <div class="product-meta">
-          {flagship.tags.map(tag => <span>{tag}</span>)}
+          {flagship.tags.map((tag, i) => <span data-i18n={`project.${flagship.slug}.tag.${i}`}>{tag}</span>)}
         </div>
       </div>
       <div class="product-flagship-actions">
         {flagship.href && (
-          <a href={flagship.href} target="_blank" rel="noopener noreferrer" class="product-flagship-btn primary">
+          <a href={flagship.href} target="_blank" rel="noopener noreferrer" class="product-flagship-btn primary" data-i18n="projects.flagship.visit">
             访问 aside.evjohn.icu ↗
           </a>
         )}
         {flagship.repoUrl && (
-          <a href={flagship.repoUrl} target="_blank" rel="noopener noreferrer" class="product-flagship-btn">
+          <a href={flagship.repoUrl} target="_blank" rel="noopener noreferrer" class="product-flagship-btn" data-i18n="projects.flagship.repo">
             GitHub 仓库 ↗
           </a>
         )}
@@ -57,9 +57,9 @@ const otherProjects = projects.filter(p => !p.featured)
     <ProjectList projects={otherProjects} />
     <aside class="product-panel product-topic-panel">
       <h2 data-i18n="projects.objects">项目说明</h2>
-      <div class="product-topic-row"><span>主推原生应用</span><strong>旁注 · Aside</strong></div>
-      <div class="product-topic-row"><span>开源工具与插件</span><strong>{otherProjects.length}</strong></div>
-      <div class="product-topic-row"><span>含架构图与上手指南</span><strong>全部</strong></div>
+      <div class="product-topic-row"><span data-i18n="projects.side.flagship">主推原生应用</span><strong data-i18n="project.aside.name">旁注 · Aside</strong></div>
+      <div class="product-topic-row"><span data-i18n="projects.side.oss">开源工具与插件</span><strong>{otherProjects.length}</strong></div>
+      <div class="product-topic-row"><span data-i18n="projects.side.guides">含架构图与上手指南</span><strong data-i18n="projects.side.all">全部</strong></div>
       <p data-i18n="projects.note">点击任意项目卡片即可打开独立介绍页，查看架构图、核心设计与快速上手命令。</p>
     </aside>
   </div>

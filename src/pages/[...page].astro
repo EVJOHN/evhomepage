@@ -54,10 +54,10 @@ const weeklyPick = adhdWeeklyPicks[0]
               正在深入钻研端侧开源模型、本地 ASR 与小规模视频理解（及 AMD XDNA2 / 高通 X1E / NVIDIA 本地推理适配），做一点给自己减负的小工具，也认真维护广府半径里的吃喝与歌单。
             </p>
             <div class="product-chip-row">
-              <a href="https://aside.evjohn.icu" target="_blank" rel="noopener noreferrer" class="product-chip primary">主推：旁注 · Aside ↗</a>
-              <a href="/resume/" class="product-chip">简历 / Resume →</a>
-              <a href="/maps/" class="product-chip">吃喝地图</a>
-              <a href="/shares/music/" class="product-chip">唱片架</a>
+              <a href="https://aside.evjohn.icu" target="_blank" rel="noopener noreferrer" class="product-chip primary" data-i18n="home.chip.aside">主推：旁注 · Aside ↗</a>
+              <a href="/resume/" class="product-chip" data-i18n="home.chip.resume">简历 / Resume →</a>
+              <a href="/maps/" class="product-chip" data-i18n="nav.foodMaps">吃喝地图</a>
+              <a href="/shares/music/" class="product-chip" data-i18n="nav.music">唱片架</a>
             </div>
           </div>
         </section>
@@ -66,7 +66,7 @@ const weeklyPick = adhdWeeklyPicks[0]
           <ProjectList projects={projects.slice(0, 3)} />
         </ProductSection>
 
-        <ProductSection title="唱片架 · Playlist 推荐" caption="打开全部唱片架 →" href="/shares/music/">
+        <ProductSection title="唱片架 · Playlist 推荐" titleKey="home.playlist.title" caption="打开全部唱片架 →" captionKey="home.playlist.caption" href="/shares/music/">
           <div class="home-playlist-grid">
             {musicCrates.slice(0, 6).map(crate => (
               <a class="home-playlist-card" href={`/shares/music/#crate-${crate.id}`}>
@@ -86,10 +86,10 @@ const weeklyPick = adhdWeeklyPicks[0]
                   <span class="home-playlist-num">{crate.number}</span>
                   <span class="home-playlist-count">{crate.tracks.length} tracks</span>
                 </div>
-                <h3>{crate.title}</h3>
-                <p>{crate.subtitle}</p>
+                <h3 data-i18n={`crate.${crate.id}.title`}>{crate.title}</h3>
+                <p data-i18n={`crate.${crate.id}.subtitle`}>{crate.subtitle}</p>
                 <div class="home-playlist-tags">
-                  {crate.tags.map(tag => <span>{tag}</span>)}
+                  {crate.tags.map((tag, tagIdx) => <span data-i18n={`crate.${crate.id}.tag.${tagIdx}`}>{tag}</span>)}
                 </div>
               </a>
             ))}
@@ -141,10 +141,11 @@ const weeklyPick = adhdWeeklyPicks[0]
                 class="home-adhd-play-btn"
                 data-home-adhd-play
                 data-preview-url={weeklyPick.previewUrl || ''}
+                data-i18n="home.weekly.play"
               >
                 ▶ 试听 30s
               </button>
-              <a class="home-adhd-link" href="/shares/music/">
+              <a class="home-adhd-link" href="/shares/music/" data-i18n="home.weekly.openShelf">
                 打开唱片架 →
               </a>
             </div>
@@ -170,27 +171,37 @@ const weeklyPick = adhdWeeklyPicks[0]
         const audio = new Audio()
         let index = 0
 
+        const t = (key, fallback) => window.__evI18n?.dict?.[key] || fallback
+
+        const updatePlayLabel = () => {
+          if (!playBtn) return
+          playBtn.textContent = audio.paused
+            ? t('home.weekly.play', '▶ 试听 30s')
+            : t('home.weekly.pause', '⏸ 暂停试听')
+        }
+
         const stopAudio = () => {
           audio.pause()
-          if (playBtn) playBtn.textContent = '▶ 试听 30s'
+          updatePlayLabel()
         }
 
         audio.addEventListener('ended', stopAudio)
 
-        const render = () => {
+        const render = (keepAudio = false) => {
           const item = adhdWeeklyPicks[index]
           if (!item) return
-          stopAudio()
+          if (!keepAudio) stopAudio()
           if (issueEl) issueEl.textContent = item.issue
           if (coverEl) {
             coverEl.setAttribute('src', item.coverImageUrl)
             coverEl.setAttribute('alt', `${item.title} album cover`)
           }
-          if (moodEl) moodEl.textContent = item.mood
+          if (moodEl) moodEl.textContent = t(`weekly.${index}.mood`, item.mood)
           if (titleEl) titleEl.textContent = item.title
           if (artistEl) artistEl.textContent = item.artist
-          if (noteEl) noteEl.textContent = `「${item.note}」`
+          if (noteEl) noteEl.textContent = `「${t(`weekly.${index}.note`, item.note)}」`
           if (playBtn) playBtn.setAttribute('data-preview-url', item.previewUrl || '')
+          updatePlayLabel()
         }
 
         root.querySelector('[data-home-prev]')?.addEventListener('click', () => {
@@ -212,8 +223,11 @@ const weeklyPick = adhdWeeklyPicks[0]
           }
           if (audio.src !== src) audio.src = src
           audio.play().catch(() => {})
-          playBtn.textContent = '⏸ 暂停试听'
+          updatePlayLabel()
         })
+
+        window.addEventListener('ev:language-change', () => render(true))
+        render(true)
       }
 
       initHomeWeeklyCard()

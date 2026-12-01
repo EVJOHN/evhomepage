@@ -80,7 +80,7 @@ const xiaohongshuUrl = profileConfig.links[0]?.url
         <span>© {new Date().getFullYear()} EV · Foshan, China</span>
         <div class="product-footer-links">
           {xiaohongshuUrl && (
-            <a href={xiaohongshuUrl} target="_blank" rel="noopener noreferrer">小红书</a>
+            <a href={xiaohongshuUrl} target="_blank" rel="noopener noreferrer" data-i18n="footer.xiaohongshu">小红书</a>
           )}
           <a href="https://github.com/evjohn-icu" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={url('/rss.xml')}>RSS</a>
@@ -105,6 +105,12 @@ const xiaohongshuUrl = profileConfig.links[0]?.url
       if (!key || !dictionary[key]) continue
       element.textContent = dictionary[key]
     }
+
+    ;(window as unknown as { __evI18n?: { lang: string; dict: Record<string, string> } }).__evI18n = {
+      lang: language,
+      dict: dictionary,
+    }
+    window.dispatchEvent(new CustomEvent('ev:language-change', { detail: { lang: language, dict: dictionary } }))
   }
 
   function setSiteLanguage(language: string) {

@@ -84,6 +84,7 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
                   data-timeline-preview
                   data-preview-url={item.previewUrl}
                   aria-label={`试听 ${item.title}`}
+                  data-i18n="music.timeline.play"
                 >
                   ▶ 试听
                 </button>
@@ -91,7 +92,7 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
               {visiblePlatforms.length > 0 && (
                 <details class="music-platform-menu" data-platform-menu>
                   <summary class="music-share-btn listen-menu-trigger">
-                    <span>收听</span>
+                    <span data-i18n="music.timeline.listen">收听</span>
                     <small>{visiblePlatforms.length}</small>
                     <span class="music-menu-caret" aria-hidden="true">▾</span>
                   </summary>
@@ -140,13 +141,16 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
     }
     const audio = w.__evSharedAudio
 
+    const t = (key: string, fallback: string) =>
+      (window as unknown as { __evI18n?: { dict?: Record<string, string> } }).__evI18n?.dict?.[key] || fallback
+
     const resetBtn = (btn: HTMLButtonElement | null | undefined) => {
       if (!btn) return
       btn.classList.remove('is-playing')
       if (btn.hasAttribute('data-timeline-preview')) {
-        btn.textContent = '试听'
+        btn.textContent = t('music.timeline.play', '▶ 试听')
       } else if (btn.hasAttribute('data-weekly-preview')) {
-        btn.textContent = '试听 30s'
+        btn.textContent = t('music.weekly.play30s', '▶ 试听 30s')
       }
     }
 
@@ -175,7 +179,7 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
         audio.play().catch(() => {})
         w.__evActivePreviewBtn = btn
         btn.classList.add('is-playing')
-        btn.textContent = '暂停'
+        btn.textContent = t('music.timeline.pause', '暂停')
       })
     }
 

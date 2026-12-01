@@ -22,13 +22,13 @@ const getAppleMapsSearchUrl = (city: string, place: string) =>
       return (
         <article class="product-recommendation-card">
           <div class="product-recommendation-meta">
-            <span>{item.city}</span>
-            <small>{item.province}</small>
+            <span data-i18n={`food.reco.${item.mapId}.city`}>{item.city}</span>
+            <small data-i18n={`food.reco.${item.mapId}.province`}>{item.province}</small>
           </div>
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
+          <h3 data-i18n={`food.reco.${item.mapId}.title`}>{item.title}</h3>
+          <p data-i18n={`food.reco.${item.mapId}.description`}>{item.description}</p>
           <div class="product-recommendation-tags">
-            {item.tags.map(tag => <span>{tag}</span>)}
+            {item.tags.map((tag, tagIdx) => <span data-i18n={`food.reco.${item.mapId}.tag.${tagIdx}`}>{tag}</span>)}
           </div>
           <div class="product-recommendation-highlights">
             {item.highlights.map(highlight => (
@@ -50,7 +50,7 @@ const getAppleMapsSearchUrl = (city: string, place: string) =>
           {map && (
             <a class="product-map-open-link" href={map.shortUrl} target="_blank" rel="noreferrer">
               <span>
-                <span data-i18n="food.reco.openPrefix">打开</span> {item.city} <span data-i18n="food.reco.openSuffix">吃喝集</span>
+                <span data-i18n="food.reco.openPrefix">打开</span> <span data-i18n={`food.reco.${item.mapId}.city`}>{item.city}</span> <span data-i18n="food.reco.openSuffix">吃喝集</span>
               </span>
               <small>{item.placeCount} <span data-i18n="food.reco.points">个精选点</span></small>
             </a>

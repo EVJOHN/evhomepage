@@ -18,8 +18,8 @@ import ProductLayout from '@/layouts/ProductLayout.astro'
       <p data-i18n="music.description">Something I like &amp; something I want to share —— 不是榜单，只是最近想递给你的歌。</p>
     </div>
     <div class="music-share-chips" aria-label="数据概览">
-      <span><strong>{adhdWeeklyPicks.length}</strong> 期周推</span>
-      <span><strong>{musicCrates.length}</strong> 主题盒</span>
+      <span><strong>{adhdWeeklyPicks.length}</strong>&nbsp;<span data-i18n="music.chip.weekly">期周推</span></span>
+      <span><strong>{musicCrates.length}</strong>&nbsp;<span data-i18n="music.chip.crates">主题盒</span></span>
       <span><strong>{musicShareItems.length}</strong>&nbsp;<span data-i18n="music.chip.tracks">tracks</span></span>
     </div>
   </section>
