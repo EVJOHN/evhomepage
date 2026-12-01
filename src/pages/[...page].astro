@@ -68,7 +68,7 @@ const weeklyPick = adhdWeeklyPicks[0]
 
         <ProductSection title="唱片架 · Playlist 推荐" caption="打开全部唱片架 →" href="/shares/music/">
           <div class="home-playlist-grid">
-            {musicCrates.map(crate => (
+            {musicCrates.slice(0, 6).map(crate => (
               <a class="home-playlist-card" href={`/shares/music/#crate-${crate.id}`}>
                 <div class="home-playlist-covers">
                   {crate.tracks.slice(0, 3).map(track => (

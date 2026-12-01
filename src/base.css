@@ -3242,6 +3242,7 @@
 .record-crate-card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     padding: 1.1rem;
     border: 1px solid var(--product-line);
     border-radius: 14px;
@@ -3386,6 +3387,73 @@
 
 .record-mini-link:hover {
     color: var(--product-primary);
+}
+
+.record-crate-more {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.record-crate-more-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 100%;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--product-line);
+    border-radius: 9px;
+    background: var(--product-bg);
+    color: var(--product-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.record-crate-more-btn::-webkit-details-marker {
+    display: none;
+}
+
+.record-crate-more-btn::marker {
+    display: none;
+    content: "";
+}
+
+.record-crate-more-btn:hover {
+    border-color: rgba(31, 100, 84, 0.38);
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+}
+
+.record-crate-more-btn:focus-visible {
+    outline: 2px solid var(--product-primary);
+    outline-offset: 2px;
+}
+
+.record-crate-more[open] > .record-crate-more-btn {
+    border-color: rgba(31, 100, 84, 0.32);
+    background: var(--product-primary-soft);
+    color: var(--product-primary);
+    margin-bottom: 0.45rem;
+}
+
+.record-crate-more > .record-crate-track + .record-crate-track {
+    margin-top: 0.45rem;
+}
+
+.record-crate-more > .record-crate-tracks,
+.record-crate-more > .record-crate-more-tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
 }
 
 .record-timeline-heading {
@@ -3554,6 +3622,7 @@
 .home-playlist-card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     padding: 1rem;
     border: 1px solid var(--product-line);
     border-radius: 12px;
@@ -4006,6 +4075,12 @@
         font-size: 0.84rem;
     }
 
+    .record-crate-more-btn {
+        min-height: 2.65rem;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.84rem;
+    }
+
     .music-platform-item {
         min-height: 2.75rem;
         padding: 0.55rem 0.85rem;
@@ -4017,9 +4092,53 @@
     }
 }
 
-/* Keep 3-column playlist cards on iPad portrait/landscape (>= 640px) */
+/* Crisp iPhone (<= 639px, e.g. 390px) card spacing for Playlist & Record Crates */
+@media (max-width: 639px) {
+    .home-playlist-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .home-playlist-card {
+        padding: 0.95rem 1rem;
+    }
+
+    .record-crates-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+
+    .record-crate-card {
+        padding: 0.95rem 1rem;
+    }
+
+    .record-crate-head {
+        flex-wrap: wrap;
+    }
+}
+
+/* Crisp iPad portrait/landscape (640px–1024px) layout for Playlist & Record Crates */
 @media (min-width: 640px) and (max-width: 1024px) {
     .home-playlist-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .home-playlist-card {
+        padding: 0.9rem;
+    }
+
+    .home-playlist-covers img {
+        width: 2.55rem;
+        height: 2.55rem;
+    }
+
+    .record-crates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .record-crate-card {
+        padding: 1.05rem;
     }
 }
