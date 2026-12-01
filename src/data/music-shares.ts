@@ -22,7 +22,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Look at You!",
     "artist": "薛詒丹",
     "album": "孤獨金魚圖鑑",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733235890dae93fca13906620a",
+    "coverImageUrl": "/covers/3f4b1f2c2cea.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/look-at-you/1838422839?i=1838422842&uo=4",
@@ -43,7 +43,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Pepito Cha Cha",
     "artist": "潘迪華",
     "album": "我的心",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27342d9d7a1c60752622eb42507",
+    "coverImageUrl": "/covers/a820627c2fde.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/pepito-cha-cha/1510277115?i=1510277206&uo=4",
@@ -64,7 +64,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "三分鐘後",
     "artist": "At17",
     "album": "Threesome",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273b14fef74c0afe9287b768ccc",
+    "coverImageUrl": "/covers/bfa90102e185.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E4%B8%89%E5%88%86%E9%90%98%E5%BE%8C/1712069808?i=1712070002&uo=4",
@@ -85,7 +85,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Frisson",
     "artist": "Tunai",
     "album": "Em Cartaz...",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733ec61b22e2e9d68ff28ecd41",
+    "coverImageUrl": "/covers/49a46d54db12.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/frisson/1492295926?i=1492295935&uo=4",
@@ -106,7 +106,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "O melhor vai começar",
     "artist": "Guilherme Arantes",
     "album": "Guilherme Arantes (1982)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2732f7b83b49766d008361c35fd",
+    "coverImageUrl": "/covers/683d70e3e884.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/o-melhor-vai-come%C3%A7ar/485777446?i=485777551&uo=4",
@@ -127,7 +127,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Noite do prazer",
     "artist": "Brylho",
     "album": "Brylho",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273c40966679cbd96fa47e0e59c",
+    "coverImageUrl": "/covers/be93f1eccde4.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/noite-do-prazer/1455610496?i=1455610573&uo=4",
@@ -148,7 +148,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "She's Moving Out Of Town",
     "artist": "椅子樂團",
     "album": "The Great Escape Of Our Time",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2735b56b6945fd35fe58dc6426f",
+    "coverImageUrl": "/covers/8c269981d1c9.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/shes-moving-out-of-town/1712622994?i=1712623416&uo=4",
@@ -169,7 +169,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Affection",
     "artist": "grooveman Spot, Ahu",
     "album": "Change Situations",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27348dbf8db89a39e9019e4866c",
+    "coverImageUrl": "/covers/b96f3ed0320f.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/affection-feat-ahu/363665230?i=363665289&uo=4",
@@ -190,7 +190,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "How Could It Be",
     "artist": "The Esquires",
     "album": "Get On Up And Get Away",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273cae01357bbd5d53d0dd505a9",
+    "coverImageUrl": "/covers/949edc01fbc0.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/how-could-it-be/1576279930?i=1576279942&uo=4",
@@ -211,7 +211,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Circles",
     "artist": "Atlantic Starr",
     "album": "Brilliance",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273e36ee92208cb20044a12fa86",
+    "coverImageUrl": "/covers/071a5df32950.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/circles/1440642313?i=1440642314&uo=4",
@@ -232,7 +232,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "All Night Long",
     "artist": "Mary Jane Girls",
     "album": "In My House",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273c384b7ff7d7f78868f67fd27",
+    "coverImageUrl": "/covers/ecbe0b2c332c.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/all-night-long/1451762783?i=1451762852&uo=4",
@@ -253,7 +253,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Native New Yorker - 12\" Disco Mix",
     "artist": "Odyssey",
     "album": "Odyssey (Expanded Edition)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733c8cb1c41b25d18e728d01dc",
+    "coverImageUrl": "/covers/211d574ea1c0.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/native-new-yorker-12-disco-mix/411443144?i=411443154&uo=4",
@@ -274,7 +274,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "The Show Is Over",
     "artist": "Evelyn \"Champagne\" King",
     "album": "Smooth Talk (Expanded Edition)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2731f0d0d55c740956c60ccd861",
+    "coverImageUrl": "/covers/1e409f58753b.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/the-show-is-over/1552096211?i=1552096755&uo=4",
@@ -295,7 +295,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "探偵物語",
     "artist": "藥師丸博子",
     "album": "歌物語",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27389109f1faedb38763553a060",
+    "coverImageUrl": "/covers/d0d9d33e7445.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -316,7 +316,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Catch The Wind",
     "artist": "Herb Alpert",
     "album": "Catch The Wind",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27352cd83f60d74885b18822378",
+    "coverImageUrl": "/covers/947ea9a003c9.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/catch-the-wind/1577297182?i=1577297195&uo=4",
@@ -337,7 +337,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "aftertears",
     "artist": "mindfreakk!",
     "album": "aftertears",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2737b546091bddcf64bdc4e125c",
+    "coverImageUrl": "/covers/a4d75d58fe3c.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/aftertears/6820417792?i=6820418510&uo=4",
@@ -358,7 +358,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Alegre 2003",
     "artist": "Trüby Trio, Marcia Montez",
     "album": "Elevator Music",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273a2649be1ad0aa18df82ad90a",
+    "coverImageUrl": "/covers/a2bf09418388.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/alegre-2003/17440972?i=17440946&uo=4",
@@ -379,7 +379,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "女扮男生",
     "artist": "At17",
     "album": "Threesome",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273b14fef74c0afe9287b768ccc",
+    "coverImageUrl": "/covers/bfa90102e185.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E5%A5%B3%E6%89%AE%E7%94%B7%E7%94%9F/1712069808?i=1712069819&uo=4",
@@ -400,7 +400,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "花之色",
     "artist": "林憶蓮",
     "album": "野花",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2732639a58e534f337dc541054e",
+    "coverImageUrl": "/covers/6e536432939b.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E8%8A%B1%E4%B9%8B%E8%89%B2/1773069173?i=1773069569&uo=4",
@@ -421,7 +421,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "小涼伴",
     "artist": "RubberBand",
     "album": "Apollo 18",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273287317debd0a3111fd16be86",
+    "coverImageUrl": "/covers/4bcb688f5b43.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E5%B0%8F%E6%B6%BC%E4%BC%B4-summer-blues-live-with-rubberband/6839048280?i=6839050079&uo=4",
@@ -442,7 +442,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Paixão",
     "artist": "Kleiton & Kledir",
     "album": "Kleiton & Kledir (Audio)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2731304062bf20a1bf3912ed30a",
+    "coverImageUrl": "/covers/2d1b54de22db.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/paix%C3%A3o/1364646158?i=1364647210&uo=4",
@@ -463,7 +463,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "A Transa",
     "artist": "Taiguara",
     "album": "Viagem",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273ff5174ae1bb17e1c26129e7c",
+    "coverImageUrl": "/covers/09e989987834.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/a-transa/713741039?i=713741271&uo=4",
@@ -484,7 +484,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "季候風",
     "artist": "王菲",
     "album": "情・菲・得意",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273149d65a0333b846754e5eb50",
+    "coverImageUrl": "/covers/60ced3a1623d.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/%E5%AD%A3%E5%80%99%E9%A2%A8/1463501453?i=1463501764&uo=4",
@@ -505,7 +505,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "16 Waltzes, Op. 39: No. 15 in A-Flat Major",
     "artist": "Johannes Brahms, Fabian Müller",
     "album": "\"The Quiet Night: Bach, Mozart & more\"",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2739015b9fe90456a22494259e7",
+    "coverImageUrl": "/covers/1d6d4b2bffe5.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -526,7 +526,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Lamento (No Morro)",
     "artist": "Sérgio Mendes, Maogani Quartet",
     "album": "Timeless",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273cb620a2c234c0ac2ff39d0cf",
+    "coverImageUrl": "/covers/33fd814975ae.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/lamento-no-morro-feat-maogani-quartet/1440800263?i=1440800691&uo=4",
@@ -547,7 +547,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "AMAI SEIKATSU",
     "artist": "TOWA TEI",
     "album": "FUTURE LISTENING!",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2737463215d629030491462c75a",
+    "coverImageUrl": "/covers/15d6528992d8.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/amai-seikatsu/1743190664?i=1743191152&uo=4",
@@ -568,7 +568,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Can we do it again?",
     "artist": "Julia Takada",
     "album": "Reverie",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2739a9ffaa5e9368d5f05e0b8b8",
+    "coverImageUrl": "/covers/0597285a86bf.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/can-we-do-it-again/1816207794?i=1816208064&uo=4",
@@ -589,7 +589,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "泥土",
     "artist": "deca joins",
     "album": "在這裡停一下",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273c74d4c9f8ad963c0beb6266f",
+    "coverImageUrl": "/covers/46b98a0210c5.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/%E6%B3%A5%E5%9C%9F/1882286626?i=1882286628&uo=4",
@@ -610,7 +610,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "暖 Sweet Grey",
     "artist": "DEN",
     "album": "blu-night 藍夜",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2730519d8ea5aea2b6178f24b36",
+    "coverImageUrl": "/covers/fb0c98bd70b4.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E6%9A%96-sweet-grey/1850609284?i=1850609395&uo=4",
@@ -631,7 +631,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "+82",
     "artist": "SUMIN",
     "album": "dinnermode",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2737563b1131404b98cb39b5026",
+    "coverImageUrl": "/covers/0407bf5bbb3e.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/82/6794219143?i=6794219149&uo=4",
@@ -652,7 +652,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Flavour Of The Old School",
     "artist": "Beverley Knight",
     "album": "The B-Funk",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2735999894a627ce46f8f33822c",
+    "coverImageUrl": "/covers/8ca2d88dd7e5.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/flavour-of-the-old-school/1551085982?i=1551086154&uo=4",
@@ -673,7 +673,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "All My Love",
     "artist": "Queen Pen, Eric \"E\" Williams",
     "album": "My Melody",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273fdd260a7223183c0af0db5cd",
+    "coverImageUrl": "/covers/17f61c6193eb.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -694,7 +694,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Vibrations (feat. Parisalexa)",
     "artist": "Tuxedo, Parisalexa",
     "album": "Tuxedo III",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2738c8f267bcf304aa9ee665f88",
+    "coverImageUrl": "/covers/18f3fdbbfb70.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/vibrations-feat-parisalexa/1782914463?i=1782914473&uo=4",
@@ -715,7 +715,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "On the Beach",
     "artist": "Jafunk",
     "album": "On the Beach",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27375de0b2615953e84c9f970d7",
+    "coverImageUrl": "/covers/8063495ebb85.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/on-the-beach/6797355809?i=6797355816&uo=4",
@@ -736,7 +736,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "我們怎麼 love",
     "artist": "伍家辉",
     "album": "妳愛我嗎?",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2735971aae31613fc56815641ea",
+    "coverImageUrl": "/covers/90c25c0265a3.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/love-%E5%AF%82%E5%AF%9E%E7%89%88/1866973915?i=1866974132&uo=4",
@@ -757,7 +757,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "ENDLESS NIGHT",
     "artist": "SUMIN, Slom",
     "album": "MINISERIES 2",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2736665fb2cd32c896e24fdde0c",
+    "coverImageUrl": "/covers/c6fac471b409.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/endless-night/1757545844?i=1757546240&uo=4",
@@ -778,7 +778,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "LOUD MINORITY - radio mix",
     "artist": "United Future Organization",
     "album": "Jazzin’",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2736aa1896c2984ad13006e526f",
+    "coverImageUrl": "/covers/a46316a3b8fc.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/loud-minority-radio-mix/1443341897?i=1443342675&uo=4",
@@ -799,7 +799,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "昼間から夜",
     "artist": "mei ehara",
     "album": "Ampersands",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27360575f184492238c413c5f13",
+    "coverImageUrl": "/covers/672c99c831ea.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/jp/album/%E6%98%BC%E9%96%93%E3%81%8B%E3%82%89%E5%A4%9C/1509186266?i=1509186273&uo=4",
@@ -820,7 +820,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Fabulous",
     "artist": "Blu-Swing",
     "album": "BLU-SWING 10th ANNIVERSARY BEST",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273438c2e8921907ec978e5354e",
+    "coverImageUrl": "/covers/a853a343d15a.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/fabulous/1459605700?i=1459606089&uo=4",
@@ -841,7 +841,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Every Little Thing I Do - Trackmasters Bounce Mix",
     "artist": "Soul For Real",
     "album": "Every Little Thing I Do Remixes",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273672f2350c03b6fe959e0907c",
+    "coverImageUrl": "/covers/6b050605bfc9.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -862,7 +862,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Do You Wanna Get Funky?",
     "artist": "C & C Music Factory",
     "album": "Anything Goes!",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2737337c22fa55aa8fed623e660",
+    "coverImageUrl": "/covers/72637dc48ea5.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/do-you-wanna-get-funky/193297934?i=193298028&uo=4",
@@ -883,7 +883,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "I'm Ready",
     "artist": "Tevin Campbell",
     "album": "I'm Ready",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273ee62076d81e2ca785ce028ca",
+    "coverImageUrl": "/covers/02a484444b91.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/im-ready/301001045?i=301001053&uo=4",
@@ -904,7 +904,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Hey Mr. D.J. - Remix",
     "artist": "Zhané, QDIII",
     "album": "Pronounced Jah-Nay",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733eebd4dec0ec43bfcdb03259",
+    "coverImageUrl": "/covers/5b23f2cc4482.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/hey-mr-d-j/1443120621?i=1443120626&uo=4",
@@ -925,7 +925,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Celebrate",
     "artist": "宇多田光",
     "album": "HEART STATION",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273189e41798cd255d340b21be9",
+    "coverImageUrl": "/covers/883399fe4afd.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/celebrate-remastered-2018/1444575348?i=1444575366&uo=4",
@@ -946,7 +946,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "サングラス",
     "artist": "宇多田光",
     "album": "Distance",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2731e15f2777923e7cc546dcee7",
+    "coverImageUrl": "/covers/66140c7d1761.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/jp/album/%E3%82%B5%E3%83%B3%E3%82%B0%E3%83%A9%E3%82%B9-remastered-2018/1448141546?i=1448141554&uo=4",
@@ -967,7 +967,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Timeless",
     "artist": "Sérgio Mendes, India.Arie",
     "album": "Timeless",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273cb620a2c234c0ac2ff39d0cf",
+    "coverImageUrl": "/covers/33fd814975ae.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/timeless-feat-india-arie/1440800263?i=1440800465&uo=4",
@@ -988,7 +988,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "多遠",
     "artist": "張玉華",
     "album": "張玉華同名專輯",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27336a240d1da90c01c5d0cd070",
+    "coverImageUrl": "/covers/c5b2ea54bfd2.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/%E5%A4%9A%E9%81%A0/1442489842?i=1442490630&uo=4",
@@ -1009,7 +1009,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Feels So Good",
     "artist": "Chuck Mangione",
     "album": "Feels So Good",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273e2c1f7c1ee0ee027f41178fd",
+    "coverImageUrl": "/covers/f671d1042fb3.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/hk/album/feels-so-good-single-version/1434887025?i=1434887050&uo=4",
@@ -1030,7 +1030,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Amor para Sonhar",
     "artist": "Barrio Jazz Gang",
     "album": "Barrio Jazz Gang, Vol. 2",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273875859bef106ce9a2349adfb",
+    "coverImageUrl": "/covers/600b3b4259f1.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/amor-para-sonhar/349794030?i=349794640&uo=4",
@@ -1051,7 +1051,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Suspeita",
     "artist": "The Ipanemas",
     "album": "Afro Bossa",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2736e8583480e535d52c24c284d",
+    "coverImageUrl": "/covers/c2ca4b0df8e7.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -1072,7 +1072,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Sambadouro",
     "artist": "Sérgio Mendes",
     "album": "Brasileiro",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273b415fc6505fe00219d017df4",
+    "coverImageUrl": "/covers/d894060d78a2.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/sambadouro/1576786810?i=1576787454&uo=4",
@@ -1093,7 +1093,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Breakfast in Bed",
     "artist": "Mayer Hawthorne",
     "album": "Man About Town",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273fb8ea05deeb8233e73ed5148",
+    "coverImageUrl": "/covers/06005f7e7aab.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -1114,7 +1114,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Carnival",
     "artist": "Bossasonic",
     "album": "Club Life",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273a57fe855a6754d5752bf8015",
+    "coverImageUrl": "/covers/8d331823fbcb.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/carnival/281089248?i=281089418&uo=4",
@@ -1135,7 +1135,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Waters Of March",
     "artist": "Sérgio Mendes, Ledisi",
     "album": "Encanto",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27378f28a76e2a87e5ad9263c5c",
+    "coverImageUrl": "/covers/668b734d4811.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -1156,7 +1156,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Funky Bahia",
     "artist": "Sérgio Mendes, will.i.am, Siedah Garrett",
     "album": "Encanto",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27378f28a76e2a87e5ad9263c5c",
+    "coverImageUrl": "/covers/668b734d4811.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/funky-bahia-feat-will-i-am-siedah-garrett/1443196397?i=1443196409&uo=4",
@@ -1177,7 +1177,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "러시안 룰렛 Russian Roulette",
     "artist": "Red Velvet",
     "album": "Russian Roulette - The 3rd Mini Album",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733f30a062dafcdbc1a8fad842",
+    "coverImageUrl": "/covers/f447d3fbf394.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/russian-roulette-the-3rd-mini-album/1151001050",
@@ -1198,7 +1198,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Ougenkyou",
     "artist": "HUGEN",
     "album": "MATSURI",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27387e85efff71927d13722d697",
+    "coverImageUrl": "/covers/67411c8edb18.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/matsuri-ep/1809052835",
@@ -1240,7 +1240,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "你那邊幾點",
     "artist": "孫盛希",
     "album": "希遊記",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273339aea68a9ecc83b6793b029",
+    "coverImageUrl": "/covers/b05e8f3bdfe2.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E5%B8%8C%E9%81%8A%E8%A8%98/1440113113",
@@ -1261,7 +1261,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "uruwashiihibi",
     "artist": "E.scene",
     "album": "uruwashiihibi / iijyann",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273fdff17c7c07ae501391aa8c5",
+    "coverImageUrl": "/covers/6af266caf9ca.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E9%BA%97%E3%81%97%E3%81%84%E6%97%A5%E3%80%85-%E3%81%84%E3%81%84%E3%81%98%E3%82%83%E3%82%93-single/1464568200",
@@ -1282,7 +1282,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Hum!",
     "artist": "maco marets",
     "album": "KINŌ",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27358e587de084128aa3b8a4d44",
+    "coverImageUrl": "/covers/5f8fa2967167.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/kin%C5%8D/1435294775",
@@ -1303,7 +1303,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "噹噹噹 Feat. SoftLipa 蛋堡",
     "artist": "陳星翰 Starr Chen",
     "album": "Welcome To The Next Level",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273eec8dccea8addac21f606c8d",
+    "coverImageUrl": "/covers/2f4fd943c094.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/welcome-to-the-next-level/1716152955",
@@ -1324,7 +1324,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "愛不來 (feat. MISS KO)",
     "artist": "方大同",
     "album": "危險世界",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273e71979c121400469d76350cf",
+    "coverImageUrl": "/covers/e8419e8c4968.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E5%8D%B1%E9%9A%AA%E4%B8%96%E7%95%8C/1579903639",
@@ -1345,7 +1345,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Everybody Everybody",
     "artist": "Black Box",
     "album": "Dreamland",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273ae03a889dd876866982b309a",
+    "coverImageUrl": "/covers/437ca912eb7e.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/dreamland/690357437",
@@ -1366,7 +1366,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Feel It Boy",
     "artist": "Beenie Man",
     "album": "Tropical Storm",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273336f8d76d8fa27f2a8dac2f0",
+    "coverImageUrl": "/covers/92f6113168da.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/tropical-storm/724932684",
@@ -1387,7 +1387,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Never",
     "artist": "Keyshia Cole",
     "album": "The Way It Is",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2732cc2323c681b3f84cdc8379a",
+    "coverImageUrl": "/covers/18205af144ff.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/the-way-it-is/1440734472",
@@ -1408,7 +1408,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Set Adrift On Memory Bliss",
     "artist": "P.M. Dawn",
     "album": "Of the Heart, of the Soul and of the Cross: The Utopian Experience",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2735423456a99eaf4218893d20a",
+    "coverImageUrl": "/covers/7c26f83ecd40.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/of-the-heart-of-the/1737857883",
@@ -1429,7 +1429,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "牛仔褲日記",
     "artist": "宇珩",
     "album": "從這裡到那裡",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273cc5698a01b4a5b880fe2e815",
+    "coverImageUrl": "/covers/3d59c54bd212.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E4%BB%8E%E8%BF%99%E9%87%8C%E5%88%B0%E9%82%A3%E9%87%8C/6766811801",
@@ -1450,7 +1450,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "散個步",
     "artist": "庸俗救星Vulgar Savior",
     "album": "末日倒數的庸俗週記",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273848e175610ba050e1c934adb",
+    "coverImageUrl": "/covers/e376f088158a.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E6%9C%AB%E6%97%A5%E5%80%92%E6%95%B8%E7%9A%84%E5%BA%B8%E4%BF%97%E9%80%B1%E8%A8%98/1597085931",
@@ -1471,7 +1471,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "甘い煙",
     "artist": "CHIAKI SATO",
     "album": "KOE",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2735284bc0ad45dc64b0a6a68a9",
+    "coverImageUrl": "/covers/99d7fc68eb4c.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/jp/album/koe/1579811453",
@@ -1492,7 +1492,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "NEVERMIND",
     "artist": "Gummy B",
     "album": "更好",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273c64419e8f55c1ce9677b5129",
+    "coverImageUrl": "/covers/a7625dd49964.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E6%9B%B4%E5%A5%BD/1842090710",
@@ -1513,7 +1513,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "mosi mosi?",
     "artist": "楽音",
     "album": "mosi mosi?",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2736252a4d5ae17497ecbcd2c04",
+    "coverImageUrl": "/covers/cefe3b21d56b.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/mosi-mosi-single/6789960530",
@@ -1534,7 +1534,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "I Like It - Soul Synopsis Mix",
     "artist": "DeBarge",
     "album": "Lord Finesse Presents - Motown State Of Mind",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273935f96093c85c29f4d756e4c",
+    "coverImageUrl": "/covers/9ca2d65c4422.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/lord-finesse-presents-motown-state-of-mind/1513483593",
@@ -1555,7 +1555,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Hey Mr. D.J.",
     "artist": "Zhané",
     "album": "Pronounced Jah-Nay",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733eebd4dec0ec43bfcdb03259",
+    "coverImageUrl": "/covers/5b23f2cc4482.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/pronounced-jah-nay/1443120621",
@@ -1576,7 +1576,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Together Again",
     "artist": "Janet Jackson",
     "album": "Together Again",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273de10d0730d238a5ca36d657a",
+    "coverImageUrl": "/covers/d4b53847fbb4.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/together-again-ep/724587358",
@@ -1597,7 +1597,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Moons",
     "artist": "野巢 Nosu",
     "album": "Turntable in the Lift",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2734b616ef8871e1ca56c4f0839",
+    "coverImageUrl": "/covers/adef39344c5c.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/turntable-in-the-lift/1843780393",
@@ -1618,7 +1618,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Destroy",
     "artist": "Yokkorio",
     "album": "Moirai Kiss",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273d4a96063963c58e5ce3c4c7a",
+    "coverImageUrl": "/covers/5de652f1350b.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/moirai-kiss/1749534375",
@@ -1639,7 +1639,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Rotation",
     "artist": "Herb Alpert",
     "album": "Rise",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2732f067bca6f2199a408398674",
+    "coverImageUrl": "/covers/f8f06ba9d48b.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/rise/1529660252",
@@ -1660,7 +1660,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "頬に夜の灯",
     "artist": "吉田美奈子",
     "album": "LIGHT'N UP",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2734dad65819b72ff8d71fb3633",
+    "coverImageUrl": "/covers/9feed32ca776.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/lightn-up/1506827424",
@@ -1681,7 +1681,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Baby Lemme Touch Your Mind - Cinemaphonic Live Version",
     "artist": "Yufu",
     "album": "Yufu on CINEMAPHONIC (Live)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2736ee62f4a56d5d40e603b4198",
+    "coverImageUrl": "/covers/082556b54cd8.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/yufu-on-cinemaphonic-live-single/1715428269",
@@ -1702,7 +1702,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Minute by Minute",
     "artist": "The Doobie Brothers",
     "album": "Minute by Minute",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273ba6340ac3b1653b6ea0e5da5",
+    "coverImageUrl": "/covers/e6b3e37de8fc.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/minute-by-minute-remastered/1110557228",
@@ -1723,7 +1723,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Boogie Oogie Oogie - Remastered 2004",
     "artist": "A Taste Of Honey",
     "album": "A Taste Of Honey",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2731da1b4064fc8eb0d2a65dc97",
+    "coverImageUrl": "/covers/a8265b0a1f81.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/a-taste-of-honey-expanded-edition/716383845",
@@ -1744,7 +1744,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "我要等的正是妳",
     "artist": "林憶蓮",
     "album": "我愛經典系列",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27361ac6b9e39fc6c41719ddbdc",
+    "coverImageUrl": "/covers/1bd46eab25ee.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/jp/album/%E6%88%91%E6%84%9B%E7%B6%93%E5%85%B8%E7%B3%BB%E5%88%97-%E6%9E%97%E6%86%B6%E8%93%AE/539840918",
@@ -1765,7 +1765,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "愛與痛的邊緣",
     "artist": "王菲",
     "album": "討好自己",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273ee80c07e522cb7c4722876ad",
+    "coverImageUrl": "/covers/9185eb4b777e.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E8%A8%8E%E5%A5%BD%E8%87%AA%E5%B7%B1/1443347545",
@@ -1786,7 +1786,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "夜機",
     "artist": "陳慧嫻",
     "album": "永遠是你的朋友",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27326b31e4cf272575273cbcf11",
+    "coverImageUrl": "/covers/f174fcd76a87.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E6%B0%B8%E9%81%A0%E6%98%AF%E4%BD%A0%E7%9A%84%E6%9C%8B%E5%8F%8B/1443008630",
@@ -1807,7 +1807,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "唱一首好歌",
     "artist": "關淑怡",
     "album": "All Time Favourites",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27376ac84cd88b75bc9a5281d77",
+    "coverImageUrl": "/covers/cd336d3bbf9c.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/ex-all-time-favourites-%E5%9C%8B/1442572817",
@@ -1828,7 +1828,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "無盡的愛",
     "artist": "關淑怡",
     "album": "真假情話",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2739de0a6a9f24a8abb181682bd",
+    "coverImageUrl": "/covers/3ce8322ccfb9.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/legend-zhen-jia-qing-hua/1443385495",
@@ -1849,7 +1849,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Don't Leave",
     "artist": "BRADD",
     "album": "Harvey Dent",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273a9c2399eebc57e022ad0e55d",
+    "coverImageUrl": "/covers/61da444f86d7.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/harvey-dent/1783455619",
@@ -1891,7 +1891,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "親愛的",
     "artist": "關淑怡",
     "album": "金色夏季",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27357f27020b3d25eabb1b528f0",
+    "coverImageUrl": "/covers/9a635b406b2c.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E5%BE%A9%E9%BB%91%E7%8E%8B-%E9%87%91%E8%89%B2%E5%A4%8F%E5%AD%A3/1442501612",
@@ -1912,7 +1912,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "あなたを・もっと・知りたくて",
     "artist": "藥師丸博子",
     "album": "歌物語",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27389109f1faedb38763553a060",
+    "coverImageUrl": "/covers/d0d9d33e7445.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/jp/album/utamonogatari/1653048120",
@@ -1933,7 +1933,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "約束",
     "artist": "中森明菜",
     "album": "CRIMSON",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273bab8c2fc22d67bb96326396b",
+    "coverImageUrl": "/covers/524e2784bba6.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/tw/album/crimson-2012-remaster/1389137716",
@@ -1954,7 +1954,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Sailing",
     "artist": "Christopher Cross",
     "album": "Christopher Cross",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27330b2be1b59f27ee3527fe643",
+    "coverImageUrl": "/covers/0d8f86ff9519.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/christopher-cross/1862733668",
@@ -1975,7 +1975,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "I Wanna Be Your Lover",
     "artist": "Prince",
     "album": "Prince",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273039b95b846d039d78a2ca6a1",
+    "coverImageUrl": "/covers/abd90e610480.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/prince/1544298981",
@@ -2017,7 +2017,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "A Girl's Thoughts",
     "artist": "Shigeru Nagata",
     "album": "The Ocean Waves (Original Soundtrack)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b273f06ee8a01796bf1994df80dd",
+    "coverImageUrl": "/covers/5f9315f68af4.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/the-ocean-waves-original-soundtrack/886464280",
@@ -2038,7 +2038,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "애정결핍",
     "artist": "Herz Analog",
     "album": "어서오세요 여름밤",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2738f01269884c3cdb1e8f4875a",
+    "coverImageUrl": "/covers/c151a382c0b4.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%EC%96%B4%EC%84%9C%EC%98%A4%EC%84%B8%EC%9A%94-%EC%97%AC%EB%A6%84%EB%B0%A4/1452641711",
@@ -2080,7 +2080,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "February Song",
     "artist": "Melissa Polinar",
     "album": "POLINATE, Vol. 1 (The Collab Collection)",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2739c986b8dc84d2e20e2fb30d4",
+    "coverImageUrl": "/covers/2fdaf404db86.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/polinate-vol-1-the-collab-collection/1872819640",
@@ -2101,7 +2101,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "夜晚的牠知道",
     "artist": "浅堤",
     "album": "婚禮之途",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733e517003af5a1b0e49feda97",
+    "coverImageUrl": "/covers/3f0b2905b1c1.webp",
     "note": "",
     "links": {
       "apple": null,
@@ -2122,7 +2122,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "皮 Skins",
     "artist": "DEN",
     "album": "blu-night 藍夜",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2730519d8ea5aea2b6178f24b36",
+    "coverImageUrl": "/covers/fb0c98bd70b4.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/blu-night-%E8%93%9D%E5%A4%9C/1850609284",
@@ -2143,7 +2143,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "天公落水",
     "artist": "陳以諾Sarah",
     "album": "慢花誌",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2733e7f6d55e67844e99003a1db",
+    "coverImageUrl": "/covers/ebffc63db6c6.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/%E6%85%A2%E8%8A%B1%E5%BF%97/1860475614",
@@ -2185,7 +2185,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "We're All Alone",
     "artist": "Simone Kopmajer",
     "album": "Nothing's Gonna Change",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27357bdc120e06a8e0643b4b1d2",
+    "coverImageUrl": "/covers/2cf40b6ca25e.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/nothings-gonna-change/556739155",
@@ -2206,7 +2206,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Hangover",
     "artist": "REJAY",
     "album": "Hangover",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2735b72bbbd3e22cf640b02e901",
+    "coverImageUrl": "/covers/0e133afa8c18.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/hangover-single/1889813889",
@@ -2227,7 +2227,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Vanessa",
     "artist": "CADEJO",
     "album": "Freesummer",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b27331071b99ef3f0acaf580c6f7",
+    "coverImageUrl": "/covers/f1dec22d0963.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/freesummer/1472470374",
@@ -2248,7 +2248,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "Irgat",
     "artist": "Lavlandık",
     "album": "Irgat",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2736cfd01e181e3affb8894aa06",
+    "coverImageUrl": "/covers/911d5a3471c6.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/irgat-single/6770598422",
@@ -2269,7 +2269,7 @@ export const musicShareItems: MusicShareItem[] = [
     "title": "World Without Sadness",
     "artist": "坂本慎太郎",
     "album": "Don't Know What's Normal",
-    "coverImageUrl": "https://i.scdn.co/image/ab67616d0000b2731f08bd4a7055c65f2d816db7",
+    "coverImageUrl": "/covers/1fc5fd00bfcd.webp",
     "note": "",
     "links": {
       "apple": "https://music.apple.com/us/album/dont-know-whats-normal-single/1694573360",

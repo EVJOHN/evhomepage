@@ -13,6 +13,7 @@
     "music:sync-liked": "python3 tools/music-sync/sync_spotify_liked_csv.py",
     "music:fetch-apple": "python3 tools/music-sync/fetch_apple_music_links.py --no-odesli --delay 0.25",
     "music:fetch-netease": "python3 tools/music-sync/fetch_netease_links.py --delay 0.4",
+    "music:cache-covers": "node tools/music-sync/cache_music_covers.mjs",
     "format": "biome format --write ./src",
     "lint": "biome check --apply ./src"
   },
