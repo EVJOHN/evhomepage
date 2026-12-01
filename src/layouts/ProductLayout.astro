@@ -92,28 +92,41 @@ const xiaohongshuUrl = profileConfig.links[0]?.url
 </Layout>
 
 <script>
-  import { productTranslations } from '@/data/product-i18n'
-
   const languageStorageKey = 'ev-site-language'
-  const translations = productTranslations
 
-  function applyTranslations(language: string) {
-    const dictionary = translations[language as keyof typeof translations] || translations.zh
+  type I18nWindow = Window & {
+    __evI18n?: { lang: string; dict: Record<string, string> }
+    __evI18nCache?: Record<string, Record<string, string>>
+  }
 
+  const w = window as unknown as I18nWindow
+  if (!w.__evI18nCache) w.__evI18nCache = {}
+
+  async function loadDictionary(language: string): Promise<Record<string, string> | null> {
+    if (w.__evI18nCache?.[language]) return w.__evI18nCache[language]
+    try {
+      const res = await fetch(`/i18n/${encodeURIComponent(language)}.json`)
+      if (!res.ok) return null
+      const data = (await res.json()) as Record<string, string>
+      if (w.__evI18nCache) w.__evI18nCache[language] = data
+      return data
+    } catch {
+      return null
+    }
+  }
+
+  function applyTranslations(language: string, dictionary: Record<string, string>) {
     for (const element of document.querySelectorAll('[data-i18n]')) {
       const key = element.getAttribute('data-i18n')
       if (!key || !dictionary[key]) continue
       element.textContent = dictionary[key]
     }
 
-    ;(window as unknown as { __evI18n?: { lang: string; dict: Record<string, string> } }).__evI18n = {
-      lang: language,
-      dict: dictionary,
-    }
+    w.__evI18n = { lang: language, dict: dictionary }
     window.dispatchEvent(new CustomEvent('ev:language-change', { detail: { lang: language, dict: dictionary } }))
   }
 
-  function setSiteLanguage(language: string) {
+  async function setSiteLanguage(language: string, isInitial = false) {
     const languageButtons = Array.from(
       document.querySelectorAll<HTMLButtonElement>('button[data-site-language]'),
     )
@@ -129,20 +142,33 @@ const xiaohongshuUrl = profileConfig.links[0]?.url
     }
 
     const activeLang = matchedButton.dataset.siteLanguage || 'zh'
+    const prevLang = document.documentElement.dataset.currentLanguage || 'zh'
     document.documentElement.lang = matchedButton.dataset.htmlLang || 'zh-CN'
     document.documentElement.dataset.currentLanguage = activeLang
     window.localStorage.setItem(languageStorageKey, activeLang)
-    applyTranslations(activeLang)
+
+    // Default zh is already SSR-rendered in HTML — zero network fetch on initial load!
+    if (isInitial && activeLang === 'zh' && prevLang === 'zh') {
+      w.__evI18n = { lang: 'zh', dict: {} }
+      return
+    }
+
+    const dict = await loadDictionary(activeLang)
+    if (dict && document.documentElement.dataset.currentLanguage === activeLang) {
+      applyTranslations(activeLang, dict)
+    }
   }
 
   function initLanguageSwitcher() {
     const saved = window.localStorage.getItem(languageStorageKey) || 'zh'
-    setSiteLanguage(saved)
+    void setSiteLanguage(saved, true)
 
     for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-site-language]')) {
       if (button.dataset.langBound === 'true') continue
       button.dataset.langBound = 'true'
-      button.addEventListener('click', () => setSiteLanguage(button.dataset.siteLanguage || 'zh'))
+      button.addEventListener('click', () => {
+        void setSiteLanguage(button.dataset.siteLanguage || 'zh', false)
+      })
     }
   }
 

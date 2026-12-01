@@ -17,7 +17,7 @@ const TARGET_LANGS = [
   { code: 'ko', name: 'Korean (한국어)', style: 'natural, clean modern Korean suitable for a personal developer/music/food site' },
 ]
 
-const zh = JSON.parse(fs.readFileSync('src/data/i18n/zh.json', 'utf8'))
+const zh = JSON.parse(fs.readFileSync('public/i18n/zh.json', 'utf8'))
 const entries = Object.entries(zh)
 
 // Split entries into chunks
@@ -139,7 +139,7 @@ async function main() {
 
   for (const lang of TARGET_LANGS) {
     const merged = Object.assign({}, ...resultsByLang[lang.code])
-    const outPath = `src/data/i18n/${lang.code}.json`
+    const outPath = `public/i18n/${lang.code}.json`
     fs.writeFileSync(outPath, JSON.stringify(merged, null, 2) + '\n', 'utf8')
     console.log(`Saved ${outPath} (${Object.keys(merged).length}/${entries.length} keys)`)
   }

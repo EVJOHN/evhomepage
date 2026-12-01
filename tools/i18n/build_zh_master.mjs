@@ -228,6 +228,6 @@ resumeExperiences.forEach((e, i) => {
   })
 })
 
-fs.mkdirSync('src/data/i18n', { recursive: true })
-fs.writeFileSync('src/data/i18n/zh.json', JSON.stringify(zh, null, 2) + '\n', 'utf8')
-console.log(`Generated src/data/i18n/zh.json with ${Object.keys(zh).length} keys.`)
+fs.mkdirSync('public/i18n', { recursive: true })
+fs.writeFileSync('public/i18n/zh.json', JSON.stringify(zh, null, 2) + '\n', 'utf8')
+console.log(`Generated public/i18n/zh.json with ${Object.keys(zh).length} keys.`)
