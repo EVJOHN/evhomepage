@@ -2,7 +2,7 @@ import type { SiteLanguage } from './languages'
 
 export const productTranslations: Record<SiteLanguage, Record<string, string>> = {
   zh: {
-    'nav.home': 'Home',
+    'nav.home': '首页',
     'nav.writing': '文章',
     'nav.projects': 'Projects',
     'nav.foodMaps': '吃喝地图',
@@ -10,15 +10,15 @@ export const productTranslations: Record<SiteLanguage, Record<string, string>> =
     'nav.resume': '简历',
     'nav.shares': '想分享的东西',
     'home.location': 'Foshan, China',
-    'home.kicker': '全栈开发 · Vibe Coding Developer',
+    'home.kicker': 'AI 应用 / Go 全栈 · Local-First 端侧多模态',
     'home.title': '爱吃爱玩爱听歌，不能白来世上走一遭。',
-    'home.description': '做一点产品、写一点代码，认真维护自己的工具箱，也认真维护吃喝玩乐的生活半径。',
+    'home.description': '正在深入钻研端侧开源模型、本地 ASR 与小规模视频理解（及 AMD XDNA2 / 高通 X1E / NVIDIA 本地推理适配），做一点给自己减负的小工具，也认真维护广府半径里的吃喝与歌单。',
     'home.chip.location': '在广东',
     'home.chip.tools': '做点工具',
     'home.chip.food': '认真吃饭',
     'home.chip.music': '听很多歌',
-    'home.projects.caption': 'GitHub + personal work ->',
-    'home.music.caption': '最近在听 ->',
+    'home.projects.caption': '全部项目 →',
+    'home.music.caption': '最近在听 →',
     'writing.kicker': 'Writing',
     'writing.title': '先把想认真写的东西放在这里。',
     'writing.description': '这里收纳已经写完的 Markdown 文章。现在不做复杂分类，先让文章能好好被读到。',

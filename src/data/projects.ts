@@ -18,11 +18,11 @@ export const projects: Project[] = [
     slug: 'aside',
     name: '旁注 · Aside',
     summary:
-      'Listening becomes understanding. macOS 原生课堂与会议实时知识地图：实时转录、安静生长的稳定主题树与带来源概念旁注，支持 Apple 本地 ASR / Qwen3-ASR / 火山多引擎切换，Local-First 拒绝订阅。',
+      '为非本土语言课堂打造的原生 macOS 安静伴读：实时双语、术语旁注、边听边长的主题树与课后复习笔记。',
     status: 'active',
     type: '主推 · macOS 原生',
     tags: ['Swift / AppKit', '本地 ASR', '知识地图', 'Local-First'],
-    href: 'https://aside.evjohn.icu',
+    href: 'https://aside.evjohn.icu/',
     repoUrl: 'https://github.com/evjohn-icu/aside',
     source: 'README',
     featured: true,
