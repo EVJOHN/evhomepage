@@ -1,6 +1,7 @@
 ---
 import MusicRecordShelf from '@/components/product/MusicRecordShelf.astro'
 import MusicShareTimeline from '@/components/product/MusicShareTimeline.astro'
+import Wrapped2026Card from '@/components/product/Wrapped2026Card.astro'
 import { musicShareItems } from '@/data/music-shares'
 import { adhdWeeklyPicks, musicCrates } from '@/data/music-shelf'
 import ProductLayout from '@/layouts/ProductLayout.astro'
@@ -24,6 +25,8 @@ import ProductLayout from '@/layouts/ProductLayout.astro'
     </div>
   </section>
 
+  {/* [TEMPORARY - 3 MONTHS] 2026 Spotify Wrapped 专题模块（2026-12-03 ~ 2027-03-03），到期可移除 */}
+  <Wrapped2026Card />
   <MusicRecordShelf />
   <MusicShareTimeline items={musicShareItems} />
 </ProductLayout>

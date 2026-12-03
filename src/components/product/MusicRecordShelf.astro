@@ -1,5 +1,6 @@
 ---
 import { adhdWeeklyPicks, musicCrates } from '@/data/music-shelf'
+import PlatformListenMenu from '@/components/product/PlatformListenMenu.astro'
 
 type WeeklyPickWithExtras = (typeof adhdWeeklyPicks)[number] & {
   appleUrl?: string
@@ -147,15 +148,12 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
                       <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
                     </button>
                   )}
-                  <a
-                    href={track.spotifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="record-mini-link"
-                    title={`在 Spotify 打开 ${track.title}`}
-                  >
-                    ↗
-                  </a>
+                  <PlatformListenMenu
+                    appleUrl={track.appleUrl}
+                    spotifyUrl={track.spotifyUrl}
+                    neteaseUrl={track.neteaseUrl}
+                    compact
+                  />
                 </div>
               </div>
             ))}
@@ -473,14 +471,77 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
             actions.appendChild(playBtn)
           }
 
-          const link = document.createElement('a')
-          link.href = track.spotifyUrl
-          link.target = '_blank'
-          link.rel = 'noopener noreferrer'
-          link.className = 'record-mini-link'
-          link.title = `在 Spotify 打开 ${track.title}`
-          link.textContent = '↗'
-          actions.appendChild(link)
+          const platformEntries = [
+            { key: 'apple', label: t('music.platform.apple', 'Apple Music'), href: track.appleUrl },
+            { key: 'spotify', label: t('music.platform.spotify', 'Spotify'), href: track.spotifyUrl },
+            { key: 'netease', label: t('music.platform.netease', '网易云'), href: track.neteaseUrl },
+          ].filter(item => Boolean(item.href))
+
+          if (platformEntries.length > 0) {
+            const details = document.createElement('details')
+            details.className = 'music-platform-menu is-compact'
+            details.setAttribute('data-platform-menu', '')
+
+            const summary = document.createElement('summary')
+            summary.className = 'listen-menu-trigger'
+
+            const iconSpan = document.createElement('span')
+            iconSpan.className = 'listen-menu-icon'
+            iconSpan.setAttribute('aria-hidden', 'true')
+            iconSpan.textContent = '🎧'
+            summary.appendChild(iconSpan)
+
+            const textSpan = document.createElement('span')
+            textSpan.textContent = t('music.timeline.listen', '收听')
+            summary.appendChild(textSpan)
+
+            const caretSpan = document.createElement('span')
+            caretSpan.className = 'music-menu-caret'
+            caretSpan.setAttribute('aria-hidden', 'true')
+            caretSpan.textContent = '▾'
+            summary.appendChild(caretSpan)
+
+            const popover = document.createElement('div')
+            popover.className = 'music-platform-popover'
+            popover.setAttribute('role', 'menu')
+
+            platformEntries.forEach(entry => {
+              const a = document.createElement('a')
+              a.className = `music-platform-item ${entry.key}`
+              a.href = entry.href
+              a.target = '_blank'
+              a.rel = 'noopener noreferrer'
+              a.setAttribute('role', 'menuitem')
+
+              const dot = document.createElement('span')
+              dot.className = `music-platform-dot ${entry.key}`
+              dot.setAttribute('aria-hidden', 'true')
+              a.appendChild(dot)
+
+              const lbl = document.createElement('span')
+              lbl.textContent = entry.label
+              a.appendChild(lbl)
+
+              const arr = document.createElement('span')
+              arr.className = 'music-platform-arrow'
+              arr.setAttribute('aria-hidden', 'true')
+              arr.textContent = '↗'
+              a.appendChild(arr)
+
+              popover.appendChild(a)
+            })
+
+            details.addEventListener('toggle', () => {
+              if (!details.open) return
+              for (const other of modalTracks.querySelectorAll('[data-platform-menu]')) {
+                if (other !== details && other.open) other.open = false
+              }
+            })
+
+            details.appendChild(summary)
+            details.appendChild(popover)
+            actions.appendChild(details)
+          }
 
           row.appendChild(actions)
           modalTracks.appendChild(row)
@@ -507,6 +568,14 @@ const firstPick: WeeklyPickWithExtras = adhdWeeklyPicks[0]
     modal?.addEventListener('click', event => {
       if (event.target === modal) {
         modal.close()
+        return
+      }
+      if (modalTracks && event.target instanceof Node) {
+        for (const menu of modalTracks.querySelectorAll('[data-platform-menu]')) {
+          if (menu.open && !menu.contains(event.target)) {
+            menu.open = false
+          }
+        }
       }
     })
 

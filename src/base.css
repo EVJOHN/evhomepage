@@ -3875,6 +3875,36 @@
     border-color: var(--product-line);
 }
 
+.listen-menu-trigger::before {
+    content: none;
+    display: none;
+}
+
+.listen-menu-icon {
+    font-size: 0.85em;
+    line-height: 1;
+}
+
+.music-platform-menu.is-compact .listen-menu-trigger {
+    min-width: 0;
+    min-height: 0;
+    height: 1.7rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--product-line);
+    border-radius: 7px;
+    background: var(--product-surface);
+    color: var(--product-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    gap: 0.22rem;
+    white-space: nowrap;
+}
+
+.music-platform-menu.is-compact .listen-menu-trigger:hover {
+    color: var(--product-primary);
+    border-color: var(--product-primary);
+}
+
 .listen-menu-trigger::-webkit-details-marker {
     display: none;
 }
@@ -4071,10 +4101,22 @@
     }
 
     .music-share-btn.preview,
-    .listen-menu-trigger {
+    .music-platform-menu:not(.is-compact) .listen-menu-trigger {
         min-height: 2.55rem;
         padding: 0 0.95rem;
         font-size: 0.84rem;
+    }
+
+    .music-platform-menu.is-compact .listen-menu-trigger {
+        height: 2.4rem;
+        padding: 0 0.6rem;
+        border-radius: 9px;
+        font-size: 0.8rem;
+    }
+
+    .music-platform-menu.is-compact .music-platform-popover {
+        left: auto;
+        right: 0;
     }
 
     .music-platform-popover {
@@ -4169,10 +4211,16 @@
 
     .record-weekly-nav button,
     .music-share-btn.preview,
-    .listen-menu-trigger {
+    .music-platform-menu:not(.is-compact) .listen-menu-trigger {
         min-height: 2.6rem;
         padding: 0 0.95rem;
         font-size: 0.84rem;
+    }
+
+    .music-platform-menu.is-compact .listen-menu-trigger {
+        height: 2.5rem;
+        padding: 0 0.65rem;
+        font-size: 0.82rem;
     }
 
     .record-crate-more-btn {

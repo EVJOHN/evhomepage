@@ -1,5 +1,6 @@
 ---
 import type { MusicLinkStatus, MusicPlatform, MusicShareItem } from '@/data/music-shares'
+import PlatformListenMenu from '@/components/product/PlatformListenMenu.astro'
 
 interface Props {
   items: MusicShareItem[]
@@ -90,33 +91,14 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
                 </button>
               )}
               {visiblePlatforms.length > 0 && (
-                <details class="music-platform-menu" data-platform-menu>
-                  <summary class="music-share-btn listen-menu-trigger">
-                    <span data-i18n="music.timeline.listen">收听</span>
-                    <small>{visiblePlatforms.length}</small>
-                    <span class="music-menu-caret" aria-hidden="true">▾</span>
-                  </summary>
-                  <div class="music-platform-popover" role="menu">
-                    {visiblePlatforms.map(platform => {
-                      const href = item.links[platform]
-                      const status = item.linkStatus[platform]
-
-                      return (
-                        <a
-                          class:list={['music-platform-item', platform, { review: status === 'needs_review' }]}
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          role="menuitem"
-                        >
-                          <span class:list={['music-platform-dot', platform]} aria-hidden="true"></span>
-                          <span data-i18n={`music.platform.${platform}`}>{platformLabels[platform]}</span>
-                          <span class="music-platform-arrow" aria-hidden="true">↗</span>
-                        </a>
-                      )
-                    })}
-                  </div>
-                </details>
+                <PlatformListenMenu
+                  appleUrl={visiblePlatforms.includes('apple') ? item.links.apple : null}
+                  spotifyUrl={visiblePlatforms.includes('spotify') ? item.links.spotify : null}
+                  neteaseUrl={visiblePlatforms.includes('netease') ? item.links.netease : null}
+                  appleStatus={item.linkStatus.apple}
+                  spotifyStatus={item.linkStatus.spotify}
+                  neteaseStatus={item.linkStatus.netease}
+                />
               )}
             </div>
           </div>
@@ -183,8 +165,8 @@ const isMissingLink = (url: string | null, status: MusicLinkStatus) =>
       })
     }
 
-    // Keep at most one platform dropdown open & close on outside click
-    const menus = Array.from(timeline.querySelectorAll<HTMLDetailsElement>('[data-platform-menu]'))
+    // Keep at most one platform dropdown open & close on outside click across the whole page
+    const menus = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-platform-menu]'))
     for (const menu of menus) {
       menu.addEventListener('toggle', () => {
         if (!menu.open) return

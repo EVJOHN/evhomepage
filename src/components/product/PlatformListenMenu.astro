@@ -1,0 +1,65 @@
+---
+type PlatformKey = 'apple' | 'spotify' | 'netease'
+
+interface Props {
+  appleUrl?: string | null
+  spotifyUrl?: string | null
+  neteaseUrl?: string | null
+  appleStatus?: string
+  spotifyStatus?: string
+  neteaseStatus?: string
+  compact?: boolean
+}
+
+const {
+  appleUrl,
+  spotifyUrl,
+  neteaseUrl,
+  appleStatus,
+  spotifyStatus,
+  neteaseStatus,
+  compact = false,
+} = Astro.props
+
+const platformLabels: Record<PlatformKey, string> = {
+  apple: 'Apple Music',
+  spotify: 'Spotify',
+  netease: '网易云',
+}
+
+const entries = (
+  [
+    { key: 'apple', href: appleUrl, status: appleStatus },
+    { key: 'spotify', href: spotifyUrl, status: spotifyStatus },
+    { key: 'netease', href: neteaseUrl, status: neteaseStatus },
+  ] as const
+).filter((item): item is { key: PlatformKey; href: string; status: string | undefined } =>
+  Boolean(item.href)
+)
+---
+
+{entries.length > 0 && (
+  <details class:list={['music-platform-menu', { 'is-compact': compact }]} data-platform-menu>
+    <summary class:list={['listen-menu-trigger', { 'music-share-btn': !compact }]}>
+      <span class="listen-menu-icon" aria-hidden="true">🎧</span>
+      <span data-i18n="music.timeline.listen">收听</span>
+      {!compact && <small>{entries.length}</small>}
+      <span class="music-menu-caret" aria-hidden="true">▾</span>
+    </summary>
+    <div class="music-platform-popover" role="menu">
+      {entries.map(({ key, href, status }) => (
+        <a
+          class:list={['music-platform-item', key, { review: status === 'needs_review' }]}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          role="menuitem"
+        >
+          <span class:list={['music-platform-dot', key]} aria-hidden="true"></span>
+          <span data-i18n={`music.platform.${key}`}>{platformLabels[key]}</span>
+          <span class="music-platform-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </details>
+)}

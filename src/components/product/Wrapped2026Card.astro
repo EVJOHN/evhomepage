@@ -1,0 +1,625 @@
+---
+/**
+ * [TEMPORARY MODULE - 3 MONTHS]
+ * 2026 Spotify Wrapped 专题模块，限时展示 3 个月（2026-12-03 ~ 2027-03-03）。
+ * 3 个月后可从 src/pages/shares/music.astro 中移除本组件引用。
+ */
+import {
+  wrapped2026Cards,
+  wrapped2026Summary,
+  wrapped2026TopSongs,
+} from '@/data/spotify-wrapped-2026'
+import PlatformListenMenu from '@/components/product/PlatformListenMenu.astro'
+
+const topFive = wrapped2026TopSongs.slice(0, 5)
+const restSongs = wrapped2026TopSongs.slice(5)
+---
+
+<section class="wrapped-2026-card" aria-labelledby="wrapped-2026-heading" data-wrapped-2026>
+  <div class="wrapped-2026-top">
+    <div class="wrapped-2026-badges">
+      <span class="wrapped-2026-pill">Spotify Wrapped 2026</span>
+      <span class="wrapped-2026-range">{wrapped2026Summary.rangeLabel}</span>
+    </div>
+    <a class="wrapped-2026-post-link" href="/posts/2026-spotify-wrapped/">
+      阅读完整年度记录 →
+    </a>
+  </div>
+
+  <div class="wrapped-2026-head">
+    <div>
+      <h2 id="wrapped-2026-heading">这一年，在 427 种曲风里来回切换</h2>
+      <p>
+        从 1 月 1 日凌晨一点的 ABBA 开始，到年末循环了 40 遍的王菲——以下是 2026 年的听歌切片。
+      </p>
+    </div>
+  </div>
+
+  <div class="wrapped-2026-stats" aria-label="2026 年度听歌核心数据">
+    <div class="wrapped-stat-box">
+      <span class="wrapped-stat-label">总收听时长</span>
+      <strong class="wrapped-stat-value">{wrapped2026Summary.totalMinutes.toLocaleString()} 分钟</strong>
+      <span class="wrapped-stat-sub">{wrapped2026Summary.percentileText}</span>
+    </div>
+    <div class="wrapped-stat-box">
+      <span class="wrapped-stat-label">收听年龄</span>
+      <strong class="wrapped-stat-value">{wrapped2026Summary.listeningAge} 岁</strong>
+      <span class="wrapped-stat-sub">{wrapped2026Summary.listeningAgeDelta}</span>
+    </div>
+    <div class="wrapped-stat-box">
+      <span class="wrapped-stat-label">收听状态 · {wrapped2026Summary.listeningStatus}</span>
+      <strong class="wrapped-stat-value">{wrapped2026Summary.languageCount} 种语言 / {wrapped2026Summary.genreCount} 种曲风</strong>
+      <span class="wrapped-stat-sub">跨越国界的日常歌单</span>
+    </div>
+    <div class="wrapped-stat-box">
+      <span class="wrapped-stat-label">2026 第一首歌</span>
+      <strong class="wrapped-stat-value">{wrapped2026Summary.firstSong.title}</strong>
+      <span class="wrapped-stat-sub">{wrapped2026Summary.firstSong.artist} · {wrapped2026Summary.firstSong.playedAt}</span>
+    </div>
+  </div>
+
+  <div class="wrapped-2026-grid">
+    <div class="wrapped-genres-panel">
+      <h3>最爱曲风 Top 5</h3>
+      <ol class="wrapped-genre-list">
+        {wrapped2026Summary.topGenres.map((genre, idx) => (
+          <li>
+            <span class="wrapped-genre-rank">0{idx + 1}</span>
+            <span class="wrapped-genre-name">{genre}</span>
+          </li>
+        ))}
+      </ol>
+
+      <button
+        type="button"
+        class="wrapped-crate-btn"
+        data-wrapped-toggle-gallery
+        aria-expanded="false"
+      >
+        <span>查看 Spotify 官方分享卡 · 共 {wrapped2026Cards.length} 张</span>
+        <span class="wrapped-crate-btn-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <div class="wrapped-gallery-grid" data-wrapped-gallery hidden>
+        {wrapped2026Cards.map(card => (
+          <figure class="wrapped-gallery-item">
+            <img src={card.src} alt={card.caption} loading="lazy" decoding="async" />
+            <figcaption>{card.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="wrapped-top20-panel">
+      <div class="wrapped-top20-head">
+        <h3>年度最爱歌曲 Top 20</h3>
+        <span>按串流播放次数</span>
+      </div>
+
+      <ol class="wrapped-song-list">
+        {topFive.map(song => (
+          <li class="wrapped-song-row is-top5">
+            <span class="wrapped-song-rank">#{song.rank}</span>
+            {song.coverImageUrl ? (
+              <img
+                class="wrapped-song-cover"
+                src={song.coverImageUrl}
+                alt={`${song.title} 封面`}
+                width="36"
+                height="36"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span class="wrapped-song-cover wrapped-song-cover-fallback" aria-hidden="true">♪</span>
+            )}
+            <div class="wrapped-song-copy">
+              <strong>{song.title}</strong>
+              <span>{song.artist}{song.note ? ` · ${song.note}` : ''}</span>
+            </div>
+            <div class="wrapped-song-meta">
+              <span class="wrapped-song-plays">{song.plays} 次</span>
+              {song.previewUrl && (
+                <button
+                  type="button"
+                  class="record-mini-play"
+                  data-preview-btn
+                  data-preview-url={song.previewUrl}
+                  title={`试听 ${song.title}`}
+                  aria-label={`试听 ${song.title}`}
+                >
+                  <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
+                </button>
+              )}
+              <PlatformListenMenu
+                appleUrl={song.appleUrl}
+                spotifyUrl={song.spotifyUrl}
+                neteaseUrl={song.neteaseUrl}
+                compact
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <ol class="wrapped-song-list is-rest" start={6} data-wrapped-rest hidden>
+        {restSongs.map(song => (
+          <li class="wrapped-song-row">
+            <span class="wrapped-song-rank">#{song.rank}</span>
+            {song.coverImageUrl ? (
+              <img
+                class="wrapped-song-cover"
+                src={song.coverImageUrl}
+                alt={`${song.title} 封面`}
+                width="36"
+                height="36"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span class="wrapped-song-cover wrapped-song-cover-fallback" aria-hidden="true">♪</span>
+            )}
+            <div class="wrapped-song-copy">
+              <strong>{song.title}</strong>
+              <span>{song.artist}</span>
+            </div>
+            <div class="wrapped-song-meta">
+              <span class="wrapped-song-plays">{song.plays} 次</span>
+              {song.previewUrl && (
+                <button
+                  type="button"
+                  class="record-mini-play"
+                  data-preview-btn
+                  data-preview-url={song.previewUrl}
+                  title={`试听 ${song.title}`}
+                  aria-label={`试听 ${song.title}`}
+                >
+                  <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+                  <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"/></svg>
+                </button>
+              )}
+              <PlatformListenMenu
+                appleUrl={song.appleUrl}
+                spotifyUrl={song.spotifyUrl}
+                neteaseUrl={song.neteaseUrl}
+                compact
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <button
+        type="button"
+        class="wrapped-crate-btn"
+        data-wrapped-toggle-rest
+        aria-expanded="false"
+      >
+        <span>查看完整榜单 · 共 {wrapped2026TopSongs.length} 首</span>
+        <span class="wrapped-crate-btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initWrapped2026() {
+    const root = document.querySelector('[data-wrapped-2026]')
+    if (!root || root.getAttribute('data-wrapped-bound') === 'true') return
+    root.setAttribute('data-wrapped-bound', 'true')
+
+    const restBtn = root.querySelector('[data-wrapped-toggle-rest]')
+    const restList = root.querySelector('[data-wrapped-rest]')
+    if (restBtn && restList) {
+      restBtn.addEventListener('click', () => {
+        const expanded = restBtn.getAttribute('aria-expanded') === 'true'
+        restBtn.setAttribute('aria-expanded', String(!expanded))
+        restList.toggleAttribute('hidden', expanded)
+        const label = restBtn.querySelector('span:first-child')
+        const arrow = restBtn.querySelector('.wrapped-crate-btn-arrow')
+        if (label) {
+          label.textContent = expanded ? '查看完整榜单 · 共 20 首' : '收起 #6 – #20'
+        }
+        if (arrow) {
+          arrow.textContent = expanded ? '→' : '↑'
+        }
+      })
+    }
+
+    const galleryBtn = root.querySelector('[data-wrapped-toggle-gallery]')
+    const galleryGrid = root.querySelector('[data-wrapped-gallery]')
+    if (galleryBtn && galleryGrid) {
+      galleryBtn.addEventListener('click', () => {
+        const expanded = galleryBtn.getAttribute('aria-expanded') === 'true'
+        galleryBtn.setAttribute('aria-expanded', String(!expanded))
+        galleryGrid.toggleAttribute('hidden', expanded)
+        const label = galleryBtn.querySelector('span:first-child')
+        const arrow = galleryBtn.querySelector('.wrapped-crate-btn-arrow')
+        if (label) {
+          label.textContent = expanded ? '查看 Spotify 官方分享卡 · 共 7 张' : '收起官方分享卡'
+        }
+        if (arrow) {
+          arrow.textContent = expanded ? '→' : '↑'
+        }
+      })
+    }
+  }
+
+  initWrapped2026()
+  document.addEventListener('astro:after-swap', initWrapped2026)
+</script>
+
+<style>
+  .wrapped-2026-card {
+    margin: 0 0 2.25rem;
+    border-radius: 16px;
+    padding: clamp(1.15rem, 2.5vw, 1.6rem);
+    color: #f6f3ec;
+    background: linear-gradient(145deg, #161b19 0%, #1b2c26 55%, #233b32 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 14px 32px -18px rgba(15, 24, 21, 0.65);
+  }
+
+  .wrapped-2026-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .wrapped-2026-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .wrapped-2026-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    background: #1ed760;
+    color: #0e1912;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .wrapped-2026-range {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    color: rgba(246, 243, 236, 0.72);
+  }
+
+  .wrapped-2026-post-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f6d59b;
+    text-decoration: none;
+  }
+
+  .wrapped-2026-post-link:hover {
+    text-decoration: underline;
+  }
+
+  .wrapped-2026-head {
+    padding-top: 1.05rem;
+  }
+
+  .wrapped-2026-head h2 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 800;
+    color: #f8f5ee;
+  }
+
+  .wrapped-2026-head p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(246, 243, 236, 0.78);
+  }
+
+  .wrapped-2026-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.15rem;
+  }
+
+  .wrapped-stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .wrapped-stat-label {
+    font-size: 0.73rem;
+    color: rgba(246, 243, 236, 0.68);
+  }
+
+  .wrapped-stat-value {
+    font-size: 0.98rem;
+    font-weight: 750;
+    color: #f8f5ee;
+    line-height: 1.3;
+  }
+
+  .wrapped-stat-sub {
+    font-size: 0.73rem;
+    color: rgba(246, 243, 236, 0.65);
+  }
+
+  .wrapped-2026-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    gap: 1.15rem;
+    margin-top: 1.15rem;
+  }
+
+  @media (max-width: 860px) {
+    .wrapped-2026-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wrapped-genres-panel,
+  .wrapped-top20-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 0.95rem 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .wrapped-genres-panel h3,
+  .wrapped-top20-head h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 750;
+    color: #f8f5ee;
+  }
+
+  .wrapped-genre-list {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .wrapped-genre-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .wrapped-genre-rank {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #d3ee75;
+  }
+
+  .wrapped-genre-name {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #f6f3ec;
+  }
+
+  /* Match .record-crate-more-btn style from MusicRecordShelf */
+  .wrapped-crate-btn {
+    margin-top: 0.75rem;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.58rem 0.8rem;
+    border-radius: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f6f3ec;
+    font-size: 0.8rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .wrapped-crate-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(246, 213, 155, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .wrapped-crate-btn-arrow {
+    font-size: 0.85rem;
+    color: #f6d59b;
+  }
+
+  .wrapped-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+
+  .wrapped-gallery-grid[hidden],
+  .wrapped-song-list[hidden] {
+    display: none;
+  }
+
+  .wrapped-gallery-item {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .wrapped-gallery-item img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wrapped-gallery-item figcaption {
+    font-size: 0.7rem;
+    color: rgba(246, 243, 236, 0.72);
+    text-align: center;
+  }
+
+  .wrapped-top20-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .wrapped-top20-head span {
+    font-size: 0.74rem;
+    color: rgba(246, 243, 236, 0.65);
+  }
+
+  .wrapped-song-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .wrapped-song-list.is-rest {
+    margin-top: 0.45rem;
+  }
+
+  .wrapped-song-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.42rem 0.55rem;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .wrapped-song-row.is-top5 {
+    background: rgba(255, 255, 255, 0.075);
+  }
+
+  .wrapped-song-rank {
+    width: 1.85rem;
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f6a192;
+  }
+
+  .wrapped-song-cover {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wrapped-song-cover-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(246, 243, 236, 0.65);
+    font-size: 0.85rem;
+  }
+
+  .wrapped-song-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wrapped-song-copy strong {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #f8f5ee;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wrapped-song-copy span {
+    font-size: 0.73rem;
+    color: rgba(246, 243, 236, 0.68);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .wrapped-song-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .wrapped-song-plays {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    color: rgba(246, 243, 236, 0.72);
+    margin-right: 0.1rem;
+  }
+
+  .wrapped-platform-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .wrapped-platform-links a {
+    padding: 0.16rem 0.42rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(246, 243, 236, 0.85);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .wrapped-platform-links a:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(246, 213, 155, 0.5);
+    color: #fff;
+  }
+
+  @media (max-width: 560px) {
+    .wrapped-song-row {
+      flex-wrap: wrap;
+    }
+
+    .wrapped-song-meta {
+      width: 100%;
+      justify-content: flex-end;
+      padding-left: 2.4rem;
+    }
+  }
+</style>
